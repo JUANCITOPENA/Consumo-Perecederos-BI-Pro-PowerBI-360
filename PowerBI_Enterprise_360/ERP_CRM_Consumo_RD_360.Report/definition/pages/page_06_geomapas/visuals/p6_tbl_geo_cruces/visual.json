@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p6_tbl_geo_cruces",
   "position": {
     "x": 982,
     "y": 662,
-    "z": 3000,
+    "z": 14000,
     "height": 406,
     "width": 926
   },
@@ -640,121 +640,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "3aebb4a80bbe3db6a68f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
-              }
-            },
-            "Property": "Provincia"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "aa9648bccce4ce0c1731",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
-              }
-            },
-            "Property": "Macro_Region"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ec6bc7becbf84388ca05",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Participacion Ventas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a826bd51d2bbab75c16a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "994169b8dd63265c04f2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Cumplimiento Meta"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "509c21730eada7952461",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% OTIF Entregas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "670e64dbe84524199a94",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Costo Logistico s/Venta"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "d4a74c587ce99398616a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Semaforo Meta"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

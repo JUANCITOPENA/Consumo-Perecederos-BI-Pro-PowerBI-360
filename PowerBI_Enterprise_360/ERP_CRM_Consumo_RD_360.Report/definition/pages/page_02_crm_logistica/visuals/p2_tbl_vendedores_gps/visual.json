@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_tbl_vendedores_gps",
   "position": {
     "x": 258,
     "y": 634,
-    "z": 3000,
+    "z": 5000,
     "height": 430,
     "width": 880
   },
@@ -624,107 +624,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "67e14ab45c273ddfaed9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Foto_URL"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d1f77e92347e87e4d144",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Vendedor"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f5eab0bc589f8c9ad7dd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Codigo_Ruta"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ef186311bd225e1c9be2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3f2d29a938a1ecc39d42",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Cumplimiento Meta"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6d84460d175fbf02777d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Visitas Presenciales GPS"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2c2a909c341011e665cf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Semaforo GPS"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

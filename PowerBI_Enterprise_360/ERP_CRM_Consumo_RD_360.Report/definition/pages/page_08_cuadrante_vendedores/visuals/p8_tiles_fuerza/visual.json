@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p8_tiles_fuerza",
   "position": {
-    "x": 1152,
-    "y": 140,
-    "z": 1051,
-    "height": 42,
-    "width": 410
+    "x": 1141.1822660098521,
+    "y": 139.65517241379311,
+    "z": 10000,
+    "height": 47.881773399014776,
+    "width": 420.29556650246303
   },
   "visual": {
     "visualType": "slicer",
@@ -234,23 +234,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e14bb5c7199f6dda4618",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Tipo_Fuerza"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

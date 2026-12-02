@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sl8_reg",
   "position": {
     "x": 12,
     "y": 638,
-    "z": 511,
+    "z": 3000,
     "height": 66,
     "width": 228
   },
@@ -221,23 +221,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c92bc848a2b3cae76d57",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
-              }
-            },
-            "Property": "Macro_Region"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

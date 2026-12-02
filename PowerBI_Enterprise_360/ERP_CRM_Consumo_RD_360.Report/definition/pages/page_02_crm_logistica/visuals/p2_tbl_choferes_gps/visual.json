@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_tbl_choferes_gps",
   "position": {
     "x": 1156,
     "y": 634,
-    "z": 3001,
+    "z": 6000,
     "height": 430,
     "width": 748
   },
@@ -608,93 +608,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7b052703ffd796606bb1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Choferes"
-              }
-            },
-            "Property": "Foto_URL"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "42f84ba81c7b3f15aae1",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Choferes"
-              }
-            },
-            "Property": "Chofer"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f842da7262ccba10163d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Choferes"
-              }
-            },
-            "Property": "Tipo_Ruta_Logistica"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "532b7fff54ab5d3c104f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Total Despachos"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f1215202d3be171ba6d4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% OTIF Entregas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a8f85cd4711e50360861",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Semaforo OTIF"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

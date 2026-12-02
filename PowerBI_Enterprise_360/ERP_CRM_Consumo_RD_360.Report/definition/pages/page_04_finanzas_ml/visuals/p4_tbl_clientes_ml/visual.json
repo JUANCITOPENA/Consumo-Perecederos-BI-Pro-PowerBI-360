@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p4_tbl_clientes_ml",
   "position": {
     "x": 896,
     "y": 634,
-    "z": 3000,
+    "z": 5000,
     "height": 430,
     "width": 1008
   },
@@ -624,107 +624,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "78dd58347923bf1cd0c4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Cliente"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "c4f9bd33036f14948c99",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Tipo_Negocio"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b4ead46dcc36eca4b032",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Provincia"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "919cb98f082415cfb02c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b035c819a4cc26d0e012",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Margen"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ea20c794b20aa538cbf7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Clase ABC Cliente"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "e5fd5d2ab4784173143a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Cluster ML Cliente"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

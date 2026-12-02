@@ -4,7 +4,7 @@
   "position": {
     "x": 1222,
     "y": 140,
-    "z": 1051,
+    "z": 10000,
     "height": 42,
     "width": 686
   },
@@ -234,23 +234,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cea83551f116d7d7cda8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Segmento_Comercial"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

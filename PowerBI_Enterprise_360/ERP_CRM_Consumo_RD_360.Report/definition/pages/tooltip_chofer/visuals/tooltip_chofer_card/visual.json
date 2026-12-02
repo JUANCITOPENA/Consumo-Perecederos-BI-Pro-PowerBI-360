@@ -89,23 +89,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "41db8c976ccad3c798bd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "HTML_Tooltip_Chofer_HD"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

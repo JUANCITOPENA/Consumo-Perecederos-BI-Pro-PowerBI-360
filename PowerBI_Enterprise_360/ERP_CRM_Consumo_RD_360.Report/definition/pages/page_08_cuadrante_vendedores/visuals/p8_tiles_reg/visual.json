@@ -4,7 +4,7 @@
   "position": {
     "x": 252,
     "y": 140,
-    "z": 1050,
+    "z": 9000,
     "height": 42,
     "width": 890
   },
@@ -234,23 +234,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "dc6229260b08eba04ae4",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
-              }
-            },
-            "Property": "Macro_Region"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

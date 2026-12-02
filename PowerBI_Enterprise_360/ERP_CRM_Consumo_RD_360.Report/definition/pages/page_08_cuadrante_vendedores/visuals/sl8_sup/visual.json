@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sl8_sup",
   "position": {
     "x": 12,
     "y": 712,
-    "z": 512,
+    "z": 4000,
     "height": 66,
     "width": 228
   },
@@ -221,23 +221,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "37891cc4591fee7a4238",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Supervisores"
-              }
-            },
-            "Property": "Supervisor"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

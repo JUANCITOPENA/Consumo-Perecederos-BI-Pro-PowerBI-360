@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_bar_choferes",
   "position": {
     "x": 1374,
     "y": 220,
-    "z": 2002,
+    "z": 4000,
     "height": 396,
     "width": 530
   },
@@ -459,37 +459,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "75097f8c9332c0d99dc9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Choferes"
-              }
-            },
-            "Property": "Chofer"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "980d56e26e4905f10c4b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "OTIF Top 10 Choferes"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -4,7 +4,7 @@
   "position": {
     "x": 1572,
     "y": 140,
-    "z": 1052,
+    "z": 11000,
     "height": 42,
     "width": 336
   },
@@ -234,23 +234,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "51c5044624ec7d72ac0e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Calendario"
-              }
-            },
-            "Property": "Anio"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

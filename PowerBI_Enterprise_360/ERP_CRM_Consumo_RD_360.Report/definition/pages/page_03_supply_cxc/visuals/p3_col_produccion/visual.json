@@ -447,51 +447,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d19c54eb6f1a0873ed6f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Unidades Planificadas Prod"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "7b5604466be072c7831e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Unidades Producidas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0f2fc3e6fe6fe57e6042",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Calendario"
-              }
-            },
-            "Property": "Mes_Corto"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

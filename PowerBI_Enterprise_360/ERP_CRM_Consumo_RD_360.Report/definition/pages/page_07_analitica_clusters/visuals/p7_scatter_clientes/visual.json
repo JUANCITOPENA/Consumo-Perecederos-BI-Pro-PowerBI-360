@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p7_scatter_clientes",
   "position": {
     "x": 252,
     "y": 662,
-    "z": 2002,
+    "z": 13000,
     "height": 406,
     "width": 750
   },
@@ -50,6 +50,25 @@
             }
           ]
         },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Cartera Pendiente CxC"
+                }
+              },
+              "queryRef": "_Medidas.Cartera Pendiente CxC",
+              "nativeQueryRef": "Cartera Pendiente CxC",
+              "active": true
+            }
+          ]
+        },
         "X": {
           "projections": [
             {
@@ -84,25 +103,6 @@
               },
               "queryRef": "_Medidas.Ventas Netas",
               "nativeQueryRef": "Ventas Netas",
-              "active": true
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Cartera Pendiente CxC"
-                }
-              },
-              "queryRef": "_Medidas.Cartera Pendiente CxC",
-              "nativeQueryRef": "Cartera Pendiente CxC",
               "active": true
             }
           ]
@@ -509,79 +509,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fd3aff2f6f0acbfdc3b6",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Tipo_Negocio"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "edd01385b291f7db0b9c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Segmento_Comercial"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0402dfa57c69e4703ebc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Recuperacion Cartera"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9115ef820498860e4777",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "32d41206a8b7998f5546",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Cartera Pendiente CxC"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

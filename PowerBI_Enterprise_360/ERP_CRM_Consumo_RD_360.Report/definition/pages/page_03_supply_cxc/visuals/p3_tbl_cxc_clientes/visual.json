@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_tbl_cxc_clientes",
   "position": {
     "x": 1130,
     "y": 634,
-    "z": 3001,
+    "z": 6000,
     "height": 430,
     "width": 774
   },
@@ -592,79 +592,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "7bfffdb0a80ede79c594",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Cliente"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "db9deafd59b18501a924",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Clientes"
-              }
-            },
-            "Property": "Provincia"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b875ddd022a830c33a6b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Cartera Pendiente CxC"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6340952cad54a739bfb3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Cartera en Mora"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "924e1c4871a2c3e767b7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Recuperacion Cartera"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

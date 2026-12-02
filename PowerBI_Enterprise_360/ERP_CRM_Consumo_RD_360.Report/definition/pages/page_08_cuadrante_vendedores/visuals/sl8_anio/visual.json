@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sl8_anio",
   "position": {
     "x": 12,
     "y": 564,
-    "z": 510,
+    "z": 2000,
     "height": 66,
     "width": 228
   },
@@ -221,23 +221,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "746b00a00239522f9b8f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Calendario"
-              }
-            },
-            "Property": "Anio"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

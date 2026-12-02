@@ -4,7 +4,7 @@
   "position": {
     "x": 896,
     "y": 220,
-    "z": 2001,
+    "z": 3000,
     "height": 396,
     "width": 540
   },
@@ -445,37 +445,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9b61c1e18249ec5d4007",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
-              }
-            },
-            "Property": "Provincia"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "3c07eedf27040c65bf9f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Top 10 Provincias"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

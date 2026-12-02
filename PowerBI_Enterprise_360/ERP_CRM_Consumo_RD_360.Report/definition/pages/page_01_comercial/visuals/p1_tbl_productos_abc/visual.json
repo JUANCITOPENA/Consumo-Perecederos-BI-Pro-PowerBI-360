@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_tbl_productos_abc",
   "position": {
     "x": 866,
     "y": 634,
-    "z": 3000,
+    "z": 6000,
     "height": 430,
     "width": 1038
   },
@@ -624,107 +624,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4fbd39dd282f5f060ec9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Productos"
-              }
-            },
-            "Property": "Producto"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8168e17971aa3ca5a47d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Productos"
-              }
-            },
-            "Property": "Categoria_Fiscal_DGII"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "08c0f85c91ebb705229e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0b9e0aff34c5ff08ae54",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Margen"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "42c6865abcfb6f05802c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Cumplimiento Pedido-Factura"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5c07c160ff63dd97e1fc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Clase ABC Producto"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b7963af4a66b31051e1a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Semaforo Stock"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sl8_fuerza",
   "position": {
     "x": 12,
     "y": 786,
-    "z": 513,
+    "z": 5000,
     "height": 66,
     "width": 228
   },
@@ -221,23 +221,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "08f00326bf7e06abbb59",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Tipo_Fuerza"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

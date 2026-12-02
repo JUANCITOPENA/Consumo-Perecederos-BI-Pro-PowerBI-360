@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_bar_aging",
   "position": {
     "x": 886,
     "y": 220,
-    "z": 2001,
+    "z": 3000,
     "height": 396,
     "width": 540
   },
@@ -432,37 +432,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "b2577b00da09cb371ffd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Fact_Gestion_Cobros"
-              }
-            },
-            "Property": "Rango_Antiguedad_Saldo"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "894cca3a316650b9ac19",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Cartera Pendiente CxC"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

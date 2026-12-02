@@ -4,7 +4,7 @@
   "position": {
     "x": 1342,
     "y": 140,
-    "z": 1051,
+    "z": 10000,
     "height": 42,
     "width": 566
   },
@@ -234,23 +234,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "6374bfe2697865d478f8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Fact_Gestion_Cobros"
-              }
-            },
-            "Property": "Tipo_Pago"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

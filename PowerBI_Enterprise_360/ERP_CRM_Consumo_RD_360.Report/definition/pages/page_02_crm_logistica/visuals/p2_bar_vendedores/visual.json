@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_bar_vendedores",
   "position": {
     "x": 816,
     "y": 220,
-    "z": 2001,
+    "z": 3000,
     "height": 396,
     "width": 540
   },
@@ -474,51 +474,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "325f051406b06e8f9bcb",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Vendedor"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "27295a7261120af8ed0d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Top 10 Vendedores"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "641458b2a48a6d816262",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Meta Top 10 Vendedores"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -5,15 +5,15 @@
     "page_02_crm_logistica",
     "page_03_supply_cxc",
     "page_04_finanzas_ml",
-    "page_05_acerca_de",
     "page_06_geomapas",
     "page_07_analitica_clusters",
     "page_08_cuadrante_vendedores",
     "tooltip_vendedor",
+    "page_05_acerca_de",
     "tooltip_chofer",
     "tooltip_producto",
     "tooltip_cliente",
     "tooltip_resumen_ejecutivo"
   ],
-  "activePageName": "page_06_geomapas"
+  "activePageName": "tooltip_resumen_ejecutivo"
 }

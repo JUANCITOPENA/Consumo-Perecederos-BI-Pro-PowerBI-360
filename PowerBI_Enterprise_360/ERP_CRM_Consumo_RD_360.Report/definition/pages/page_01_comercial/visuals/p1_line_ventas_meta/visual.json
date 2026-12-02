@@ -474,51 +474,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c43cdc74d51c1217974a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "96517e2b33524f6b5a4a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Meta Comercial"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6f3a7c8b822d9322d79d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Calendario"
-              }
-            },
-            "Property": "Mes_Corto"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

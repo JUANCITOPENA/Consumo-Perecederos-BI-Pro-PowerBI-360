@@ -91,7 +91,26 @@ table _Medidas
 		displayFolder: 01. Ventas y Rentabilidad
 		lineageTag: 358c8fd6-adaa-456a-900b-c6f8be5e3ba0
 
-	measure 'Meta Comercial' = COALESCE(SUM(Fact_Metas_Comerciales[Meta_Venta_Neta]), 0)
+	measure 'Meta Comercial' =
+			VAR _geoFiltered = ISFILTERED(Dim_Geografia_RD) || ISFILTERED(Dim_Clientes) || ISFILTERED(Dim_Productos)
+			VAR _metaRaw = COALESCE(SUM(Fact_Metas_Comerciales[Meta_Venta_Neta]), 0)
+			VAR _metaAsignada =
+			    SUMX(
+			        VALUES(Dim_Vendedores[Codigo_Vendedor]),
+			        VAR _vCtx = [Ventas Netas]
+			        VAR _vTot =
+			            CALCULATE(
+			                [Ventas Netas],
+			                REMOVEFILTERS(Dim_Geografia_RD),
+			                REMOVEFILTERS(Dim_Clientes),
+			                REMOVEFILTERS(Dim_Productos)
+			            )
+			        VAR _mVen = COALESCE(CALCULATE(SUM(Fact_Metas_Comerciales[Meta_Venta_Neta])), 0)
+			        RETURN
+			            IF(_vCtx > 0 && _vTot > 0, _mVen * DIVIDE(_vCtx, _vTot, 0), 0)
+			    )
+			RETURN
+			    COALESCE(IF(_geoFiltered, _metaAsignada, _metaRaw), 0)
 		formatString: #,##0
 		displayFolder: 02. Metas, Pedidos y OKRs
 		lineageTag: d53701e1-dadc-43dd-90a3-bf7eff3a2bb3
@@ -895,7 +914,7 @@ table _Medidas
 			    "<div style='font-size:24px;font-weight:900;color:#0F172A;'>" & FORMAT(_okr, "0.0%") & "</div>" &
 			    "<div style='border-top:1px solid #E2E8F0;padding-top:5px;display:flex;justify-content:space-between;align-items:center;'><span style='font-size:11px;color:#475569;'>Meta OKR: <b>95%</b></span><span style='background:" & _okrb & ";color:" & _okrc & ";font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;'>" & IF(_okr >= 0.95, "🟢 Óptimo", IF(_okr >= 0.85, "🟡 Alerta", "🔴 Crítico")) & "</span></div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: 1184fde1-3edb-4554-b1aa-524d2733ebe4
 
@@ -947,7 +966,7 @@ table _Medidas
 			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0 16px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-left:6px solid #7C3AED;border-radius:8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#0F172A;'>" &
 			  "<div><b>🧠 INTELIGENCIA FINANCIERA, ML &amp; OKRs:</b> EBITDA Operativo de <b style='color:#059669;'>RD$ " & FORMAT(DIVIDE(_eb, 1000000, 0), "#,##0.0") & "M (" & FORMAT([% Margen EBITDA], "0.0%") & ")</b> · ROI: <b>" & FORMAT([ROI Operativo %], "0.0%") & "</b> · ROE: <b>" & FORMAT([ROE %], "0.0%") & "</b> · OKR Score: <b>" & FORMAT(_okr, "0.0%") & "</b> · Nómina + TSS: <b>" & FORMAT(DIVIDE([Costo Nomina Empresa], [Ventas Netas], 0), "0.0%") & "</b> s/ventas.</div>" &
 			  "<div style='font-size:11.5px;font-weight:800;background:#EDE9FE;color:#5B21B6;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>🤖 K-Means · Pareto 80/20 · P&amp;L</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: 713ce37e-5cbb-4756-88d1-06f2fd51ec37
 
@@ -1034,7 +1053,7 @@ table _Medidas
 			      "<div style='display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;'><span style='color:#047857;'>🟢 Top: " & _vA & "</span><span style='color:#B45309;'>🟡 Med: " & _vB & "</span><span style='color:#B91C1C;'>🔴 Mej: " & _vC & "</span></div>" &
 			    "</div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: 8c1b092c-f967-44a5-a75b-acac16384cb5
 
@@ -1129,7 +1148,7 @@ table _Medidas
 			      "</div>" &
 			    "</div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: b5087672-a0cb-44e1-9677-a6f0fecbfe84
 
@@ -1241,33 +1260,60 @@ table _Medidas
 		lineageTag: 06630a75-e651-4eeb-b868-268f2f1e60cb
 
 	measure HTML_Perfil_Autor_JPV =
-			"<div style='font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:3px solid #000000;box-shadow:6px 6px 0 #000000;border-radius:12px;padding:28px;max-width:1180px;margin:0 auto;color:#0F172A;'>" &
-			  "<div style='display:flex;gap:24px;align-items:center;border-bottom:3px solid #000;padding-bottom:20px;margin-bottom:20px;'>" &
-			    "<img src='https://avatars.githubusercontent.com/u/38921558?v=4' style='width:120px;height:120px;border-radius:50%;border:3px solid #000;box-shadow:4px 4px 0 #000;'/>" &
-			    "<div>" &
-			      "<h1 style='margin:0;font-size:28px;font-weight:900;color:#000;'>Ing. Juancito Peña Vizcaíno</h1>" &
-			      "<p style='margin:4px 0 12px 0;font-size:14px;color:#334155;font-weight:600;'>Arquitecto de Datos, Business Intelligence, Full Stack &amp; Líder I+D+i · DataIADev · Docente Universitario (Sistemas O&amp;M, 15+ años)</p>" &
-			      "<div style='display:flex;gap:8px;flex-wrap:wrap;'>" &
-			        "<span style='background:#000;color:#FFF;padding:4px 12px;font-size:11px;font-weight:800;border:2px solid #000;'>Data Analyst &amp; BI Architect</span>" &
-			        "<span style='background:#DA291C;color:#FFF;padding:4px 12px;font-size:11px;font-weight:800;border:2px solid #000;'>Full Stack Dev</span>" &
-			        "<span style='background:#1D4ED8;color:#FFF;padding:4px 12px;font-size:11px;font-weight:800;border:2px solid #000;'>AI, RAG &amp; API Expert</span>" &
-			        "<span style='background:#FACC15;color:#000;padding:4px 12px;font-size:11px;font-weight:800;border:2px solid #000;'>Líder I+D+i</span>" &
+			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:12px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;display:flex;align-items:stretch;justify-content:center;background:transparent;'>" &
+			  "<div style='width:100%;height:100%;background:#FFFFFF;border:4px solid #000000;box-shadow:8px 8px 0 #000000;border-radius:16px;padding:30px 34px;box-sizing:border-box;color:#0F172A;display:grid;grid-template-columns:440px 1fr;gap:34px;overflow:hidden;'>" &
+			    "<div style='display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;min-height:0;'>" &
+			      "<div style='flex:1;min-height:0;background:linear-gradient(180deg,#E2E8F0 0%,#F8FAFC 100%);border:3.5px solid #000000;box-shadow:6px 6px 0 #000000;border-radius:14px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;'>" &
+			        "<img src='data:image/webp;base64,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' style='width:100%;height:100%;object-fit:cover;object-position:center top;display:block;'/>" &
+			      "</div>" &
+			      "<div style='background:#F8FAFC;border:3px solid #000000;box-shadow:5px 5px 0 #000000;border-radius:12px;padding:16px 18px;flex-shrink:0;'>" &
+			        "<div style='font-size:15px;font-weight:900;color:#000000;text-transform:uppercase;letter-spacing:0.5px;border-bottom:2.5px solid #000;padding-bottom:8px;margin-bottom:10px;'>🌐 Canales Oficiales</div>" &
+			        "<div style='display:flex;flex-direction:column;gap:8px;font-size:15.5px;font-weight:700;color:#0F172A;'>" &
+			          "<div>📺 YouTube: <b style='color:#DA291C;'>@JuancitoDevV</b></div>" &
+			          "<div>💻 GitHub: <b style='color:#1E3A8A;'>github.com/JUANCITOPENA</b></div>" &
+			          "<div>💼 LinkedIn: <b>Juancito Peña Vizcaíno</b></div>" &
+			          "<div>🐦 X / Twitter: <b style='color:#0369A1;'>@JuancitoPenaV</b></div>" &
+			        "</div>" &
 			      "</div>" &
 			    "</div>" &
-			  "</div>" &
-			  "<div style='display:grid;grid-template-columns:1.2fr 0.8fr;gap:20px;'>" &
-			    "<div>" &
-			      "<h3 style='margin:0 0 8px 0;font-size:15px;font-weight:800;color:#000;'>🏛️ Arquitectura de Esta Solución Enterprise ERP + CRM + BI (RD)</h3>" &
-			      "<p style='font-size:13px;line-height:1.6;color:#334155;'>Proyecto modular PBIP/PBIR + TMDL conectado directamente a <b>SQL Server (ERP_CRM_CONSUMO_RD_PRO)</b> bajo esquema en estrella Kimball puro (<b>21 tablas · 40 relaciones activas sin ambigüedad · 95,139 registros</b>): cubre las 32 demarcaciones de República Dominicana, 50 vendedores con ruteros exclusivos sin solapamiento, 5,000 clientes con RNC/Cédula DGII válidos, Facturación Electrónica e-CF (Ley 32-23), auditoría GPS Haversine para preventa y choferes, cumplimiento Pedidos→Facturación (85%–110%), inventario FEFO, nómina RD (TSS/ISR/HE/Comisiones), Marketing ROAS, Clustering ML, Pareto 80/20 y OKRs ejecutivos.</p>" &
-			    "</div>" &
-			    "<div style='background:#F8FAFC;border:2px solid #000;padding:16px;border-radius:8px;'>" &
-			      "<h3 style='margin:0 0 10px 0;font-size:16px;font-weight:900;'>🌐 Canales Oficiales &amp; Stack</h3>" &
-			      "<div style='font-size:12px;line-height:1.9;font-weight:700;'>" &
-			        "<div>📺 YouTube: <b>@JuancitoDevV</b></div>" &
-			        "<div>💻 GitHub: <b>github.com/JUANCITOPENA</b></div>" &
-			        "<div>💼 LinkedIn: <b>Juancito Peña Vizcaíno</b></div>" &
-			        "<div>🐦 X / Twitter: <b>@JuancitoPenaV</b></div>" &
-			        "<div style='margin-top:8px;padding-top:8px;border-top:2px solid #000;font-size:11px;color:#475569;'>Stack: SQL Server · Power BI PBIP/PBIR/TMDL · DAX · Python · .NET · Flutter · IA Generativa</div>" &
+			    "<div style='display:flex;flex-direction:column;justify-content:space-between;gap:18px;height:100%;min-width:0;'>" &
+			      "<div style='border-bottom:3.5px solid #000000;padding-bottom:18px;'>" &
+			        "<div style='display:inline-block;background:#0F172A;color:#FACC15;font-size:13px;font-weight:900;padding:5px 14px;border-radius:6px;letter-spacing:0.6px;margin-bottom:10px;'>🏛️ ARQUITECTO &amp; CREADOR · DATAIADEV</div>" &
+			        "<h1 style='margin:0;font-size:44px;font-weight:900;color:#000000;line-height:1.08;letter-spacing:-0.5px;'>Ing. Juancito Peña Vizcaíno</h1>" &
+			        "<p style='margin:10px 0 16px 0;font-size:19.5px;color:#334155;font-weight:700;line-height:1.4;'>Arquitecto de Datos, Business Intelligence, Full Stack &amp; Líder I+D+i · Docente Universitario (Ingeniería en Sistemas O&amp;M, 15+ años de experiencia)</p>" &
+			        "<div style='display:flex;gap:10px;flex-wrap:wrap;'>" &
+			          "<span style='background:#000000;color:#FFFFFF;padding:7px 16px;font-size:14px;font-weight:900;border:2.5px solid #000;box-shadow:3px 3px 0 #000;'>Data Analyst &amp; BI Architect</span>" &
+			          "<span style='background:#DA291C;color:#FFFFFF;padding:7px 16px;font-size:14px;font-weight:900;border:2.5px solid #000;box-shadow:3px 3px 0 #000;'>Full Stack Dev</span>" &
+			          "<span style='background:#1D4ED8;color:#FFFFFF;padding:7px 16px;font-size:14px;font-weight:900;border:2.5px solid #000;box-shadow:3px 3px 0 #000;'>AI, RAG &amp; API Expert</span>" &
+			          "<span style='background:#FACC15;color:#000000;padding:7px 16px;font-size:14px;font-weight:900;border:2.5px solid #000;box-shadow:3px 3px 0 #000;'>Líder I+D+i</span>" &
+			        "</div>" &
+			      "</div>" &
+			      "<div style='flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;'>" &
+			        "<h2 style='margin:0;font-size:23px;font-weight:900;color:#000000;'>🚀 Arquitectura de Esta Solución Enterprise ERP + CRM + BI (RD)</h2>" &
+			        "<p style='margin:0;font-size:17.5px;line-height:1.62;color:#1E293B;font-weight:500;'>Solución modular <b>PBIP / PBIR + TMDL</b> conectada directamente a <b>SQL Server (ERP_CRM_CONSUMO_RD_PRO)</b> bajo modelado dimensional <b>Kimball Star Schema puro</b> (21 tablas · 40 relaciones activas sin ambigüedad · 95,140 registros). Integra de extremo a extremo la operación comercial, logística, financiera y fiscal de consumo masivo en República Dominicana.</p>" &
+			        "<p style='margin:0;font-size:17px;line-height:1.62;color:#334155;font-weight:500;'>Cubre las <b>32 provincias oficiales RD</b> con mapas coropléticos vectoriales, <b>50 vendedores</b> con ruteros exclusivos sin solapamiento, <b>32 choferes de flota</b>, <b>5,000 clientes</b> con RNC/Cédula DGII válidos, <b>Facturación Electrónica e-CF (Ley 32-23)</b>, auditoría GPS Haversine, inventario FEFO, Nómina RD (TSS/ISR), Marketing ROAS, Clustering ML, Pareto 80/20, OKRs y Cuadrantes de Coaching.</p>" &
+			      "</div>" &
+			      "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:14px;'>" &
+			        "<div style='background:#EFF6FF;border:2.5px solid #000;box-shadow:4px 4px 0 #000;border-radius:10px;padding:12px 14px;text-align:center;'>" &
+			          "<div style='font-size:28px;font-weight:900;color:#1E3A8A;line-height:1.1;'>21</div>" &
+			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Tablas Kimball</div>" &
+			        "</div>" &
+			        "<div style='background:#ECFDF5;border:2.5px solid #000;box-shadow:4px 4px 0 #000;border-radius:10px;padding:12px 14px;text-align:center;'>" &
+			          "<div style='font-size:28px;font-weight:900;color:#047857;line-height:1.1;'>95,140</div>" &
+			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Registros SQL</div>" &
+			        "</div>" &
+			        "<div style='background:#FEF3C7;border:2.5px solid #000;box-shadow:4px 4px 0 #000;border-radius:10px;padding:12px 14px;text-align:center;'>" &
+			          "<div style='font-size:28px;font-weight:900;color:#B45309;line-height:1.1;'>32 Prov.</div>" &
+			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Cobertura RD</div>" &
+			        "</div>" &
+			        "<div style='background:#F5F3FF;border:2.5px solid #000;box-shadow:4px 4px 0 #000;border-radius:10px;padding:12px 14px;text-align:center;'>" &
+			          "<div style='font-size:28px;font-weight:900;color:#6D28D9;line-height:1.1;'>149</div>" &
+			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Medidas DAX</div>" &
+			        "</div>" &
+			      "</div>" &
+			      "<div style='background:#0F172A;color:#FFFFFF;border:3px solid #000;border-radius:10px;padding:13px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;'>" &
+			        "<span style='font-size:14px;font-weight:900;color:#FACC15;'>⚡ STACK TECNOLÓGICO:</span>" &
+			        "<span style='font-size:14.5px;font-weight:700;color:#F8FAFC;'>SQL Server · Power BI PBIP/PBIR/TMDL · DAX · Python · .NET / C# · Flutter · IA Generativa &amp; RAG · DGII e-CF</span>" &
 			      "</div>" &
 			    "</div>" &
 			  "</div>" &
@@ -1426,87 +1472,6 @@ table _Medidas
 			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: fa0c0537-59da-4de5-bbaa-dcd4fd422c77
-
-	measure HTML_Geo_Mapa_SVG_Cruces =
-			VAR _totV = MAX(1, [Ventas Netas])
-			VAR _maxProvV = MAX(1, MAXX(ALLSELECTED(Dim_Geografia_RD[Provincia]), [Ventas Netas]))
-			VAR _dots =
-			    CONCATENATEX(
-			        FILTER(
-			            ADDCOLUMNS(
-			                VALUES(Dim_Geografia_RD[Provincia]),
-			                "_v", [Ventas Netas],
-			                "_lat", COALESCE(CALCULATE(AVERAGE(Dim_Geografia_RD[Latitud_Centro])), 18.7),
-			                "_lon", COALESCE(CALCULATE(AVERAGE(Dim_Geografia_RD[Longitud_Centro])), -70.1),
-			                "_cp", [% Cumplimiento Meta]
-			            ),
-			            [_v] > 0
-			        ),
-			        VAR _cx = INT(ROUND(MAX(22, MIN(398, (([_lon] - (-72.05)) / 3.80) * 376 + 22)), 0))
-			        VAR _cy = INT(ROUND(MAX(22, MIN(244, ((20.05 - [_lat]) / 2.55) * 222 + 18)), 0))
-			        VAR _r = INT(ROUND(6 + SQRT(DIVIDE([_v], _maxProvV, 0)) * 18, 0))
-			        VAR _pct = DIVIDE([_v], _totV, 0)
-			        VAR _col = IF([_cp] >= 1.00, "#10B981", IF([_cp] >= 0.94, "#2563EB", IF([_cp] >= 0.88, "#F59E0B", "#EF4444")))
-			        VAR _showPct = _pct >= 0.025
-			        VAR _lblTxt = FORMAT(_pct, "0.0%")
-			        RETURN
-			            "<circle cx='" & _cx & "' cy='" & _cy & "' r='" & _r & "' fill='" & _col & "' fill-opacity='0.85' stroke='#0F172A' stroke-width='1.5'/>" &
-			            IF(_showPct,
-			                "<rect x='" & (_cx - 17) & "' y='" & (_cy - _r - 14) & "' width='34' height='13' rx='3' fill='#FFFFFF' fill-opacity='0.92' stroke='#0F172A' stroke-width='0.8'/>" &
-			                "<text x='" & _cx & "' y='" & (_cy - _r - 4) & "' text-anchor='middle' font-size='9' font-weight='900' fill='#0F172A'>" & _lblTxt & "</text>",
-			                ""
-			            ),
-			        ""
-			    )
-			VAR _top3 =
-			    CONCATENATEX(
-			        TOPN(3, FILTER(ADDCOLUMNS(VALUES(Dim_Geografia_RD[Provincia]), "_v", [Ventas Netas]), [_v] > 0), [_v], DESC),
-			        "<b>" & Dim_Geografia_RD[Provincia] & "</b> (" & FORMAT(DIVIDE([_v], _totV, 0), "0.0%") & ")",
-			        " &nbsp;·&nbsp; ",
-			        [_v], DESC
-			    )
-			VAR _regRows =
-			    CONCATENATEX(
-			        ADDCOLUMNS(
-			            VALUES(Dim_Geografia_RD[Macro_Region]),
-			            "_v", [Ventas Netas],
-			            "_mg", [% Margen],
-			            "_ot", [% OTIF Entregas],
-			            "_cp", [% Cumplimiento Meta]
-			        ),
-			        VAR _pct = DIVIDE([_v], _totV, 0) * 100
-			        VAR _c = IF([_cp] >= 1.00, "#059669", IF([_cp] >= 0.92, "#2563EB", "#D97706"))
-			        RETURN
-			        "<div style='padding:8px 10px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-left:5px solid " & _c & ";border-radius:8px;flex:1;display:flex;flex-direction:column;justify-content:center;'>" &
-			          "<div style='display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;color:#0F172A;'><span>🗺️ " & Dim_Geografia_RD[Macro_Region] & "</span><span>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.0") & "M <span style='color:" & _c & ";'>(" & FORMAT(_pct,"0.0") & "%)</span></span></div>" &
-			          "<div style='background:#E2E8F0;height:8px;border-radius:5px;overflow:hidden;margin:5px 0;'><div style='background:" & _c & ";width:" & INT(ROUND(MIN(100,_pct),0)) & "%;height:100%;'></div></div>" &
-			          "<div style='display:flex;justify-content:space-between;font-size:11px;color:#334155;font-weight:800;'><span>🎯 Meta: " & FORMAT([_cp],"0.0%") & "</span><span>📊 Margen: " & FORMAT([_mg],"0.0%") & "</span><span>🚛 OTIF: " & FORMAT([_ot],"0.0%") & "</span></div>" &
-			        "</div>",
-			        "",
-			        [_v], DESC
-			    )
-			RETURN
-			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:12px 14px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;'>" &
-			  "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F172A;padding-bottom:6px;margin-bottom:8px;flex-shrink:0;'>" &
-			    "<span style='font-size:13.5px;font-weight:900;color:#0F172A;'>🧭 RADAR % PARTICIPACIÓN POR PROVINCIA RD &amp; CRUCE REGIONAL</span>" &
-			    "<span style='font-size:10.5px;font-weight:800;color:#334155;'>🟢 &ge;100% · 🔵 94-99% · 🟡 88-93% · 🔴 &lt;88%</span>" &
-			  "</div>" &
-			  "<div style='display:grid;grid-template-columns:1.12fr 0.88fr;gap:12px;flex:1;min-height:0;'>" &
-			    "<div style='background:linear-gradient(180deg,#E0F2FE 0%,#F0F9FF 100%);border:1.5px solid #7DD3FC;border-radius:10px;padding:6px;display:flex;flex-direction:column;justify-content:space-between;'>" &
-			      "<svg viewBox='0 0 420 264' preserveAspectRatio='xMidYMid meet' style='width:100%;flex:1;min-height:0;display:block;'>" &
-			        "<path d='M 45,148 L 62,102 L 105,64 L 185,48 L 265,62 L 325,88 L 386,125 L 395,152 L 352,175 L 285,172 L 222,192 L 170,224 L 138,246 L 116,222 L 96,184 L 48,170 Z' fill='#FFFFFF' stroke='#0284C7' stroke-width='2.2' stroke-linejoin='round'/>" &
-			        "<text x='210' y='15' text-anchor='middle' font-size='9.5' font-weight='900' fill='#0369A1'>ETIQUETAS = % PARTICIPACIÓN EN VENTAS · COLOR = META</text>" &
-			        _dots &
-			      "</svg>" &
-			      "<div style='font-size:10px;color:#0F172A;background:#FFFFFF;border:1px solid #BAE6FD;border-radius:6px;padding:4px 8px;text-align:center;'>🏆 Top 3: " & _top3 & "</div>" &
-			    "</div>" &
-			    "<div style='display:flex;flex-direction:column;gap:8px;height:100%;'>" &
-			      _regRows &
-			    "</div>" &
-			  "</div>" &
-			"</div>" 
-		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
-		lineageTag: fbe7d2e3-122b-4ba3-a571-577f79a3b5f6
 
 	measure HTML_KPI_Analitica_Avanzada_1x6 =
 			VAR _cli = [Clientes Activos]
@@ -2029,6 +1994,390 @@ table _Medidas
 		formatString: 0.0%
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 53ed0f44-f7f6-4788-a21b-78290107c131
+
+	measure 'Vendedor Top 1 Provincia' =
+			COALESCE(
+			    MAXX(
+			        TOPN(1, VALUES(Dim_Vendedores[Vendedor]), [Ventas Netas], DESC),
+			        Dim_Vendedores[Vendedor]
+			    ),
+			    "N/D"
+			)
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: 3bcaa6a8-245e-4890-9418-75bfdf331e6b
+
+	measure 'Foto Vendedor Top 1 Provincia' =
+			VAR _cod =
+			    MAXX(
+			        TOPN(1, VALUES(Dim_Vendedores[Codigo_Vendedor]), [Ventas Netas], DESC),
+			        Dim_Vendedores[Codigo_Vendedor]
+			    )
+			RETURN
+			    COALESCE(
+			        CALCULATE(MIN(Dim_Vendedores[Foto_URL]), Dim_Vendedores[Codigo_Vendedor] = _cod),
+			        "https://randomuser.me/api/portraits/men/32.jpg"
+			    )
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: 9cce646e-998d-4ef7-8309-86eb70f9c3fd
+		dataCategory: ImageUrl
+
+	measure 'Etiqueta Top1 Ventas vs Meta' =
+			VAR _ven = [Vendedor Top 1 Provincia]
+			VAR _v = DIVIDE([Ventas Netas], 1000000, 0)
+			VAR _m = DIVIDE([Meta Comercial], 1000000, 0)
+			VAR _cp = [% Cumplimiento Meta]
+			RETURN
+			    _ven & " | RD$ " & FORMAT(_v, "#,##0.0") & "M vs " & FORMAT(_m, "#,##0.0") & "M (" & FORMAT(_cp, "0.0%") & ")"
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: 4b906911-1c66-4ad1-89b2-090b115ef9f2
+
+	measure 'Color Semaforo Meta Provincia' =
+			VAR _cp = [% Cumplimiento Meta]
+			RETURN
+			    IF(_cp >= 1.00, "#10B981", IF(_cp >= 0.94, "#2563EB", IF(_cp >= 0.88, "#F59E0B", "#EF4444")))
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: 9654aa1f-709b-426f-a2cd-bd06449a10dc
+
+	measure HTML_Mapa_RD_Top1_Ventas_vs_Meta =
+			VAR _totV = MAX(1, [Ventas Netas])
+			VAR _selProvs = VALUES(Dim_Geografia_RD[Provincia])
+			VAR _provPolys =
+			    CONCATENATEX(
+			        ALL(Dim_Geografia_RD[Provincia]),
+			        VAR _pName = Dim_Geografia_RD[Provincia]
+			        VAR _isSel = CONTAINS(_selProvs, Dim_Geografia_RD[Provincia], _pName)
+			        VAR _v = IF(_isSel, COALESCE(CALCULATE([Ventas Netas], Dim_Geografia_RD[Provincia] = _pName), 0), 0)
+			        VAR _cp = IF(_v > 0, COALESCE(CALCULATE([% Cumplimiento Meta], Dim_Geografia_RD[Provincia] = _pName), 0), 0)
+			        VAR _d =
+			            SWITCH(
+			                _pName,
+			            "Azua", "M240,214L246,211L247,212L251,216L251,239L256,248L268,261L283,267L281,284L289,292L287,305L299,319L304,318L322,329L325,342L330,347L324,372L304,375L309,365L306,346L293,341L283,341L282,344L279,345L279,354L271,359L258,357L253,363L250,359L235,378L226,382L224,381L223,379L227,371L222,361L225,357L218,358L208,353L205,346L211,345L212,345L214,336L219,333L209,319L213,324L220,321L189,307L182,299L187,298L197,287L205,284L203,264L209,261L215,269L222,257L218,243L222,233L233,228L234,226L233,221L239,220Z",
+			            "Bahoruco", "M101,291L140,304L149,297L162,299L171,295L176,294L189,307L220,321L213,324L208,320L209,325L204,324L205,330L185,339L188,343L176,348L173,361L164,362L152,343L133,351L122,342L83,326L81,323L81,315L86,295Z",
+			            "Barahona", "M209,319L219,333L214,336L212,344L205,347L213,357L225,357L222,361L227,371L226,377L221,378L217,370L200,365L203,366L193,380L205,402L201,413L156,472L156,461L149,450L142,455L123,440L124,432L127,434L130,433L134,427L130,415L135,414L136,413L126,407L126,400L128,397L131,396L141,398L132,375L138,367L144,372L153,374L158,374L167,371L174,359L172,352L188,343L185,339L205,330L204,324L209,325Z",
+			            "Dajabón", "M58,65L79,74L107,71L109,77L128,88L119,101L117,135L111,136L106,135L111,144L106,151L92,147L90,149L89,154L81,159L69,157L61,148L60,148L60,151L55,147L48,136L63,126L68,129L71,110L69,94L57,78Z",
+			            "Distrito Nacional", "M436,341L436,339L438,337L438,331L430,323L433,322L433,319L434,317L436,315L438,316L440,318L440,321L443,322L445,325L448,324L456,322L459,325L457,332L449,335L447,338L445,339L438,341Z",
+			            "Duarte", "M385,99L400,107L403,117L402,125L409,138L423,140L426,150L472,167L478,167L481,162L504,166L499,174L486,181L490,191L458,192L458,202L456,203L449,203L451,191L438,184L432,187L413,177L403,180L401,176L397,180L392,175L386,180L378,176L369,179L354,164L351,153L356,147L361,122L378,113L374,109L382,104Z",
+			            "El Seibo", "M616,202L633,215L644,214L644,208L659,205L676,214L691,216L678,234L686,250L686,258L685,260L672,275L661,275L661,287L653,286L643,305L627,319L629,307L618,309L604,297L592,293L600,264L575,234L579,222L594,231L605,233L606,232L608,230L607,228L603,223L599,221L596,215L596,211L607,208L616,213L618,210L617,205L616,203L613,203L615,202Z",
+			            "Elías Piña", "M111,144L120,147L123,151L123,155L146,169L143,185L131,189L124,183L117,182L114,183L105,210L92,210L90,212L82,222L84,228L81,233L80,238L84,236L84,244L85,248L81,254L94,263L91,270L95,276L103,278L103,289L45,283L59,274L61,239L52,232L49,223L49,221L37,218L28,224L27,224L27,220L38,210L48,212L51,204L66,194L66,187L77,184L81,172L78,171L83,164L82,163L80,160L89,154L90,149L92,147L106,151L108,147Z",
+			            "Espaillat", "M351,50L374,66L395,71L411,69L410,80L395,88L386,88L387,93L385,99L378,96L371,85L360,90L355,100L341,87L336,99L338,118L331,140L324,143L319,128L312,133L299,128L306,126L306,104L314,99L322,66L337,62L347,64Z",
+			            "Hato Mayor", "M601,208L599,210L596,211L596,215L607,228L608,230L606,232L577,222L575,234L600,266L596,287L590,296L588,297L583,297L582,309L571,320L552,287L553,274L546,264L550,253L565,237L546,233L509,210L515,193L539,191L549,196L552,195L552,190L544,191L558,188L564,193L565,199L580,201L590,208Z",
+			            "Hermanas Mirabal", "M331,140L338,118L336,99L341,87L355,100L364,87L374,86L382,104L374,109L378,113L361,122L356,147L351,153L353,161L342,162Z",
+			            "Independencia", "M45,283L101,291L86,295L81,315L81,323L83,326L122,342L133,351L152,343L164,362L173,361L172,364L167,371L158,374L138,367L132,375L132,376L138,387L141,398L128,397L126,407L110,393L80,384L62,372L68,360L47,351L36,340L29,336L23,334L21,328L28,326L28,323L12,306L9,300L0,296L10,289L14,291L18,294L23,291L27,293L28,295L42,295Z",
+			            "La Altagracia", "M697,393L722,402L733,401L739,411L723,408L714,412L699,407L693,398ZM691,216L711,228L744,261L788,293L792,300L776,333L766,341L762,360L757,361L734,352L730,353L732,363L724,380L724,390L703,392L702,387L700,392L700,390L699,385L687,362L680,353L668,347L679,320L678,320L678,312L666,300L659,283L661,274L672,275L685,260L686,258L686,250L678,234Z",
+			            "La Romana", "M644,352L647,356L648,361L643,359L641,358ZM627,318L643,305L654,286L657,287L661,287L666,300L678,312L678,320L679,320L668,347L656,344L633,349L629,349L621,330Z",
+			            "La Vega", "M299,128L312,133L319,128L324,143L331,140L342,162L349,160L353,161L372,179L366,184L358,184L347,195L347,190L344,188L338,186L331,195L319,196L321,218L300,238L316,257L317,268L311,276L303,279L303,284L281,285L283,267L268,261L256,248L251,239L251,216L247,212L246,211L240,214L234,197L273,176L277,166L285,170L286,152L271,146L270,139L283,137Z",
+			            "María Trinidad Sánchez", "M434,57L443,59L456,72L452,88L460,96L459,112L465,126L484,150L476,151L479,158L474,163L477,165L478,167L426,150L423,140L409,138L402,125L403,117L400,107L385,99L386,88L395,88L409,81L416,62Z",
+			            "Monseñor Nouel", "M317,260L300,238L321,218L319,196L331,195L338,186L344,188L352,203L351,210L352,213L359,215L383,245L378,248L378,255L377,257L366,264L367,271L361,278L346,269L333,271Z",
+			            "Monte Cristi", "M101,5L111,6L135,17L169,22L171,34L188,41L183,57L185,70L178,71L180,78L181,83L177,90L171,88L169,92L166,92L154,85L135,92L130,85L128,88L109,78L107,71L80,74L60,68L53,54L60,46L55,34L50,40L49,35L74,18L76,8L81,12L84,7Z",
+			            "Monte Plata", "M484,192L538,228L555,237L565,237L549,255L544,254L539,259L523,291L510,288L501,294L490,294L477,308L474,298L470,298L469,297L470,290L466,290L460,279L449,282L440,278L440,283L434,288L423,289L418,285L407,284L400,272L385,266L377,257L379,247L388,241L403,242L406,237L410,237L414,234L422,237L425,232L438,237L447,221L445,211L449,203L458,202L458,192Z",
+			            "Pedernales", "M104,523L110,525L111,529L112,531L115,531L109,538L103,540L99,540L98,540L97,537ZM62,372L83,386L110,393L136,411L130,415L134,427L130,433L127,434L124,432L124,442L141,455L149,450L157,466L155,476L146,483L136,510L126,526L102,492L68,489L76,480L78,481L80,480L81,477L81,474L71,459L76,453L72,443L54,431L60,416L57,404L49,397Z",
+			            "Peravia", "M355,324L360,324L363,326L370,336L375,335L376,342L379,339L384,342L370,353L374,358L379,357L379,360L380,364L392,376L393,385L380,387L379,386L372,384L365,386L360,386L347,384L323,394L310,390L311,387L313,387L311,390L323,388L306,376L324,372L329,340L349,331L351,328Z",
+			            "Puerto Plata", "M214,0L228,6L251,6L263,24L271,22L296,39L319,41L322,35L327,34L335,34L351,50L351,60L345,65L324,64L314,94L295,88L295,72L279,64L279,77L271,81L257,68L232,64L218,52L209,53L201,45L171,34L171,14L178,19L188,18Z",
+			            "Samaná", "M596,129L601,131L593,146L614,144L614,147L612,152L602,159L599,170L575,166L559,170L513,161L509,181L511,188L510,190L511,193L515,193L509,210L484,192L490,191L486,181L499,174L504,166L481,162L480,163L478,167L474,163L479,158L476,151L484,150L481,147L480,144L494,149L520,144L529,138L547,138L576,148L578,142Z",
+			            "San Cristóbal", "M377,257L396,272L394,277L402,295L398,296L397,302L406,321L412,319L418,328L417,329L414,329L417,335L428,331L431,338L397,386L391,383L392,376L380,364L379,360L379,357L374,358L370,353L384,342L379,339L376,342L375,335L370,336L369,331L355,324L350,316L354,279L356,275L363,276L367,270L366,264Z",
+			            "San José de Ocoa", "M317,260L333,271L346,269L356,275L350,293L353,298L353,303L350,316L355,324L349,331L330,338L329,340L328,344L321,327L299,319L287,305L289,292L281,285L303,284L303,279L311,276L317,268L316,262Z",
+			            "San Juan", "M146,169L149,173L164,172L183,180L185,183L189,185L190,189L190,194L205,201L207,207L224,202L239,211L240,218L239,220L232,221L234,225L222,233L217,243L219,249L222,255L218,264L214,269L209,261L207,261L204,262L205,284L197,287L187,298L176,294L171,295L162,299L149,297L140,304L119,295L107,295L101,291L103,278L95,276L91,270L94,263L81,254L85,248L84,244L84,236L80,238L81,233L84,228L82,222L90,212L92,210L105,210L114,183L117,182L124,183L131,189L143,185Z",
+			            "San Pedro de Macorís", "M548,256L547,258L546,264L554,282L552,286L552,287L571,320L582,309L583,297L592,293L604,297L618,309L629,307L621,328L629,349L607,343L602,335L533,346L535,332L525,331L514,321L522,307L522,298L519,296L539,259Z",
+			            "Santiago", "M246,66L257,68L271,81L279,77L278,64L289,69L295,72L295,88L314,94L314,99L306,104L306,126L270,139L271,146L286,152L285,170L277,166L273,176L257,182L255,186L254,188L240,195L234,195L234,206L218,202L207,207L205,201L190,194L190,189L189,185L185,183L183,180L167,173L168,161L162,153L165,151L163,137L169,135L169,134L169,130L174,126L184,128L193,120L196,118L199,118L196,110L199,109L200,106L212,112L223,107L231,112L242,111L244,108L239,106L237,102L240,90L231,85L230,78L239,84Z",
+			            "Santiago Rodríguez", "M128,88L130,85L135,92L142,92L154,85L166,92L169,92L171,88L177,90L179,102L200,106L196,110L199,118L196,118L193,120L184,128L174,126L169,130L169,134L169,135L163,137L165,151L162,153L168,161L167,173L149,173L106,139L106,135L111,136L117,135L119,101L122,96Z",
+			            "Santo Domingo", "M396,272L397,271L400,272L408,285L418,285L423,289L434,288L440,283L440,278L449,282L460,279L466,290L470,290L469,297L470,298L474,298L477,308L490,294L501,294L510,288L514,288L523,291L519,296L522,298L522,307L514,321L525,331L535,332L533,346L519,337L513,336L511,338L510,347L503,345L496,335L457,332L459,325L445,325L436,315L430,323L438,331L438,337L436,339L436,341L430,342L428,331L417,335L416,323L413,321L412,319L406,321L397,302L398,296L402,295Z",
+			            "Sánchez Ramírez", "M371,179L378,176L386,180L392,175L397,180L401,176L403,180L413,177L432,187L438,184L451,191L445,211L447,221L440,235L438,237L434,237L425,232L422,237L414,234L410,237L406,237L403,242L388,241L384,243L383,245L359,215L352,213L351,210L352,203L348,199L347,195L358,184L366,184Z",
+			            "Valverde", "M188,41L203,46L205,51L209,53L218,52L232,64L246,66L239,84L230,78L231,85L240,90L237,102L239,106L244,108L242,111L231,112L223,107L212,112L179,101L177,90L181,83L180,77L178,71L184,70Z",
+			                ""
+			            )
+			        VAR _fill =
+			            IF(
+			                _v <= 0,
+			                "#E2E8F0",
+			                IF(_cp >= 1.00, "#10B981", IF(_cp >= 0.94, "#2563EB", IF(_cp >= 0.88, "#F59E0B", "#EF4444")))
+			            )
+			        VAR _stroke = IF(_v <= 0, "#CBD5E1", "#FFFFFF")
+			        RETURN
+			            IF(
+			                LEN(_d) > 0,
+			                "<path d='" & _d & "' fill='" & _fill & "' stroke='" & _stroke & "' stroke-width='1.8' stroke-linejoin='round'/>",
+			                ""
+			            ),
+			        ""
+			    )
+			VAR _callouts =
+			    CONCATENATEX(
+			        FILTER(
+			            ADDCOLUMNS(
+			                _selProvs,
+			                "_v", [Ventas Netas],
+			                "_m", [Meta Comercial],
+			                "_cp", [% Cumplimiento Meta]
+			            ),
+			            [_v] > 0 && Dim_Geografia_RD[Provincia] IN {"Santo Domingo", "Santiago", "La Altagracia", "Barahona"}
+			        ),
+			        VAR _pName = Dim_Geografia_RD[Provincia]
+			        VAR _ven = COALESCE(CALCULATE([Vendedor Top 1 Provincia], Dim_Geografia_RD[Provincia] = _pName), "N/D")
+			        VAR _sp = FIND(" ", _ven & " ", 1, 14)
+			        VAR _vShort = LEFT(_ven, MIN(14, _sp - 1))
+			        VAR _col = IF([_cp] >= 1.00, "#059669", IF([_cp] >= 0.94, "#1D4ED8", IF([_cp] >= 0.88, "#D97706", "#DC2626")))
+			        VAR _px = SWITCH(_pName, "Santo Domingo", 480, "Santiago", 268, "La Altagracia", 715, 190)
+			        VAR _py = SWITCH(_pName, "Santo Domingo", 322, "Santiago", 136, "La Altagracia", 300, 392)
+			        VAR _bx = SWITCH(_pName, "Santo Domingo", 438, "Santiago", 10, "La Altagracia", 578, 214)
+			        VAR _by = SWITCH(_pName, "Santo Domingo", 458, "Santiago", -42, "La Altagracia", 48, 466)
+			        VAR _ax = SWITCH(_pName, "Santo Domingo", 538, "Santiago", 150, "La Altagracia", 678, 314)
+			        VAR _ay = SWITCH(_pName, "Santo Domingo", 458, "Santiago", 18, "La Altagracia", 108, 466)
+			        VAR _tit = SWITCH(_pName, "Santo Domingo", "SANTO DOMINGO", "Santiago", "SANTIAGO", "La Altagracia", "LA ALTAGRACIA", "BARAHONA / SUR")
+			        RETURN
+			            "<line x1='" & _px & "' y1='" & _py & "' x2='" & _ax & "' y2='" & _ay & "' stroke='#0F172A' stroke-width='2' stroke-dasharray='4 3'/>" &
+			            "<circle cx='" & _px & "' cy='" & _py & "' r='6' fill='" & _col & "' stroke='#FFFFFF' stroke-width='2.2'/>" &
+			            "<rect x='" & _bx & "' y='" & _by & "' width='204' height='60' rx='8' fill='#FFFFFF' stroke='" & _col & "' stroke-width='2.4'/>" &
+			            "<text x='" & (_bx + 10) & "' y='" & (_by + 19) & "' font-size='13' font-weight='900' fill='#0F172A'>" & _tit & "</text>" &
+			            "<text x='" & (_bx + 10) & "' y='" & (_by + 37) & "' font-size='12' font-weight='700' fill='#334155'>Top 1: " & _vShort & "</text>" &
+			            "<text x='" & (_bx + 10) & "' y='" & (_by + 53) & "' font-size='12' font-weight='900' fill='" & _col & "'>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.0") & "M vs " & FORMAT(DIVIDE([_m],1000000,0),"#,##0.0") & "M (" & FORMAT([_cp],"0%") & ")</text>",
+			        ""
+			    )
+			VAR _top5Cards =
+			    CONCATENATEX(
+			        TOPN(
+			            5,
+			            FILTER(
+			                ADDCOLUMNS(
+			                    _selProvs,
+			                    "_v", [Ventas Netas],
+			                    "_m", [Meta Comercial],
+			                    "_cp", [% Cumplimiento Meta]
+			                ),
+			                [_v] > 0
+			            ),
+			            [_v], DESC
+			        ),
+			        VAR _pName = Dim_Geografia_RD[Provincia]
+			        VAR _nVen = COALESCE(CALCULATE(DISTINCTCOUNT(Fact_Ventas[Codigo_Vendedor]), Dim_Geografia_RD[Provincia] = _pName), 0)
+			        VAR _ven = COALESCE(CALCULATE([Vendedor Top 1 Provincia], Dim_Geografia_RD[Provincia] = _pName), "Líder")
+			        VAR _foto = COALESCE(CALCULATE([Foto Vendedor Top 1 Provincia], Dim_Geografia_RD[Provincia] = _pName), "https://randomuser.me/api/portraits/men/32.jpg")
+			        VAR _c = IF([_cp] >= 1.00, "#059669", IF([_cp] >= 0.94, "#2563EB", IF([_cp] >= 0.88, "#D97706", "#DC2626")))
+			        VAR _bg = IF([_cp] >= 1.00, "#DCFCE7", IF([_cp] >= 0.94, "#DBEAFE", IF([_cp] >= 0.88, "#FEF3C7", "#FEE2E2")))
+			        VAR _barW = INT(ROUND(MIN(100, MAX(12, [_cp] * 100)), 0))
+			        RETURN
+			        "<div style='display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-left:5px solid " & _c & ";border-radius:8px;padding:6px 8px;flex:1;'>" &
+			          "<img src='" & _foto & "' style='width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid " & _c & ";flex-shrink:0;'/>" &
+			          "<div style='flex:1;min-width:0;'>" &
+			            "<div style='display:flex;justify-content:space-between;align-items:center;gap:4px;'>" &
+			              "<span style='font-size:11.5px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>📍 " & _pName & " <span style='color:#64748B;font-size:10px;font-weight:700;'>(" & FORMAT(_nVen,"#,##0") & " ven)</span></span>" &
+			              "<span style='background:" & _bg & ";color:" & _c & ";font-size:10px;font-weight:900;padding:1px 6px;border-radius:5px;white-space:nowrap;'>" & FORMAT([_cp],"0.0%") & "</span>" &
+			            "</div>" &
+			            "<div style='font-size:10px;color:#475569;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>🏆 Top 1: " & _ven & "</div>" &
+			            "<div style='display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:10px;font-weight:800;color:#0F172A;'>" &
+			              "<span>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.0") & "M <span style='color:#64748B;font-weight:700;'>/ Meta " & FORMAT(DIVIDE([_m],1000000,0),"#,##0.0") & "M</span></span>" &
+			              "<span style='color:" & _c & ";'>" & FORMAT(DIVIDE([_v],_totV,0),"0.0%") & "</span>" &
+			            "</div>" &
+			            "<div style='background:#E2E8F0;height:4px;border-radius:3px;overflow:hidden;margin-top:2px;'><div style='background:" & _c & ";width:" & _barW & "%;height:100%;'></div></div>" &
+			          "</div>" &
+			        "</div>",
+			        "",
+			        [_v], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:10px 12px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;'>" &
+			  "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F172A;padding-bottom:5px;margin-bottom:7px;flex-shrink:0;'>" &
+			    "<span style='font-size:12.5px;font-weight:900;color:#0F172A;'>🇩🇴 MAPA COROPLÉTICO RD (32 PROVINCIAS) · VENDEDOR TOP 1 &amp; VENTAS VS META</span>" &
+			    "<span style='font-size:10px;font-weight:800;color:#334155;'>🟢 &ge;100% · 🔵 94-99% · 🟡 88-93% · 🔴 &lt;88%</span>" &
+			  "</div>" &
+			  "<div style='display:grid;grid-template-columns:1.38fr 0.62fr;gap:10px;flex:1;min-height:0;'>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:10px;padding:4px;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;'>" &
+			      "<svg viewBox='0 -48 793 605' preserveAspectRatio='xMidYMid meet' style='width:100%;height:100%;display:block;'>" &
+			        _provPolys &
+			        _callouts &
+			      "</svg>" &
+			    "</div>" &
+			    "<div style='display:flex;flex-direction:column;gap:5px;height:100%;min-height:0;'>" &
+			      "<div style='font-size:10.5px;font-weight:900;color:#1E3A8A;text-transform:uppercase;letter-spacing:0.3px;flex-shrink:0;'>🏆 Top 5 Plazas · Líder &amp; Meta</div>" &
+			      _top5Cards &
+			    "</div>" &
+			  "</div>" &
+			"</div>"
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: 8eddcbd3-fba5-40d2-b621-ac1d94d2835f
+
+	measure 'Chofer Top 1 Provincia' =
+			COALESCE(
+			    MAXX(
+			        TOPN(1, VALUES(Dim_Choferes[Chofer]), [Total Despachos], DESC),
+			        Dim_Choferes[Chofer]
+			    ),
+			    "N/D"
+			)
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: 33e0b8c1-7b66-4369-aa5b-5f01cd09e782
+
+	measure 'Foto Chofer Top 1 Provincia' =
+			VAR _cod =
+			    MAXX(
+			        TOPN(1, VALUES(Dim_Choferes[Codigo_Chofer]), [Total Despachos], DESC),
+			        Dim_Choferes[Codigo_Chofer]
+			    )
+			RETURN
+			    COALESCE(
+			        CALCULATE(MIN(Dim_Choferes[Foto_URL]), Dim_Choferes[Codigo_Chofer] = _cod),
+			        "https://randomuser.me/api/portraits/men/45.jpg"
+			    )
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: aeff065e-8a8d-465c-a3ac-91681f2ed9e3
+		dataCategory: ImageUrl
+
+	measure HTML_Mapa_RD_Choferes_Logistica =
+			VAR _totDesp = MAX(1, [Total Despachos])
+			VAR _selProvs = VALUES(Dim_Geografia_RD[Provincia])
+			VAR _provPolys =
+			    CONCATENATEX(
+			        ALL(Dim_Geografia_RD[Provincia]),
+			        VAR _pName = Dim_Geografia_RD[Provincia]
+			        VAR _isSel = CONTAINS(_selProvs, Dim_Geografia_RD[Provincia], _pName)
+			        VAR _dp = IF(_isSel, COALESCE(CALCULATE([Total Despachos], Dim_Geografia_RD[Provincia] = _pName), 0), 0)
+			        VAR _ot = IF(_dp > 0, COALESCE(CALCULATE([% OTIF Entregas], Dim_Geografia_RD[Provincia] = _pName), 0), 0)
+			        VAR _d =
+			            SWITCH(
+			                _pName,
+			            "Azua", "M240,214L246,211L247,212L251,216L251,239L256,248L268,261L283,267L281,284L289,292L287,305L299,319L304,318L322,329L325,342L330,347L324,372L304,375L309,365L306,346L293,341L283,341L282,344L279,345L279,354L271,359L258,357L253,363L250,359L235,378L226,382L224,381L223,379L227,371L222,361L225,357L218,358L208,353L205,346L211,345L212,345L214,336L219,333L209,319L213,324L220,321L189,307L182,299L187,298L197,287L205,284L203,264L209,261L215,269L222,257L218,243L222,233L233,228L234,226L233,221L239,220Z",
+			            "Bahoruco", "M101,291L140,304L149,297L162,299L171,295L176,294L189,307L220,321L213,324L208,320L209,325L204,324L205,330L185,339L188,343L176,348L173,361L164,362L152,343L133,351L122,342L83,326L81,323L81,315L86,295Z",
+			            "Barahona", "M209,319L219,333L214,336L212,344L205,347L213,357L225,357L222,361L227,371L226,377L221,378L217,370L200,365L203,366L193,380L205,402L201,413L156,472L156,461L149,450L142,455L123,440L124,432L127,434L130,433L134,427L130,415L135,414L136,413L126,407L126,400L128,397L131,396L141,398L132,375L138,367L144,372L153,374L158,374L167,371L174,359L172,352L188,343L185,339L205,330L204,324L209,325Z",
+			            "Dajabón", "M58,65L79,74L107,71L109,77L128,88L119,101L117,135L111,136L106,135L111,144L106,151L92,147L90,149L89,154L81,159L69,157L61,148L60,148L60,151L55,147L48,136L63,126L68,129L71,110L69,94L57,78Z",
+			            "Distrito Nacional", "M436,341L436,339L438,337L438,331L430,323L433,322L433,319L434,317L436,315L438,316L440,318L440,321L443,322L445,325L448,324L456,322L459,325L457,332L449,335L447,338L445,339L438,341Z",
+			            "Duarte", "M385,99L400,107L403,117L402,125L409,138L423,140L426,150L472,167L478,167L481,162L504,166L499,174L486,181L490,191L458,192L458,202L456,203L449,203L451,191L438,184L432,187L413,177L403,180L401,176L397,180L392,175L386,180L378,176L369,179L354,164L351,153L356,147L361,122L378,113L374,109L382,104Z",
+			            "El Seibo", "M616,202L633,215L644,214L644,208L659,205L676,214L691,216L678,234L686,250L686,258L685,260L672,275L661,275L661,287L653,286L643,305L627,319L629,307L618,309L604,297L592,293L600,264L575,234L579,222L594,231L605,233L606,232L608,230L607,228L603,223L599,221L596,215L596,211L607,208L616,213L618,210L617,205L616,203L613,203L615,202Z",
+			            "Elías Piña", "M111,144L120,147L123,151L123,155L146,169L143,185L131,189L124,183L117,182L114,183L105,210L92,210L90,212L82,222L84,228L81,233L80,238L84,236L84,244L85,248L81,254L94,263L91,270L95,276L103,278L103,289L45,283L59,274L61,239L52,232L49,223L49,221L37,218L28,224L27,224L27,220L38,210L48,212L51,204L66,194L66,187L77,184L81,172L78,171L83,164L82,163L80,160L89,154L90,149L92,147L106,151L108,147Z",
+			            "Espaillat", "M351,50L374,66L395,71L411,69L410,80L395,88L386,88L387,93L385,99L378,96L371,85L360,90L355,100L341,87L336,99L338,118L331,140L324,143L319,128L312,133L299,128L306,126L306,104L314,99L322,66L337,62L347,64Z",
+			            "Hato Mayor", "M601,208L599,210L596,211L596,215L607,228L608,230L606,232L577,222L575,234L600,266L596,287L590,296L588,297L583,297L582,309L571,320L552,287L553,274L546,264L550,253L565,237L546,233L509,210L515,193L539,191L549,196L552,195L552,190L544,191L558,188L564,193L565,199L580,201L590,208Z",
+			            "Hermanas Mirabal", "M331,140L338,118L336,99L341,87L355,100L364,87L374,86L382,104L374,109L378,113L361,122L356,147L351,153L353,161L342,162Z",
+			            "Independencia", "M45,283L101,291L86,295L81,315L81,323L83,326L122,342L133,351L152,343L164,362L173,361L172,364L167,371L158,374L138,367L132,375L132,376L138,387L141,398L128,397L126,407L110,393L80,384L62,372L68,360L47,351L36,340L29,336L23,334L21,328L28,326L28,323L12,306L9,300L0,296L10,289L14,291L18,294L23,291L27,293L28,295L42,295Z",
+			            "La Altagracia", "M697,393L722,402L733,401L739,411L723,408L714,412L699,407L693,398ZM691,216L711,228L744,261L788,293L792,300L776,333L766,341L762,360L757,361L734,352L730,353L732,363L724,380L724,390L703,392L702,387L700,392L700,390L699,385L687,362L680,353L668,347L679,320L678,320L678,312L666,300L659,283L661,274L672,275L685,260L686,258L686,250L678,234Z",
+			            "La Romana", "M644,352L647,356L648,361L643,359L641,358ZM627,318L643,305L654,286L657,287L661,287L666,300L678,312L678,320L679,320L668,347L656,344L633,349L629,349L621,330Z",
+			            "La Vega", "M299,128L312,133L319,128L324,143L331,140L342,162L349,160L353,161L372,179L366,184L358,184L347,195L347,190L344,188L338,186L331,195L319,196L321,218L300,238L316,257L317,268L311,276L303,279L303,284L281,285L283,267L268,261L256,248L251,239L251,216L247,212L246,211L240,214L234,197L273,176L277,166L285,170L286,152L271,146L270,139L283,137Z",
+			            "María Trinidad Sánchez", "M434,57L443,59L456,72L452,88L460,96L459,112L465,126L484,150L476,151L479,158L474,163L477,165L478,167L426,150L423,140L409,138L402,125L403,117L400,107L385,99L386,88L395,88L409,81L416,62Z",
+			            "Monseñor Nouel", "M317,260L300,238L321,218L319,196L331,195L338,186L344,188L352,203L351,210L352,213L359,215L383,245L378,248L378,255L377,257L366,264L367,271L361,278L346,269L333,271Z",
+			            "Monte Cristi", "M101,5L111,6L135,17L169,22L171,34L188,41L183,57L185,70L178,71L180,78L181,83L177,90L171,88L169,92L166,92L154,85L135,92L130,85L128,88L109,78L107,71L80,74L60,68L53,54L60,46L55,34L50,40L49,35L74,18L76,8L81,12L84,7Z",
+			            "Monte Plata", "M484,192L538,228L555,237L565,237L549,255L544,254L539,259L523,291L510,288L501,294L490,294L477,308L474,298L470,298L469,297L470,290L466,290L460,279L449,282L440,278L440,283L434,288L423,289L418,285L407,284L400,272L385,266L377,257L379,247L388,241L403,242L406,237L410,237L414,234L422,237L425,232L438,237L447,221L445,211L449,203L458,202L458,192Z",
+			            "Pedernales", "M104,523L110,525L111,529L112,531L115,531L109,538L103,540L99,540L98,540L97,537ZM62,372L83,386L110,393L136,411L130,415L134,427L130,433L127,434L124,432L124,442L141,455L149,450L157,466L155,476L146,483L136,510L126,526L102,492L68,489L76,480L78,481L80,480L81,477L81,474L71,459L76,453L72,443L54,431L60,416L57,404L49,397Z",
+			            "Peravia", "M355,324L360,324L363,326L370,336L375,335L376,342L379,339L384,342L370,353L374,358L379,357L379,360L380,364L392,376L393,385L380,387L379,386L372,384L365,386L360,386L347,384L323,394L310,390L311,387L313,387L311,390L323,388L306,376L324,372L329,340L349,331L351,328Z",
+			            "Puerto Plata", "M214,0L228,6L251,6L263,24L271,22L296,39L319,41L322,35L327,34L335,34L351,50L351,60L345,65L324,64L314,94L295,88L295,72L279,64L279,77L271,81L257,68L232,64L218,52L209,53L201,45L171,34L171,14L178,19L188,18Z",
+			            "Samaná", "M596,129L601,131L593,146L614,144L614,147L612,152L602,159L599,170L575,166L559,170L513,161L509,181L511,188L510,190L511,193L515,193L509,210L484,192L490,191L486,181L499,174L504,166L481,162L480,163L478,167L474,163L479,158L476,151L484,150L481,147L480,144L494,149L520,144L529,138L547,138L576,148L578,142Z",
+			            "San Cristóbal", "M377,257L396,272L394,277L402,295L398,296L397,302L406,321L412,319L418,328L417,329L414,329L417,335L428,331L431,338L397,386L391,383L392,376L380,364L379,360L379,357L374,358L370,353L384,342L379,339L376,342L375,335L370,336L369,331L355,324L350,316L354,279L356,275L363,276L367,270L366,264Z",
+			            "San José de Ocoa", "M317,260L333,271L346,269L356,275L350,293L353,298L353,303L350,316L355,324L349,331L330,338L329,340L328,344L321,327L299,319L287,305L289,292L281,285L303,284L303,279L311,276L317,268L316,262Z",
+			            "San Juan", "M146,169L149,173L164,172L183,180L185,183L189,185L190,189L190,194L205,201L207,207L224,202L239,211L240,218L239,220L232,221L234,225L222,233L217,243L219,249L222,255L218,264L214,269L209,261L207,261L204,262L205,284L197,287L187,298L176,294L171,295L162,299L149,297L140,304L119,295L107,295L101,291L103,278L95,276L91,270L94,263L81,254L85,248L84,244L84,236L80,238L81,233L84,228L82,222L90,212L92,210L105,210L114,183L117,182L124,183L131,189L143,185Z",
+			            "San Pedro de Macorís", "M548,256L547,258L546,264L554,282L552,286L552,287L571,320L582,309L583,297L592,293L604,297L618,309L629,307L621,328L629,349L607,343L602,335L533,346L535,332L525,331L514,321L522,307L522,298L519,296L539,259Z",
+			            "Santiago", "M246,66L257,68L271,81L279,77L278,64L289,69L295,72L295,88L314,94L314,99L306,104L306,126L270,139L271,146L286,152L285,170L277,166L273,176L257,182L255,186L254,188L240,195L234,195L234,206L218,202L207,207L205,201L190,194L190,189L189,185L185,183L183,180L167,173L168,161L162,153L165,151L163,137L169,135L169,134L169,130L174,126L184,128L193,120L196,118L199,118L196,110L199,109L200,106L212,112L223,107L231,112L242,111L244,108L239,106L237,102L240,90L231,85L230,78L239,84Z",
+			            "Santiago Rodríguez", "M128,88L130,85L135,92L142,92L154,85L166,92L169,92L171,88L177,90L179,102L200,106L196,110L199,118L196,118L193,120L184,128L174,126L169,130L169,134L169,135L163,137L165,151L162,153L168,161L167,173L149,173L106,139L106,135L111,136L117,135L119,101L122,96Z",
+			            "Santo Domingo", "M396,272L397,271L400,272L408,285L418,285L423,289L434,288L440,283L440,278L449,282L460,279L466,290L470,290L469,297L470,298L474,298L477,308L490,294L501,294L510,288L514,288L523,291L519,296L522,298L522,307L514,321L525,331L535,332L533,346L519,337L513,336L511,338L510,347L503,345L496,335L457,332L459,325L445,325L436,315L430,323L438,331L438,337L436,339L436,341L430,342L428,331L417,335L416,323L413,321L412,319L406,321L397,302L398,296L402,295Z",
+			            "Sánchez Ramírez", "M371,179L378,176L386,180L392,175L397,180L401,176L403,180L413,177L432,187L438,184L451,191L445,211L447,221L440,235L438,237L434,237L425,232L422,237L414,234L410,237L406,237L403,242L388,241L384,243L383,245L359,215L352,213L351,210L352,203L348,199L347,195L358,184L366,184Z",
+			            "Valverde", "M188,41L203,46L205,51L209,53L218,52L232,64L246,66L239,84L230,78L231,85L240,90L237,102L239,106L244,108L242,111L231,112L223,107L212,112L179,101L177,90L181,83L180,77L178,71L184,70Z",
+			                ""
+			            )
+			        VAR _fill =
+			            IF(
+			                _dp <= 0,
+			                "#E2E8F0",
+			                IF(_ot >= 0.88, "#10B981", IF(_ot >= 0.84, "#2563EB", IF(_ot >= 0.80, "#F59E0B", "#EF4444")))
+			            )
+			        VAR _stroke = IF(_dp <= 0, "#CBD5E1", "#FFFFFF")
+			        RETURN
+			            IF(
+			                LEN(_d) > 0,
+			                "<path d='" & _d & "' fill='" & _fill & "' stroke='" & _stroke & "' stroke-width='1.8' stroke-linejoin='round'/>",
+			                ""
+			            ),
+			        ""
+			    )
+			VAR _callouts =
+			    CONCATENATEX(
+			        FILTER(
+			            ADDCOLUMNS(
+			                _selProvs,
+			                "_dp", [Total Despachos],
+			                "_ot", [% OTIF Entregas],
+			                "_gps", [Desviacion GPS Entrega (m)]
+			            ),
+			            [_dp] > 0 && Dim_Geografia_RD[Provincia] IN {"Santo Domingo", "Santiago", "La Altagracia", "Barahona"}
+			        ),
+			        VAR _pName = Dim_Geografia_RD[Provincia]
+			        VAR _chof = COALESCE(CALCULATE([Chofer Top 1 Provincia], Dim_Geografia_RD[Provincia] = _pName), "N/D")
+			        VAR _sp = FIND(" ", _chof & " ", 1, 14)
+			        VAR _cShort = LEFT(_chof, MIN(14, _sp - 1))
+			        VAR _col = IF([_ot] >= 0.88, "#059669", IF([_ot] >= 0.84, "#1D4ED8", IF([_ot] >= 0.80, "#D97706", "#DC2626")))
+			        VAR _px = SWITCH(_pName, "Santo Domingo", 480, "Santiago", 268, "La Altagracia", 715, 190)
+			        VAR _py = SWITCH(_pName, "Santo Domingo", 322, "Santiago", 136, "La Altagracia", 300, 392)
+			        VAR _bx = SWITCH(_pName, "Santo Domingo", 438, "Santiago", 10, "La Altagracia", 578, 214)
+			        VAR _by = SWITCH(_pName, "Santo Domingo", 458, "Santiago", -42, "La Altagracia", 48, 466)
+			        VAR _ax = SWITCH(_pName, "Santo Domingo", 538, "Santiago", 150, "La Altagracia", 678, 314)
+			        VAR _ay = SWITCH(_pName, "Santo Domingo", 458, "Santiago", 18, "La Altagracia", 108, 466)
+			        VAR _tit = SWITCH(_pName, "Santo Domingo", "SANTO DOMINGO", "Santiago", "SANTIAGO", "La Altagracia", "LA ALTAGRACIA", "BARAHONA / SUR")
+			        RETURN
+			            "<line x1='" & _px & "' y1='" & _py & "' x2='" & _ax & "' y2='" & _ay & "' stroke='#0F172A' stroke-width='2' stroke-dasharray='4 3'/>" &
+			            "<circle cx='" & _px & "' cy='" & _py & "' r='6' fill='" & _col & "' stroke='#FFFFFF' stroke-width='2.2'/>" &
+			            "<rect x='" & _bx & "' y='" & _by & "' width='204' height='60' rx='8' fill='#FFFFFF' stroke='" & _col & "' stroke-width='2.4'/>" &
+			            "<text x='" & (_bx + 10) & "' y='" & (_by + 19) & "' font-size='13' font-weight='900' fill='#0F172A'>" & _tit & "</text>" &
+			            "<text x='" & (_bx + 10) & "' y='" & (_by + 37) & "' font-size='12' font-weight='700' fill='#334155'>Chofer #1: " & _cShort & "</text>" &
+			            "<text x='" & (_bx + 10) & "' y='" & (_by + 53) & "' font-size='12' font-weight='900' fill='" & _col & "'>OTIF " & FORMAT([_ot],"0.0%") & " · " & FORMAT([_dp],"#,##0") & " desp · " & FORMAT([_gps],"#,##0") & "m</text>",
+			        ""
+			    )
+			VAR _top5Cards =
+			    CONCATENATEX(
+			        TOPN(
+			            5,
+			            FILTER(
+			                ADDCOLUMNS(
+			                    _selProvs,
+			                    "_dp", [Total Despachos],
+			                    "_ot", [% OTIF Entregas],
+			                    "_fl", [Costo Logistico Total],
+			                    "_gps", [Desviacion GPS Entrega (m)]
+			                ),
+			                [_dp] > 0
+			            ),
+			            [_dp], DESC
+			        ),
+			        VAR _pName = Dim_Geografia_RD[Provincia]
+			        VAR _nChof = COALESCE(CALCULATE(DISTINCTCOUNT(Fact_Entregas_Logistica[Codigo_Chofer]), Dim_Geografia_RD[Provincia] = _pName), 0)
+			        VAR _chof = COALESCE(CALCULATE([Chofer Top 1 Provincia], Dim_Geografia_RD[Provincia] = _pName), "Chofer")
+			        VAR _foto = COALESCE(CALCULATE([Foto Chofer Top 1 Provincia], Dim_Geografia_RD[Provincia] = _pName), "https://randomuser.me/api/portraits/men/45.jpg")
+			        VAR _c = IF([_ot] >= 0.88, "#059669", IF([_ot] >= 0.84, "#2563EB", IF([_ot] >= 0.80, "#D97706", "#DC2626")))
+			        VAR _bg = IF([_ot] >= 0.88, "#DCFCE7", IF([_ot] >= 0.84, "#DBEAFE", IF([_ot] >= 0.80, "#FEF3C7", "#FEE2E2")))
+			        VAR _barW = INT(ROUND(MIN(100, MAX(12, [_ot] * 100)), 0))
+			        RETURN
+			        "<div style='display:flex;align-items:center;gap:8px;background:#F8FAFC;border:1.5px solid #E2E8F0;border-left:5px solid " & _c & ";border-radius:8px;padding:6px 8px;flex:1;'>" &
+			          "<img src='" & _foto & "' style='width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid " & _c & ";flex-shrink:0;'/>" &
+			          "<div style='flex:1;min-width:0;'>" &
+			            "<div style='display:flex;justify-content:space-between;align-items:center;gap:4px;'>" &
+			              "<span style='font-size:11.5px;font-weight:900;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>📍 " & _pName & " <span style='color:#64748B;font-size:10px;font-weight:700;'>(" & FORMAT(_nChof,"#,##0") & " chof)</span></span>" &
+			              "<span style='background:" & _bg & ";color:" & _c & ";font-size:10px;font-weight:900;padding:1px 6px;border-radius:5px;white-space:nowrap;'>" & FORMAT([_ot],"0.0%") & "</span>" &
+			            "</div>" &
+			            "<div style='font-size:10px;color:#475569;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>🚛 Top 1: " & _chof & "</div>" &
+			            "<div style='display:flex;justify-content:space-between;align-items:center;margin-top:2px;font-size:10px;font-weight:800;color:#0F172A;'>" &
+			              "<span>" & FORMAT([_dp],"#,##0") & " desp · <span style='color:#64748B;font-weight:700;'>RD$ " & FORMAT(DIVIDE([_fl],1000000,0),"#,##0.0") & "M</span></span>" &
+			              "<span style='color:" & _c & ";'>🛰️ " & FORMAT([_gps],"#,##0") & "m</span>" &
+			            "</div>" &
+			            "<div style='background:#E2E8F0;height:4px;border-radius:3px;overflow:hidden;margin-top:2px;'><div style='background:" & _c & ";width:" & _barW & "%;height:100%;'></div></div>" &
+			          "</div>" &
+			        "</div>",
+			        "",
+			        [_dp], DESC
+			    )
+			RETURN
+			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:10px 12px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;'>" &
+			  "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0F172A;padding-bottom:5px;margin-bottom:7px;flex-shrink:0;'>" &
+			    "<span style='font-size:12.5px;font-weight:900;color:#0F172A;'>🚛 MAPA LOGÍSTICO RD (32 PROVINCIAS) · CHOFER TOP 1 &amp; OTIF / GPS</span>" &
+			    "<span style='font-size:10px;font-weight:800;color:#334155;'>🟢 &ge;88% · 🔵 84-87% · 🟡 80-83% · 🔴 &lt;80%</span>" &
+			  "</div>" &
+			  "<div style='display:grid;grid-template-columns:1.38fr 0.62fr;gap:10px;flex:1;min-height:0;'>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:10px;padding:4px;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden;'>" &
+			      "<svg viewBox='0 -48 793 605' preserveAspectRatio='xMidYMid meet' style='width:100%;height:100%;display:block;'>" &
+			        _provPolys &
+			        _callouts &
+			      "</svg>" &
+			    "</div>" &
+			    "<div style='display:flex;flex-direction:column;gap:5px;height:100%;min-height:0;'>" &
+			      "<div style='font-size:10.5px;font-weight:900;color:#0369A1;text-transform:uppercase;letter-spacing:0.3px;flex-shrink:0;'>🚛 Top 5 Plazas · Chofer &amp; OTIF</div>" &
+			      _top5Cards &
+			    "</div>" &
+			  "</div>" &
+			"</div>"
+		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
+		lineageTag: 680f933a-5c59-4760-89db-94d3a2256ecb
 
 	column _Dummy
 		dataType: string

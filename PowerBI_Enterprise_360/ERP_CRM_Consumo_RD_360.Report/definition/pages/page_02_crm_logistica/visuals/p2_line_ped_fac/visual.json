@@ -474,51 +474,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "28d87e519088af346a0a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Cumplimiento Pedido-Factura"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "539b4f26bdad463bed5f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Fill Rate Estricto"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5ba2b30413442fb22cc8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Calendario"
-              }
-            },
-            "Property": "Mes_Corto"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

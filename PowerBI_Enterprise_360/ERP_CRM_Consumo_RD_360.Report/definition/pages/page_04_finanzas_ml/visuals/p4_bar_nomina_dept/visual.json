@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p4_bar_nomina_dept",
   "position": {
     "x": 258,
     "y": 634,
-    "z": 2002,
+    "z": 4000,
     "height": 430,
     "width": 620
   },
@@ -462,65 +462,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "bc978055899fd46e2744",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Empleados_RRHH"
-              }
-            },
-            "Property": "Departamento"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "205e7b02ea1840fb1888",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Costo Nomina Empresa"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5aa5e85aa3a5a5bb51f5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Total Comisiones"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2adc2d0285baac48f91b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Total Horas Extras"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

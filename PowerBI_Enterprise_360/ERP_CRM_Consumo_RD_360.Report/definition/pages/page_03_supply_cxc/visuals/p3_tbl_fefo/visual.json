@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_tbl_fefo",
   "position": {
     "x": 258,
     "y": 634,
-    "z": 3000,
+    "z": 5000,
     "height": 430,
     "width": 854
   },
@@ -608,93 +608,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "cd7c8cba854d9095b5d7",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Productos"
-              }
-            },
-            "Property": "Producto"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "96f49bcad6dd363061a2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Productos"
-              }
-            },
-            "Property": "Rotacion_ABC"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "547622fe0eabadf63e33",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Stock Final Unidades"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "91dd1acb17919fcd5420",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Valor Inventario Costo"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "eb3656356260372a8369",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Tasa Merma"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c9b751303361f7471014",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Semaforo Stock"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

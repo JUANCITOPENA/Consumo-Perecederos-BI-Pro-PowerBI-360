@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p4_okr_pnl_svg",
   "position": {
     "x": 1090,
     "y": 220,
-    "z": 2001,
+    "z": 3000,
     "height": 396,
     "width": 814
   },

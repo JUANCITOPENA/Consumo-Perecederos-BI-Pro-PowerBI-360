@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p6_kpi_board",
   "position": {
     "x": 252,
     "y": 12,
-    "z": 1000,
+    "z": 7000,
     "height": 122,
     "width": 1656
   },

@@ -4,7 +4,7 @@
   "position": {
     "x": 252,
     "y": 140,
-    "z": 1050,
+    "z": 9000,
     "height": 42,
     "width": 1080
   },
@@ -234,23 +234,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "d31e815afc0afc8b8bec",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Productos"
-              }
-            },
-            "Property": "Categoria"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

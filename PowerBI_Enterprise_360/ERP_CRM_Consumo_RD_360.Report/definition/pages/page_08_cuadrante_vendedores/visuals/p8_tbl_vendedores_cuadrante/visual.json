@@ -1,10 +1,10 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p8_tbl_vendedores_cuadrante",
   "position": {
     "x": 1418,
     "y": 544,
-    "z": 3000,
+    "z": 14000,
     "height": 524,
     "width": 490
   },
@@ -592,79 +592,5 @@
         }
       ]
     }
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "54622caffc3a0ef834d3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Foto_URL"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "39be2452b46a80929485",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Vendedores"
-              }
-            },
-            "Property": "Vendedor"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "25becc5739d74c88fb85",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ae05dcc5fe7c53f1fc74",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Cumplimiento Meta"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5f05427d83c461c80965",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Cuadrante Vendedor"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
