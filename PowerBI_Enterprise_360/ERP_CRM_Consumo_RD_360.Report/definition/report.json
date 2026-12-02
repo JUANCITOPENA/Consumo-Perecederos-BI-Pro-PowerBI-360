@@ -9,6 +9,15 @@
         "page": "2.3.0"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Tema_AzulMarino_Enterprise_RD.json",
+      "reportVersionAtImport": {
+        "visual": "2.4.0",
+        "report": "3.0.0",
+        "page": "2.3.0"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -62,6 +71,11 @@
           "name": "portada_fondo_enterprise_rd.jpg",
           "path": "portada_fondo_enterprise_rd.jpg",
           "type": "Image"
+        },
+        {
+          "name": "Tema_AzulMarino_Enterprise_RD.json",
+          "path": "Tema_AzulMarino_Enterprise_RD.json",
+          "type": "CustomTheme"
         }
       ]
     }

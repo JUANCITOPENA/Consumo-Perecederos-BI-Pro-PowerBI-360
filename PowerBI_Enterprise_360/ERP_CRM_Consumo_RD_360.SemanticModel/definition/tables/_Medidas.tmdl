@@ -486,69 +486,139 @@ table _Medidas
 		lineageTag: 835c3805-c632-43e6-ba07-25ced87a2d43
 
 	measure '% Acumulado Pareto Producto' =
-			VAR _vActual = [Ventas Netas]
-			VAR _vTotal = CALCULATE([Ventas Netas], ALLSELECTED(Dim_Productos))
-			VAR _vAcum =
-			    SUMX(
-			        FILTER(ALLSELECTED(Dim_Productos), [Ventas Netas] >= _vActual),
-			        [Ventas Netas]
-			    )
-			RETURN DIVIDE(_vAcum, _vTotal, 0)
+			VAR _vActual = SUM(Fact_Ventas[Subtotal_Neto])
+			RETURN
+			IF(
+			    ISBLANK(_vActual) || _vActual <= 0,
+			    BLANK(),
+			    VAR _vTotal = CALCULATE(SUM(Fact_Ventas[Subtotal_Neto]), ALLSELECTED(Dim_Productos))
+			    VAR _tProd =
+			        FILTER(
+			            ADDCOLUMNS(
+			                ALLSELECTED(Dim_Productos[Codigo_Producto]),
+			                "@v", CALCULATE(SUM(Fact_Ventas[Subtotal_Neto]))
+			            ),
+			            [@v] > 0
+			        )
+			    VAR _vAcum = SUMX(FILTER(_tProd, [@v] >= _vActual), [@v])
+			    RETURN DIVIDE(_vAcum, _vTotal, 0)
+			)
 		formatString: 0.0%
 		displayFolder: 07. ABC, Pareto, ML y Semáforos
 		lineageTag: 0f0f08a0-9b39-4a54-ab46-216b4d1d19a2
 
 	measure 'Clase ABC Producto' =
-			VAR _p = [% Acumulado Pareto Producto]
+			VAR _v = SUM(Fact_Ventas[Subtotal_Neto])
 			RETURN
-			SWITCH(
-			    TRUE(),
-			    [Ventas Netas] = 0, "⚪ Sin Ventas",
-			    _p <= 0.80, "🟢 A - Crítico (80%)",
-			    _p <= 0.95, "🟡 B - Medio (15%)",
-			    "🔴 C - Cola Larga (5%)"
+			IF(
+			    NOT ISINSCOPE(Dim_Productos[Producto]) && NOT ISINSCOPE(Dim_Productos[Codigo_Producto]),
+			    BLANK(),
+			    IF(
+			        ISBLANK(_v) || _v <= 0,
+			        BLANK(),
+			        VAR _p = [% Acumulado Pareto Producto]
+			        RETURN
+			        SWITCH(
+			            TRUE(),
+			            _p <= 0.80, "🟢 A - Crítico (80%)",
+			            _p <= 0.95, "🟡 B - Medio (15%)",
+			            "🔴 C - Cola Larga (5%)"
+			        )
+			    )
 			)
 		displayFolder: 07. ABC, Pareto, ML y Semáforos
 		lineageTag: 3dbdc8cc-916f-48f2-84ce-33b0bfb033d6
 
 	measure '% Acumulado Pareto Cliente' =
-			VAR _vActual = [Ventas Netas]
-			VAR _vTotal = CALCULATE([Ventas Netas], ALLSELECTED(Dim_Clientes))
-			VAR _vAcum =
-			    SUMX(
-			        FILTER(ALLSELECTED(Dim_Clientes), [Ventas Netas] >= _vActual),
-			        [Ventas Netas]
-			    )
-			RETURN DIVIDE(_vAcum, _vTotal, 0)
+			VAR _vActual = SUM(Fact_Ventas[Subtotal_Neto])
+			RETURN
+			IF(
+			    ISBLANK(_vActual) || _vActual <= 0,
+			    BLANK(),
+			    VAR _vTotal = CALCULATE(SUM(Fact_Ventas[Subtotal_Neto]), ALLSELECTED(Dim_Clientes))
+			    VAR _vAcum =
+			        IF(
+			            ISINSCOPE(Dim_Clientes[Cliente]) && ISINSCOPE(Dim_Clientes[Tipo_Negocio]) && ISINSCOPE(Dim_Clientes[Provincia]),
+			            VAR _rel3 =
+			                FILTER(
+			                    ADDCOLUMNS(
+			                        ALLSELECTED(
+			                            Dim_Clientes[Cliente],
+			                            Dim_Clientes[Tipo_Negocio],
+			                            Dim_Clientes[Provincia]
+			                        ),
+			                        "@v", CALCULATE(SUM(Fact_Ventas[Subtotal_Neto]))
+			                    ),
+			                    [@v] > 0
+			                )
+			            RETURN
+			            SUMX(
+			                WINDOW(
+			                    1, ABS,
+			                    0, REL,
+			                    _rel3,
+			                    ORDERBY([@v], DESC, Dim_Clientes[Cliente], ASC, Dim_Clientes[Tipo_Negocio], ASC, Dim_Clientes[Provincia], ASC)
+			                ),
+			                [@v]
+			            ),
+			            VAR _rel1 =
+			                FILTER(
+			                    ADDCOLUMNS(
+			                        ALLSELECTED(Dim_Clientes[Codigo_Cliente]),
+			                        "@v", CALCULATE(SUM(Fact_Ventas[Subtotal_Neto]))
+			                    ),
+			                    [@v] > 0
+			                )
+			            RETURN SUMX(FILTER(_rel1, [@v] >= _vActual), [@v])
+			        )
+			    RETURN DIVIDE(_vAcum, _vTotal, 0)
+			)
 		formatString: 0.0%
 		displayFolder: 07. ABC, Pareto, ML y Semáforos
 		lineageTag: 440af3cc-668b-4355-9a18-da724ff496ff
 
 	measure 'Clase ABC Cliente' =
-			VAR _p = [% Acumulado Pareto Cliente]
+			VAR _v = SUM(Fact_Ventas[Subtotal_Neto])
 			RETURN
-			SWITCH(
-			    TRUE(),
-			    [Ventas Netas] = 0, "⚪ Inactivo",
-			    _p <= 0.80, "🟢 Clase A (Top 80%)",
-			    _p <= 0.95, "🟡 Clase B (15%)",
-			    "🔴 Clase C (5%)"
+			IF(
+			    NOT ISINSCOPE(Dim_Clientes[Cliente]) && NOT ISINSCOPE(Dim_Clientes[Codigo_Cliente]),
+			    BLANK(),
+			    IF(
+			        ISBLANK(_v) || _v <= 0,
+			        BLANK(),
+			        VAR _p = [% Acumulado Pareto Cliente]
+			        RETURN
+			        SWITCH(
+			            TRUE(),
+			            _p <= 0.80, "🟢 Clase A (Top 80%)",
+			            _p <= 0.95, "🟡 Clase B (15%)",
+			            "🔴 Clase C (5%)"
+			        )
+			    )
 			)
 		displayFolder: 07. ABC, Pareto, ML y Semáforos
 		lineageTag: cdcd3961-5730-4b2f-b3f2-0b66afb7fe3e
 
 	measure 'Cluster ML Cliente' =
-			VAR _v = [Ventas Netas]
-			VAR _f = [Total Facturas]
-			VAR _m = [% Margen]
+			VAR _v = SUM(Fact_Ventas[Subtotal_Neto])
 			RETURN
-			SWITCH(
-			    TRUE(),
-			    _v = 0, "⚪ Sin Actividad",
-			    _v >= 1200000 && _f >= 4, "💎 Cluster 1: VIP Estratégico",
-			    _v >= 450000 || _f >= 3, "🚀 Cluster 2: Alto Crecimiento",
-			    _m >= 0.27 && _v >= 120000, "⚖️ Cluster 3: Rentable Estable",
-			    "⚠️ Cluster 4: Desarrollo / Riesgo"
+			IF(
+			    NOT ISINSCOPE(Dim_Clientes[Cliente]) && NOT ISINSCOPE(Dim_Clientes[Codigo_Cliente]),
+			    BLANK(),
+			    IF(
+			        ISBLANK(_v) || _v <= 0,
+			        BLANK(),
+			        VAR _f = [Total Facturas]
+			        VAR _m = [% Margen]
+			        RETURN
+			        SWITCH(
+			            TRUE(),
+			            _v >= 1200000 && _f >= 4, "💎 Cluster 1: VIP Estratégico",
+			            _v >= 450000 || _f >= 3, "🚀 Cluster 2: Alto Crecimiento",
+			            _m >= 0.27 && _v >= 120000, "⚖️ Cluster 3: Rentable Estable",
+			            "⚠️ Cluster 4: Desarrollo / Riesgo"
+			        )
+			    )
 			)
 		displayFolder: 07. ABC, Pareto, ML y Semáforos
 		lineageTag: b6c6cd7b-2cee-4253-bd52-2dd94b4c5590
@@ -996,9 +1066,25 @@ table _Medidas
 			VAR _p4 = ROUND(DIVIDE(_v4, _totV, 0) * 100, 1)
 			VAR _topConc = ROUND(_p1 + _p2, 1)
 			
-			VAR _pA = COUNTROWS(FILTER(VALUES(Dim_Productos[Codigo_Producto]), [% Acumulado Pareto Producto] <= 0.80 && [Ventas Netas] > 0))
-			VAR _pB = COUNTROWS(FILTER(VALUES(Dim_Productos[Codigo_Producto]), [% Acumulado Pareto Producto] > 0.80 && [% Acumulado Pareto Producto] <= 0.95))
-			VAR _pC = COUNTROWS(FILTER(VALUES(Dim_Productos[Codigo_Producto]), [% Acumulado Pareto Producto] > 0.95 && [Ventas Netas] > 0))
+			VAR _tProdAll =
+			    FILTER(
+			        ADDCOLUMNS(
+			            VALUES(Dim_Productos[Codigo_Producto]),
+			            "_vp", CALCULATE(SUM(Fact_Ventas[Subtotal_Neto]))
+			        ),
+			        [_vp] > 0
+			    )
+			VAR _totProdV = MAX(1, SUMX(_tProdAll, [_vp]))
+			VAR _tProdABC =
+			    ADDCOLUMNS(
+			        _tProdAll,
+			        "_pct",
+			        VAR _curV = [_vp]
+			        RETURN DIVIDE(SUMX(FILTER(_tProdAll, [_vp] >= _curV), [_vp]), _totProdV, 0)
+			    )
+			VAR _pA = COUNTROWS(FILTER(_tProdABC, [_pct] <= 0.80))
+			VAR _pB = COUNTROWS(FILTER(_tProdABC, [_pct] > 0.80 && [_pct] <= 0.95))
+			VAR _pC = COUNTROWS(FILTER(_tProdABC, [_pct] > 0.95))
 			VAR _pTot = MAX(1, _pA + _pB + _pC)
 			VAR _wPA = INT(ROUND(DIVIDE(_pA, _pTot, 0) * 100, 0))
 			VAR _wPB = INT(ROUND(DIVIDE(_pB, _pTot, 0) * 100, 0))

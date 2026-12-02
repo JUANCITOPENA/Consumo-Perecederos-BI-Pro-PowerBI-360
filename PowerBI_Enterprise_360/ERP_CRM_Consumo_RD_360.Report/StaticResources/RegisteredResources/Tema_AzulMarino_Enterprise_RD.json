@@ -1,0 +1,33 @@
+{
+  "name": "Tema_AzulMarino_Enterprise_RD",
+  "dataColors": [
+    "#1E3A8A",
+    "#0EA5E9",
+    "#0F172A",
+    "#3B82F6",
+    "#0284C7",
+    "#64748B",
+    "#1D4ED8",
+    "#38BDF8",
+    "#1E40AF",
+    "#475569",
+    "#0369A1",
+    "#93C5FD"
+  ],
+  "foreground": "#0F172A",
+  "foregroundNeutralSecondary": "#475569",
+  "foregroundNeutralTertiary": "#94A3B8",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F8FAFC",
+  "backgroundNeutral": "#E2E8F0",
+  "tableAccent": "#1E3A8A",
+  "good": "#10B981",
+  "neutral": "#F59E0B",
+  "bad": "#EF4444",
+  "maximum": "#1E3A8A",
+  "center": "#3B82F6",
+  "minimum": "#DBEAFE",
+  "null": "#CBD5E1",
+  "hyperlink": "#1E3A8A",
+  "visitedHyperlink": "#0F172A"
+}
