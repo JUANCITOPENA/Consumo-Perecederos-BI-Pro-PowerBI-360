@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "p6_tbl_geo_cruces",
   "position": {
-    "x": 996,
-    "y": 650,
+    "x": 982,
+    "y": 662,
     "z": 3000,
-    "height": 414,
-    "width": 908
+    "height": 406,
+    "width": 926
   },
   "visual": {
     "visualType": "tableEx",
@@ -175,7 +175,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -253,7 +253,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -302,7 +302,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -372,14 +372,14 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "7D"
                 }
               }
             },
             "imageHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "30D"
+                  "Value": "32D"
                 }
               }
             }
@@ -401,14 +401,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'📊 Matriz Territorial de Cruces (Ventas · Meta · Margen · OTIF · Cobros)'"
+                  "Value": "'📊 Matriz Territorial de Cruces (Clic en fila filtra Mapa & Radar)'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "11.5D"
                 }
               }
             },
@@ -446,7 +446,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pasa el cursor sobre cualquier provincia → Tooltip Resumen Ejecutivo Narrativo'"
+                  "Value": "'Pasa el cursor sobre cualquier provincia → Tooltip Resumen Ejecutivo Narrativo 360°'"
                 }
               }
             },
@@ -462,7 +462,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -477,28 +477,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -551,7 +551,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#CBD5E1'"
                     }
                   }
                 }
@@ -560,7 +560,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }

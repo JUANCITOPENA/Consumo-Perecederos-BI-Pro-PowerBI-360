@@ -3,8 +3,8 @@
   "name": "tooltip_resumen_ejecutivo",
   "displayName": "📋 Tooltip Resumen Ejecutivo",
   "displayOption": "ActualSize",
-  "height": 580,
-  "width": 740,
+  "height": 560,
+  "width": 780,
   "visibility": "HiddenInViewMode",
   "type": "Tooltip"
 }

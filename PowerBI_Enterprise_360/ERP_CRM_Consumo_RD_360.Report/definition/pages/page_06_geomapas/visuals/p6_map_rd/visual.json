@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "p6_map_rd",
   "position": {
-    "x": 258,
-    "y": 212,
+    "x": 252,
+    "y": 240,
     "z": 2000,
-    "height": 424,
-    "width": 814
+    "height": 412,
+    "width": 822
   },
   "visual": {
     "visualType": "map",
@@ -31,40 +31,26 @@
             }
           ]
         },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Geografia_RD"
-                    }
-                  },
-                  "Property": "Macro_Region"
-                }
-              },
-              "queryRef": "Dim_Geografia_RD.Macro_Region",
-              "nativeQueryRef": "Macro_Region",
-              "active": true
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Geografia_RD"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Geografia_RD"
+                        }
+                      },
+                      "Property": "Latitud_Centro"
                     }
                   },
-                  "Property": "Latitud_Centro"
+                  "Function": 1
                 }
               },
-              "queryRef": "Dim_Geografia_RD.Latitud_Centro",
-              "nativeQueryRef": "Latitud_Centro",
+              "queryRef": "Avg(Dim_Geografia_RD.Latitud_Centro)",
+              "nativeQueryRef": "Promedio de Latitud_Centro",
               "active": true
             }
           ]
@@ -73,17 +59,22 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Geografia_RD"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Geografia_RD"
+                        }
+                      },
+                      "Property": "Longitud_Centro"
                     }
                   },
-                  "Property": "Longitud_Centro"
+                  "Function": 1
                 }
               },
-              "queryRef": "Dim_Geografia_RD.Longitud_Centro",
-              "nativeQueryRef": "Longitud_Centro",
+              "queryRef": "Avg(Dim_Geografia_RD.Longitud_Centro)",
+              "nativeQueryRef": "Promedio de Longitud_Centro",
               "active": true
             }
           ]
@@ -110,40 +101,6 @@
       }
     },
     "objects": {
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8.5D"
-                }
-              }
-            },
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "mapControls": [
         {
           "properties": {
@@ -170,7 +127,24 @@
             "bubbleSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E3A8A'"
+                    }
+                  }
                 }
               }
             }
@@ -190,7 +164,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "9D"
                 }
               }
             },
@@ -223,14 +197,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'🗺️ Mapa Interactivo de Ventas por Provincia RD (32 Demarcaciones)'"
+                  "Value": "'🗺️ Mapa Interactivo RD (32 Provincias GPS) — Clic filtra toda la página'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "11.5D"
                 }
               }
             },
@@ -268,7 +242,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pasa el cursor sobre cualquier burbuja → Briefing Ejecutivo Narrativo 360°'"
+                  "Value": "'Coordenadas reales Lat/Lon · Pasa el cursor → Briefing Ejecutivo Narrativo 360°'"
                 }
               }
             },
@@ -284,7 +258,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#64748B'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -299,28 +273,28 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "8D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -373,7 +347,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
+                      "Value": "'#CBD5E1'"
                     }
                   }
                 }
@@ -382,7 +356,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             }
@@ -480,46 +454,42 @@
         "type": "Categorical"
       },
       {
-        "name": "5d7ac242894940cbfee3",
+        "name": "9d94e685ea680ada5dff",
         "field": {
-          "Column": {
+          "Aggregation": {
             "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Geografia_RD"
+                  }
+                },
+                "Property": "Latitud_Centro"
               }
             },
-            "Property": "Macro_Region"
+            "Function": 1
           }
         },
-        "type": "Categorical"
+        "type": "Advanced"
       },
       {
-        "name": "dafa34a0e0d3ee8f3b75",
+        "name": "6cbded8993708b5bd218",
         "field": {
-          "Column": {
+          "Aggregation": {
             "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Geografia_RD"
+                  }
+                },
+                "Property": "Longitud_Centro"
               }
             },
-            "Property": "Latitud_Centro"
+            "Function": 1
           }
         },
-        "type": "Categorical"
-      },
-      {
-        "name": "93b690d74029f4bac440",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
-              }
-            },
-            "Property": "Longitud_Centro"
-          }
-        },
-        "type": "Categorical"
+        "type": "Advanced"
       },
       {
         "name": "e9c6ea1a28e5011c9196",
