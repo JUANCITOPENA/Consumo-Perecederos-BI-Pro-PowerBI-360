@@ -2,45 +2,37 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "sb_brand",
   "position": {
-    "x": 12,
+    "x": 8,
     "y": 12,
     "z": 0,
     "height": 102,
-    "width": 228
+    "width": 236
   },
   "visual": {
-    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
-    "query": {
-      "queryState": {
-        "content": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "HTML_Sidebar_Brand"
-                }
-              },
-              "queryRef": "_Medidas.HTML_Sidebar_Brand",
-              "nativeQueryRef": "HTML_Sidebar_Brand",
-              "active": true
-            }
-          ]
-        }
-      }
-    },
+    "visualType": "image",
     "objects": {
-      "compatibility": [
+      "general": [
         {
           "properties": {
-            "legacyRendering": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "logo_consumo_rd_360.png"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Normal'"
                 }
               }
             }
@@ -116,6 +108,33 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualLink": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "navigationSection": {
+              "expr": {
+                "Literal": {
+                  "Value": "'page_00_portada'"
                 }
               }
             }
