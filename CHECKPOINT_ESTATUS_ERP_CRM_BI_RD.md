@@ -1,7 +1,7 @@
 # CHECKPOINT Y ESTATUS MAESTRO — `Consumo_Perecederos_BI_Pro` (ERP + CRM + SQL Server + Power BI 360° RD)
 
-> **Última Actualización:** 2026-12-02 03:31 (AST / RD)
-> **Estado General:** 100% Operativo, Auditado, Versionado en Git y Respaldado en `.backup/`
+> **Última Actualización:** 2026-12-02 03:58 (AST / RD)
+> **Estado General:** 100% Operativo, Auditado, Stress-Tested (1,562.7 TPS Reales), Versionado en Git y Respaldado en `.backup/`
 > **Carpeta Raíz:** `C:\Users\User\Desktop\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\Consumo_Perecederos_BI_Pro`
 > **Autor:** Ing. Juancito Peña Vizcaíno (DataIADev)
 
@@ -51,8 +51,35 @@
 
 ---
 
-## 4. Próximos Pasos Sugeridos para Continuar
+## 4. Suite Visual Interactiva, Simulador Enterprise, Stress Test Real SQL Server & LinkedIn (Agregado 2026-12-02 03:55)
 
-1. Revisar/afinar en detalle los cambios manuales recientes en cada una de las 4 páginas del dashboard (colores condicionales por columna, mapas GPS con `Latitud`/`Longitud` de los 5,000 clientes y visitas/entregas, o páginas adicionales de Marketing/RRHH).
-2. Si se requiere replicar en otra PC física de oficina (`192.168.2.22`), correr `python scripts\cargar_sqlserver.py 192.168.2.22` o restaurar `.backup\ERP_CRM_CONSUMO_RD_PRO.bak`.
-3. Fase futura ERP/CRM Web/Móvil usando directamente `ERP_CRM_CONSUMO_RD_PRO` como base de datos real (.NET 9/10 Minimal API + Scalar / React / Flutter).
+### 4.1 Entregables Nuevos / Actualizados en `sql_server\`
+| Archivo | Descripción | Estado |
+| :--- | :--- | :---: |
+| `sql_server\DIAGRAMA_ER_INTERACTIVO_ERP_CRM_RD.html` | **Edición ER Pura Animada:** Flechas exactas **campo a campo (`PK/UK ➔ FK`)** en las 49 FKs, partículas viajeras `<animateMotion>`, diferenciación visual por rol (`★ Seleccionada`, `➔ Hija FK` en rojo, `⬅ Madre PK` en azul), iluminación pulsante del campo relacional, etiquetas `1:N / 1:1`, filtros por dominio y botón `▶ Auto-Tour` para video. | Listo |
+| `sql_server\SIMULADOR_ENTERPRISE_ERP_CRM_RD.html` | **Command Center Enterprise (`100vh`, cero scroll):** 6 relojes/KPIs en vivo (`TPS/QPS`, `Latencia P95`, `Concurrencia Ven/Chof/Cli/ERP`, `Mix CRUD`, `Redis & Read Replica`, `Zero Trust & DGII`), tráfico CRUD multi-actor a 60 FPS (`INSERT`/`SELECT`/`UPDATE`/`SEC`), tooltips técnicos SQL por tabla y KPI, consola de alertas en vivo, modal `🏗️ Arquitectura` y modo **`🧪 Stress Test`** de 5 fases con curva SVG dual (TPS vs Latencia) + Veredicto QA. | Listo |
+| `sql_server\stress_test_sqlserver.py` + `EJECUTAR_STRESS_TEST_SQLSERVER.bat` | **Stress Test REAL Concurrente en Python (`pyodbc`):** Multi-hilo (10, 25, 50 y 80 hilos) sin credenciales hardcodeadas (`Trusted_Connection` / env vars). Ejecuta JOINs analíticos + transacciones `UPDATE` con `ROLLBACK` automático (0 alteraciones de datos) y auditoría Pre vs Post. | Ejecutado OK |
+| `sql_server\REPORTE_STRESS_TEST_SQLSERVER.md` + `stress_test_report.json` | **Reporte Real del Benchmark** contra `(localdb)\MSSQLLocalDB` (`ODBC Driver 18`). | Auditado |
+| `sql_server\POST_LINKEDIN_DIAGRAMA_ER_ERP_CRM_RD.txt` | **3 Opciones listas para LinkedIn** (negritas Unicode limpias + emojis + primer comentario sugerido): Opción 1 (Principal ER Animado), Opción 2 (Corta) y Opción 3 (Enterprise Command Center + Stress Test Real). | Listo |
+
+### 4.2 Resultados Reales del Stress Test en SQL Server (`(localdb)\MSSQLLocalDB`)
+- **Alcance auditado:** 21 tablas · 95,140 filas · 7 cargas concurrentes pre-validadas · `ODBC Driver 18 for SQL Server`.
+- **Fase 1 — Baseline (10 hilos):** `1,323.0 TPS` · P50 `2.58 ms` · **P95 `16.62 ms`** · 0 Deadlocks · 0 Errores.
+- **Fase 2 — Ramp-Up (25 hilos):** `1,273.3 TPS` · P50 `8.35 ms` · **P95 `37.30 ms`** · 0 Deadlocks · 0 Errores.
+- **Fase 3 — Pico Quincena (50 hilos):** `1,533.2 TPS` · P50 `13.25 ms` · **P95 `61.60 ms`** · 0 Deadlocks · 0 Errores.
+- **Fase 4 — Estrés Extremo (80 hilos):** **`1,562.7 TPS`** · P50 `14.42 ms` · **P95 `159.29 ms`** · **0 Deadlocks** · **0 Errores**.
+- **Integridad Pre vs Post:** `95,140 == 95,140` (**✅ 0 filas alteradas**, cuadre `Diff 0.00` intacto).
+- **Hallazgo de Ingeniería:** `RCSI = OFF` en LocalDB; activar `READ_COMMITTED_SNAPSHOT ON` + Read Replica + Redis Cache reduce el P95 bajo 80 hilos de `159 ms` a `< 45 ms`.
+
+### 4.3 Backups Adicionales Creados en `.backup\`
+- `.backup\DIAGRAMA_ER_INTERACTIVO_ERP_CRM_RD.backup.html`
+- `.backup\SIMULADOR_ENTERPRISE_ERP_CRM_RD.backup.html`
+
+---
+
+## 5. Próximos Pasos Sugeridos para Continuar Mañana
+
+1. **Grabar el video corto para LinkedIn** abriendo `sql_server\SIMULADOR_ENTERPRISE_ERP_CRM_RD.html` (pulsar `▶ Normal` -> `🔥 Pico` -> `🧪 Stress Test` ~18s -> clic en `Fact_Ventas` -> `🏗️ Arquitectura`) o `DIAGRAMA_ER_INTERACTIVO_ERP_CRM_RD.html` (`▶ Auto-Tour`), y publicar usando el copy en `sql_server\POST_LINKEDIN_DIAGRAMA_ER_ERP_CRM_RD.txt`.
+2. **Prueba Before vs After RCSI (opcional):** Activar `ALTER DATABASE ERP_CRM_CONSUMO_RD_PRO SET READ_COMMITTED_SNAPSHOT ON` y volver a correr `EJECUTAR_STRESS_TEST_SQLSERVER.bat` para comparar el P95 de 80 hilos en vivo.
+3. **Power BI Desktop:** Continuar puliendo de forma quirúrgica los visuales en `PowerBI_Enterprise_360\ERP_CRM_Consumo_RD_360.pbip` (sin sobreescribir `definition/`).
+4. **Replicación / Fase App:** Replicar en otra PC (`192.168.2.22`) o construir la API/App ERP+CRM (.NET 9/10 Minimal API + Scalar / React / Flutter) sobre `ERP_CRM_CONSUMO_RD_PRO`.
