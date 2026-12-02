@@ -1,0 +1,61 @@
+table Fact_Metas_Comerciales
+	lineageTag: 339ed1a6-a6e5-4651-a358-9cacbf72c92b
+
+	column ID_Meta
+		dataType: string
+		lineageTag: 92ed856c-0c65-4ac5-8c4d-fa6aa435d43b
+		summarizeBy: none
+		sourceColumn: ID_Meta
+
+	column Fecha_Mes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: df00c2e1-fe39-4080-9404-8a8a52b565b1
+		summarizeBy: none
+		sourceColumn: Fecha_Mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Vendedor
+		dataType: string
+		lineageTag: ddcd131f-0b90-4d26-9fef-9c39eafee592
+		summarizeBy: none
+		sourceColumn: Codigo_Vendedor
+
+	column Codigo_Supervisor
+		dataType: string
+		lineageTag: 86fa44a0-40e7-441b-9ad9-e2b6cff02fa0
+		summarizeBy: none
+		sourceColumn: Codigo_Supervisor
+
+	column Meta_Venta_Neta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a2cabc2f-13a4-40b1-8fb8-e5b4ea6ae499
+		summarizeBy: sum
+		sourceColumn: Meta_Venta_Neta
+
+	column Meta_Margen_Neto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c95bafe3-e40d-40f7-865b-4e5a1e871a1e
+		summarizeBy: sum
+		sourceColumn: Meta_Margen_Neto
+
+	column Meta_Unidades
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5faa9cab-96a4-4378-a6f6-fc2007d9ce34
+		summarizeBy: sum
+		sourceColumn: Meta_Unidades
+
+	partition Fact_Metas_Comerciales = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Metas_Comerciales"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

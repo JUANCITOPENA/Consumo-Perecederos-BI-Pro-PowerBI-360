@@ -1,0 +1,10 @@
+# Binarios pesados, backups y cachés locales
+.backup/
+*.bak
+*.abf
+*.db
+*.xlsx
+data/parquet/
+**/__pycache__/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

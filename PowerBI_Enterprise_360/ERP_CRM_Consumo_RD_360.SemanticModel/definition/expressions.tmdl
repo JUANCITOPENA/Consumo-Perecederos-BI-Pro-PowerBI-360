@@ -1,0 +1,11 @@
+expression OrigenSQL =
+		let
+		    Source = Sql.Database("localhost", "ERP_CRM_CONSUMO_RD_PRO")
+		in
+		    Source
+	lineageTag: dafe101e-6997-41f6-9d16-4dae6da58f71
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,103 @@
+table Fact_Produccion
+	lineageTag: a627ba78-6aa3-41fc-997f-bfe9ef678041
+
+	column ID_Orden_Prod
+		dataType: string
+		lineageTag: 1d1a0eb1-c2e7-495a-ae4d-d41d773b6140
+		summarizeBy: none
+		sourceColumn: ID_Orden_Prod
+
+	column Fecha_Orden
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: be34a180-19b7-4deb-adab-f9dcb0b4ca48
+		summarizeBy: none
+		sourceColumn: Fecha_Orden
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Mes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: c91f9e01-bb57-458d-a21f-cfb3aae7a752
+		summarizeBy: none
+		sourceColumn: Fecha_Mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Producto
+		dataType: string
+		lineageTag: 944c041c-f114-48da-85f9-99353139b224
+		summarizeBy: none
+		sourceColumn: Codigo_Producto
+
+	column Tipo_Abastecimiento
+		dataType: string
+		lineageTag: ba53520d-012f-438d-83f8-beb0bc4cb78d
+		summarizeBy: none
+		sourceColumn: Tipo_Abastecimiento
+
+	column Planta_Proveedor
+		dataType: string
+		lineageTag: c1969586-5ab5-4209-9e3d-397e4db91bf8
+		summarizeBy: none
+		sourceColumn: Planta_Proveedor
+
+	column Cantidad_Planificada
+		dataType: int64
+		formatString: #,0
+		lineageTag: ed0b9a84-6db0-48ce-b4fd-049065aaa644
+		summarizeBy: sum
+		sourceColumn: Cantidad_Planificada
+
+	column Cantidad_Producida
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3f475e41-5c9e-4b48-b634-a98846b5b73b
+		summarizeBy: sum
+		sourceColumn: Cantidad_Producida
+
+	column Merma_Planta_Unidades
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5251d5eb-6c30-41d4-bc4b-6f024452eaa5
+		summarizeBy: sum
+		sourceColumn: Merma_Planta_Unidades
+
+	column Cumplimiento_Plan_Pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a671800a-c13a-44a3-9c60-6200a81806b7
+		summarizeBy: none
+		sourceColumn: Cumplimiento_Plan_Pct
+
+	column Horas_Parada_Maquina
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 528313ea-41c2-4c7b-a638-2f353bf045c5
+		summarizeBy: sum
+		sourceColumn: Horas_Parada_Maquina
+
+	column Costo_Produccion_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bdb1ba92-efc3-4959-8d41-837e739edefe
+		summarizeBy: sum
+		sourceColumn: Costo_Produccion_RD
+
+	column Motivo_Incumplimiento
+		dataType: string
+		lineageTag: c7c58604-65a6-44fc-bf25-f25770a65f0e
+		summarizeBy: none
+		sourceColumn: Motivo_Incumplimiento
+
+	partition Fact_Produccion = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Produccion"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

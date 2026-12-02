@@ -1,0 +1,144 @@
+table Fact_Nomina_RRHH
+	lineageTag: f355ef6a-d894-4613-9f74-e8003d221476
+
+	column ID_Nomina
+		dataType: string
+		lineageTag: b72e7fc1-26dc-4cf4-8680-581b54779f3e
+		summarizeBy: none
+		sourceColumn: ID_Nomina
+
+	column Fecha_Mes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 79df0276-02d0-4fa3-9861-7f794089cedc
+		summarizeBy: none
+		sourceColumn: Fecha_Mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Empleado
+		dataType: string
+		lineageTag: ccacddea-c5a8-4ef0-8369-355144297b6e
+		summarizeBy: none
+		sourceColumn: Codigo_Empleado
+
+	column Codigo_Rol_Ref
+		dataType: string
+		lineageTag: 735fb643-830c-4d66-a9dd-38568b47c8d9
+		summarizeBy: none
+		sourceColumn: Codigo_Rol_Ref
+
+	column Departamento
+		dataType: string
+		lineageTag: 03ea322b-9c91-437e-9a49-14f86a876346
+		summarizeBy: none
+		sourceColumn: Departamento
+
+	column Salario_Base_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4ae3b613-04cb-4584-bdaf-b3e8f9d73a9f
+		summarizeBy: sum
+		sourceColumn: Salario_Base_RD
+
+	column Horas_Extras_35
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 04818c51-4f4e-47b9-ae7f-ee2fea9e87e0
+		summarizeBy: sum
+		sourceColumn: Horas_Extras_35
+
+	column Horas_Extras_100
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e6a587af-dbe1-4dcd-8a59-6306d11bcdfc
+		summarizeBy: sum
+		sourceColumn: Horas_Extras_100
+
+	column Monto_Horas_Extras_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f5823767-db26-4584-bf76-4bf86f11beb5
+		summarizeBy: sum
+		sourceColumn: Monto_Horas_Extras_RD
+
+	column Comisiones_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1a375520-4662-479e-a628-0656f4683fd9
+		summarizeBy: sum
+		sourceColumn: Comisiones_RD
+
+	column Incentivos_Bonos_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c1542cec-5f24-4932-a1af-3c42fe83962d
+		summarizeBy: sum
+		sourceColumn: Incentivos_Bonos_RD
+
+	column Viaticos_Combustible_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 32c8287b-77ef-474b-aefa-760dcfccb3d9
+		summarizeBy: sum
+		sourceColumn: Viaticos_Combustible_RD
+
+	column Total_Devengado_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5c88b9b9-2a10-420a-bb5f-17795a558061
+		summarizeBy: sum
+		sourceColumn: Total_Devengado_RD
+
+	column Deduccion_AFP_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 82dd0b5e-4ac6-41c6-975b-8031217dc48a
+		summarizeBy: sum
+		sourceColumn: Deduccion_AFP_RD
+
+	column Deduccion_SFS_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5e800827-0efe-4751-8ad0-da6f935e7e3c
+		summarizeBy: sum
+		sourceColumn: Deduccion_SFS_RD
+
+	column Retencion_ISR_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7c48b948-c476-4b38-bb51-0363b9185081
+		summarizeBy: sum
+		sourceColumn: Retencion_ISR_RD
+
+	column Salario_Neto_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9b0ad022-4e97-43f2-828e-7cf3be9d814b
+		summarizeBy: sum
+		sourceColumn: Salario_Neto_RD
+
+	column Costo_Patronal_TSS_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2c093726-5441-47d9-b3e2-a140de35e51f
+		summarizeBy: sum
+		sourceColumn: Costo_Patronal_TSS_RD
+
+	column Costo_Total_Empresa_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e6df6a94-9fc7-4b69-85cf-b1e8057d0146
+		summarizeBy: sum
+		sourceColumn: Costo_Total_Empresa_RD
+
+	partition Fact_Nomina_RRHH = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Nomina_RRHH"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

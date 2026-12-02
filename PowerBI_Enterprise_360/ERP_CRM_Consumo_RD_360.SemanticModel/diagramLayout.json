@@ -1,0 +1,308 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2346.4846458259008,
+            "y": 368.90091382993563
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "8bc27a17-5647-4c0a-907b-0115b08c5f88",
+          "size": {
+            "height": 1000,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 21.139997208583509,
+            "y": 154.14559206487553
+          },
+          "nodeIndex": "Agg_Resumen_Inventario",
+          "nodeLineageTag": "7aa0147a-8153-4f8d-a63c-294486e5cd68",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 21.139997208583509,
+            "y": 1033.046222504569
+          },
+          "nodeIndex": "Dim_Calendario",
+          "nodeLineageTag": "1ae27fae-568e-4a01-b00a-0231c494326c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1113.3003243343453,
+            "y": 446.51415360372511
+          },
+          "nodeIndex": "Dim_Campanas_Marketing",
+          "nodeLineageTag": "e2942823-f52c-4811-9263-2b84600bf8b2",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2056.8836251569564,
+            "y": 101.90093866344608
+          },
+          "nodeIndex": "Dim_Choferes",
+          "nodeLineageTag": "f0c94623-4b67-4675-87eb-8ea4255655aa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1117.2460060951241,
+            "y": 31.005329239255673
+          },
+          "nodeIndex": "Dim_Clientes",
+          "nodeLineageTag": "27493c8b-e1cc-49cb-9473-4aae8cc4db8a",
+          "size": {
+            "height": 360.60132533127239,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1750.8172031025445,
+            "y": 102.02621319645863
+          },
+          "nodeIndex": "Dim_Empleados_RRHH",
+          "nodeLineageTag": "c04e87a1-3ca1-4f29-a3da-348081307fa7",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 2015.240658666416,
+            "y": 517.6657117764023
+          },
+          "nodeIndex": "Dim_Flota_Vehiculos",
+          "nodeLineageTag": "8b05dd89-f753-4990-895f-63d70db146b1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1060.4913983538704,
+            "y": 919.30542008336681
+          },
+          "nodeIndex": "Dim_Geografia_RD",
+          "nodeLineageTag": "fe2fcc7a-f0e5-4125-b44f-7d7069faeb85",
+          "size": {
+            "height": 343.68932756440574,
+            "width": 234
+          },
+          "zIndex": 22
+        },
+        {
+          "location": {
+            "x": 21.139997208583509,
+            "y": 597.73961737622358
+          },
+          "nodeIndex": "Dim_Productos",
+          "nodeLineageTag": "70bb7cce-4cb4-49b5-ab15-20d3f6cd62d4",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 2053.5676330388715,
+            "y": 921.53697804790136
+          },
+          "nodeIndex": "Dim_Supervisores",
+          "nodeLineageTag": "51c4ec71-bce8-44ab-b25a-71459fb28a67",
+          "size": {
+            "height": 339.68932756440563,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 704.20197556755579,
+            "y": 933.09563195628232
+          },
+          "nodeIndex": "Dim_Vendedores",
+          "nodeLineageTag": "b564a62f-1b79-4093-b7c1-729b0efa711f",
+          "size": {
+            "height": 476.16664340486182,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1712.2453990514011,
+            "y": 488.35819623187029
+          },
+          "nodeIndex": "Fact_Entregas_Logistica",
+          "nodeLineageTag": "8fc51e0e-5ddc-4a47-8c1b-20911b63f4c1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 391.50529100796541,
+            "y": 172.44506578232875
+          },
+          "nodeIndex": "Fact_Gestion_Almacen",
+          "nodeLineageTag": "0c9e373e-f14c-456d-ab9d-64b2df0a80a0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 1784.2127611013536,
+            "y": 848.706939704867
+          },
+          "nodeIndex": "Fact_Gestion_Cobros",
+          "nodeLineageTag": "9c12fc6d-6aa9-478c-b080-ea20c81261c3",
+          "size": {
+            "height": 660.78928569315713,
+            "width": 234
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 727.19808667880727,
+            "y": 531.64227867700856
+          },
+          "nodeIndex": "Fact_Marketing_Inversion",
+          "nodeLineageTag": "3f2b296b-dabe-4b5a-9786-20485052422f",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 406.79029329307843,
+            "y": 639.83072130632559
+          },
+          "nodeIndex": "Fact_Metas_Comerciales",
+          "nodeLineageTag": "339ed1a6-a6e5-4651-a358-9cacbf72c92b",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 1399.0675857607653,
+            "y": 64.960088224165531
+          },
+          "nodeIndex": "Fact_Nomina_RRHH",
+          "nodeLineageTag": "f355ef6a-d894-4613-9f74-e8003d221476",
+          "size": {
+            "height": 450.79864675456179,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 1449.9622469952278,
+            "y": 717.43129131730143
+          },
+          "nodeIndex": "Fact_Pedidos",
+          "nodeLineageTag": "d10bf008-b3b7-4154-8817-b5635240cffc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 18
+        },
+        {
+          "location": {
+            "x": 718.12084000687116,
+            "y": 125.45103887630222
+          },
+          "nodeIndex": "Fact_Produccion",
+          "nodeLineageTag": "a627ba78-6aa3-41fc-997f-bfe9ef678041",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 19
+        },
+        {
+          "location": {
+            "x": 1426.6904133731291,
+            "y": 1119.8575686647678
+          },
+          "nodeIndex": "Fact_Ventas",
+          "nodeLineageTag": "e466a53c-6054-4aa9-b667-60e8836c10f9",
+          "size": {
+            "height": 378.92265624537822,
+            "width": 234
+          },
+          "zIndex": 20
+        },
+        {
+          "location": {
+            "x": 374.02489910212762,
+            "y": 1137.0941526400795
+          },
+          "nodeIndex": "Fact_Visitas_Preventa",
+          "nodeLineageTag": "86cd015a-44d2-42ac-be00-35ead68d6018",
+          "size": {
+            "height": 333.82399553373352,
+            "width": 234
+          },
+          "zIndex": 21
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 70.955543900968848,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

@@ -1,0 +1,89 @@
+table Dim_Flota_Vehiculos
+	lineageTag: 8b05dd89-f753-4990-895f-63d70db146b1
+
+	column Codigo_Vehiculo
+		dataType: string
+		lineageTag: 84a13523-ee38-484c-be72-2938e6670ddb
+		summarizeBy: none
+		sourceColumn: Codigo_Vehiculo
+
+	column Placa_RD
+		dataType: string
+		lineageTag: a44f2710-565b-488d-af8a-e12dca4a0028
+		summarizeBy: none
+		sourceColumn: Placa_RD
+
+	column Flota_Operacion
+		dataType: string
+		lineageTag: f5492b6a-6532-4446-9a35-e5578c68f955
+		summarizeBy: none
+		sourceColumn: Flota_Operacion
+
+	column Marca
+		dataType: string
+		lineageTag: a38d5844-9502-4f51-bec4-ef0476cfdccc
+		summarizeBy: none
+		sourceColumn: Marca
+
+	column Modelo
+		dataType: string
+		lineageTag: ab904d69-b1f6-4307-b852-d1ceaeb48cee
+		summarizeBy: none
+		sourceColumn: Modelo
+
+	column Tipo_Vehiculo
+		dataType: string
+		lineageTag: d1a99c62-5aea-48cc-a03d-55990c37ba35
+		summarizeBy: none
+		sourceColumn: Tipo_Vehiculo
+
+	column Anio_Fabricacion
+		dataType: int64
+		formatString: #,0
+		lineageTag: ed8892f6-18a1-4e42-940f-f02453f15870
+		summarizeBy: none
+		sourceColumn: Anio_Fabricacion
+
+	column Capacidad_Kg
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc305fa4-a38b-4ef7-8de8-1fb0c82309d6
+		summarizeBy: sum
+		sourceColumn: Capacidad_Kg
+
+	column Refrigerado
+		dataType: string
+		lineageTag: c7cab401-ed16-45e1-9c24-51070d32062d
+		summarizeBy: none
+		sourceColumn: Refrigerado
+
+	column Consumo_Km_Galon
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 42a86b1c-8b0f-4cc4-80a7-e0308f659db2
+		summarizeBy: sum
+		sourceColumn: Consumo_Km_Galon
+
+	column Costo_Mantenimiento_Mensual_RD
+		dataType: int64
+		formatString: #,0
+		lineageTag: e2b0fb1e-76d4-4fd8-8dc2-8c8328cfc006
+		summarizeBy: sum
+		sourceColumn: Costo_Mantenimiento_Mensual_RD
+
+	column Base_Operacion
+		dataType: string
+		lineageTag: 45179d5c-b2ea-4ecf-bd64-b308df207463
+		summarizeBy: none
+		sourceColumn: Base_Operacion
+
+	partition Dim_Flota_Vehiculos = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Flota_Vehiculos"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,124 @@
+table Dim_Productos
+	lineageTag: 70bb7cce-4cb4-49b5-ab15-20d3f6cd62d4
+
+	column Codigo_Producto
+		dataType: string
+		lineageTag: 1c7e8454-1e50-4fd5-bc83-d78518601074
+		summarizeBy: none
+		sourceColumn: Codigo_Producto
+
+	column Producto
+		dataType: string
+		lineageTag: 87475bbc-d342-48c4-9237-ca7c134776a3
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column Categoria
+		dataType: string
+		lineageTag: 741d81fa-6d61-44a6-8b51-298e06d33a27
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Clasificacion_Perecedero
+		dataType: string
+		lineageTag: be46c063-29fe-4768-966a-aaaec991ebaa
+		summarizeBy: none
+		sourceColumn: Clasificacion_Perecedero
+
+	column Vida_Util_Dias
+		dataType: int64
+		formatString: #,0
+		lineageTag: c765bac4-df4f-4ae9-9b91-1092d3f6ab1a
+		summarizeBy: none
+		sourceColumn: Vida_Util_Dias
+
+	column Rotacion_ABC
+		dataType: string
+		lineageTag: d5f3bc2b-88a2-4bb8-a812-5ca8c4ad7a64
+		summarizeBy: none
+		sourceColumn: Rotacion_ABC
+
+	column Peso_Unitario_Kg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2954f2a4-4e0f-40f3-9fa0-05b3cb48ab4f
+		summarizeBy: sum
+		sourceColumn: Peso_Unitario_Kg
+
+	column Precio_Compra_Base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 87c249b6-9cfa-49f1-8a61-5296a998f8c5
+		summarizeBy: sum
+		sourceColumn: Precio_Compra_Base
+
+	column Precio_Venta_Base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: efa744fd-3471-4d60-8339-714d5023ac68
+		summarizeBy: sum
+		sourceColumn: Precio_Venta_Base
+
+	column Margen_Unitario_Base
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e62c6858-5b3f-4761-b783-373fbdf84e55
+		summarizeBy: sum
+		sourceColumn: Margen_Unitario_Base
+
+	column Porcentaje_Margen_Base
+		dataType: double
+		formatString: 0.00%
+		lineageTag: ed0b0884-34b9-4d6a-a88e-6834f010a4c9
+		summarizeBy: none
+		sourceColumn: Porcentaje_Margen_Base
+
+	column Tasa_ITBIS
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 18efcff4-d039-41f9-911e-1abb3f1733a8
+		summarizeBy: none
+		sourceColumn: Tasa_ITBIS
+
+	column Categoria_Fiscal_DGII
+		dataType: string
+		lineageTag: dd157755-2205-43d3-a43b-aa9e2effa5d0
+		summarizeBy: none
+		sourceColumn: Categoria_Fiscal_DGII
+
+	column Stock_Minimo
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5294aa03-0226-49d2-85df-163454edb25d
+		summarizeBy: sum
+		sourceColumn: Stock_Minimo
+
+	column Stock_Maximo
+		dataType: int64
+		formatString: #,0
+		lineageTag: 45d2015f-ddcc-4792-9cbd-e6f35ce2067b
+		summarizeBy: sum
+		sourceColumn: Stock_Maximo
+
+	column Tipo_Abastecimiento
+		dataType: string
+		lineageTag: a9c8e203-5ff4-4882-bc40-30094d517ecc
+		summarizeBy: none
+		sourceColumn: Tipo_Abastecimiento
+
+	column Proveedor_Planta
+		dataType: string
+		lineageTag: 2dcb2c18-05be-4a8f-99ca-0df5d6f053ca
+		summarizeBy: none
+		sourceColumn: Proveedor_Planta
+
+	partition Dim_Productos = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Productos"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "page_01_comercial",
+    "page_02_crm_logistica",
+    "page_03_supply_cxc",
+    "page_04_finanzas_ml",
+    "page_05_acerca_de",
+    "tooltip_vendedor",
+    "tooltip_chofer",
+    "tooltip_producto",
+    "tooltip_cliente"
+  ],
+  "activePageName": "page_01_comercial"
+}

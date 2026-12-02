@@ -1,0 +1,62 @@
+table Dim_Campanas_Marketing
+	lineageTag: e2942823-f52c-4811-9263-2b84600bf8b2
+
+	column Codigo_Campana
+		dataType: string
+		lineageTag: 32ecf02a-4003-4b00-8c42-cfd81b9e8cd8
+		summarizeBy: none
+		sourceColumn: Codigo_Campana
+
+	column Nombre_Campana
+		dataType: string
+		lineageTag: 3d985195-c22b-4add-a490-a15c4b4d4df1
+		summarizeBy: none
+		sourceColumn: Nombre_Campana
+
+	column Canal_Marketing
+		dataType: string
+		lineageTag: 27f1e7b7-99c2-48cf-b9e9-20a2d236618d
+		summarizeBy: none
+		sourceColumn: Canal_Marketing
+
+	column Fecha_Inicio
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5f147dca-ea7d-4a1a-abf8-f36bc765271a
+		summarizeBy: none
+		sourceColumn: Fecha_Inicio
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Fin
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 505cb77f-2477-4e9e-95c2-4098db4fbfa1
+		summarizeBy: none
+		sourceColumn: Fecha_Fin
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Presupuesto_RD
+		dataType: int64
+		formatString: #,0
+		lineageTag: 85bda180-c82f-4297-8700-a2dca057aa2e
+		summarizeBy: sum
+		sourceColumn: Presupuesto_RD
+
+	column Objetivo_Comercial
+		dataType: string
+		lineageTag: 2902734f-d722-418f-bb12-0f2d9265d457
+		summarizeBy: none
+		sourceColumn: Objetivo_Comercial
+
+	partition Dim_Campanas_Marketing = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Campanas_Marketing"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

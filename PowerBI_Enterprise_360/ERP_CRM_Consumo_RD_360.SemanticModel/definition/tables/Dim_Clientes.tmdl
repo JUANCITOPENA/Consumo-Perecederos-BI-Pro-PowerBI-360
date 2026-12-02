@@ -1,0 +1,136 @@
+table Dim_Clientes
+	lineageTag: 27493c8b-e1cc-49cb-9473-4aae8cc4db8a
+
+	column Codigo_Cliente
+		dataType: string
+		lineageTag: adbf0150-ef36-469c-8ddb-f6575b7e5255
+		summarizeBy: none
+		sourceColumn: Codigo_Cliente
+
+	column Cliente
+		dataType: string
+		lineageTag: 139747f7-9e2a-4fa4-b36b-d08228d43fe2
+		summarizeBy: none
+		sourceColumn: Cliente
+
+	column Tipo_Negocio
+		dataType: string
+		lineageTag: 81874772-3563-473b-a156-c23036c5f42c
+		summarizeBy: none
+		sourceColumn: Tipo_Negocio
+
+	column Segmento_Comercial
+		dataType: string
+		lineageTag: 57b8671a-3a3b-4ff1-b2d9-80ae784abe22
+		summarizeBy: none
+		sourceColumn: Segmento_Comercial
+
+	column Tipo_Documento_DGII
+		dataType: string
+		lineageTag: 9e6e1f33-aad3-4cdc-83de-45356078b064
+		summarizeBy: none
+		sourceColumn: Tipo_Documento_DGII
+
+	column RNC_Cedula
+		dataType: string
+		lineageTag: 57e18404-10c4-4063-a818-23dfb25a79cb
+		summarizeBy: none
+		sourceColumn: RNC_Cedula
+
+	column Tipo_Comprobante_Default
+		dataType: string
+		lineageTag: 2c1d8c54-4428-4f16-af96-e7548c02b5a2
+		summarizeBy: none
+		sourceColumn: Tipo_Comprobante_Default
+
+	column Codigo_Provincia
+		dataType: string
+		lineageTag: 6ecaab1b-4046-4769-874e-baba03e675a2
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia
+
+	column Provincia
+		dataType: string
+		lineageTag: 895ce4be-fbe6-4f76-8918-ace8d607374c
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Provincia
+
+	column Macro_Region
+		dataType: string
+		lineageTag: c1a68af5-3e07-47d4-b631-1ec91df5490b
+		summarizeBy: none
+		sourceColumn: Macro_Region
+
+	column Latitud
+		dataType: double
+		formatString: 0.000000
+		lineageTag: af6517d5-3c08-4c43-90dc-af7a3154399b
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitud
+
+	column Longitud
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 94e816ab-18bb-4e83-8f9e-d5cb28b5f187
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitud
+
+	column Codigo_Vendedor
+		dataType: string
+		lineageTag: 114342f6-3008-45e0-98ed-5b04a047f4c0
+		summarizeBy: none
+		sourceColumn: Codigo_Vendedor
+
+	column Codigo_Ruta
+		dataType: string
+		lineageTag: a97cdcd2-5414-4889-a3b8-185d44cd2b16
+		summarizeBy: none
+		sourceColumn: Codigo_Ruta
+
+	column Dia_Visita_Rutero
+		dataType: string
+		lineageTag: 5a53a761-2688-422a-b0a2-8e31c8866a98
+		summarizeBy: none
+		sourceColumn: Dia_Visita_Rutero
+
+	column Frecuencia_Visita
+		dataType: string
+		lineageTag: 9ec04bca-e27a-444e-a5d6-80c2de1304e0
+		summarizeBy: none
+		sourceColumn: Frecuencia_Visita
+
+	column Metodos_Pago_Habilitados
+		dataType: string
+		lineageTag: b84e0ff8-0275-4c64-b197-8e0eb0e38e2f
+		summarizeBy: none
+		sourceColumn: Metodos_Pago_Habilitados
+
+	column Limite_Credito_RD
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5bf00196-ccab-4dc9-8765-6094dbca4c40
+		summarizeBy: sum
+		sourceColumn: Limite_Credito_RD
+
+	column Fecha_Alta_Cliente
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: bd7e9314-23d3-4ed1-943b-f812b360fd21
+		summarizeBy: none
+		sourceColumn: Fecha_Alta_Cliente
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Clientes = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Clientes"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

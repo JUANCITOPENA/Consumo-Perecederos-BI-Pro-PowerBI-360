@@ -1,0 +1,171 @@
+table Fact_Entregas_Logistica
+	lineageTag: 8fc51e0e-5ddc-4a47-8c1b-20911b63f4c1
+
+	column ID_Entrega
+		dataType: string
+		lineageTag: 94dff34b-068d-4bd1-9956-c3295516c021
+		summarizeBy: none
+		sourceColumn: ID_Entrega
+
+	column ID_Venta
+		dataType: string
+		lineageTag: 5c23f1f2-dd88-44ba-87c8-5ce28c8dc17c
+		summarizeBy: none
+		sourceColumn: ID_Venta
+
+	column Fecha_Despacho
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cb9fe649-4e61-4a6d-88c2-ca8a5c1c0779
+		summarizeBy: none
+		sourceColumn: Fecha_Despacho
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Entrega_Prometida
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 33370392-1edb-4b5e-95b8-b0455eab66ae
+		summarizeBy: none
+		sourceColumn: Fecha_Entrega_Prometida
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Entrega_Real
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b075639e-b51e-4084-aa46-db12ff2ea6b3
+		summarizeBy: none
+		sourceColumn: Fecha_Entrega_Real
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Chofer
+		dataType: string
+		lineageTag: 479c15f8-5376-4d71-ab80-4d9473baedcd
+		summarizeBy: none
+		sourceColumn: Codigo_Chofer
+
+	column Codigo_Vehiculo
+		dataType: string
+		lineageTag: 8a3387db-0170-4e72-9b00-29cce5dce0de
+		summarizeBy: none
+		sourceColumn: Codigo_Vehiculo
+
+	column Codigo_Cliente
+		dataType: string
+		lineageTag: cdce2726-fdf2-4ad8-94d5-2dcde1ccbfe0
+		summarizeBy: none
+		sourceColumn: Codigo_Cliente
+
+	column Codigo_Provincia
+		dataType: string
+		lineageTag: 8c18aad1-e7c6-47e8-8b84-8847b10c3093
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia
+
+	column Distancia_CEDIS_Km
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3492bfd6-1c20-42e3-b423-f33a53cc92af
+		summarizeBy: sum
+		sourceColumn: Distancia_CEDIS_Km
+
+	column Peso_Despachado_Kg
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dd88dbea-cb59-40ff-a0c2-9a40aeb19173
+		summarizeBy: sum
+		sourceColumn: Peso_Despachado_Kg
+
+	column Tiempo_Transito_Horas
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4c5b9c20-68f1-466a-9c1b-4a1eff85924c
+		summarizeBy: sum
+		sourceColumn: Tiempo_Transito_Horas
+
+	column Lat_Entrega
+		dataType: double
+		formatString: 0.000000
+		lineageTag: b6c5c872-d7f6-440a-8195-61628fc29a9b
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Lat_Entrega
+
+	column Lon_Entrega
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 9038d30a-fac5-47c8-b1be-44ee9da56086
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Lon_Entrega
+
+	column Desviacion_GPS_Metros
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6e2f7acd-2ab3-46c4-9ef0-8cc2da6a51af
+		summarizeBy: sum
+		sourceColumn: Desviacion_GPS_Metros
+
+	column Desviacion_GPS_Km
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 34c2a07c-a99d-4e36-9c47-d836881bce4b
+		summarizeBy: sum
+		sourceColumn: Desviacion_GPS_Km
+
+	column Verificacion_GPS_Entrega
+		dataType: string
+		lineageTag: ba55d0cb-c0de-4289-83ac-2180f0fbb29d
+		summarizeBy: none
+		sourceColumn: Verificacion_GPS_Entrega
+
+	column Estatus_Entrega
+		dataType: string
+		lineageTag: fe367f90-a052-4daa-a267-3777ada2d0df
+		summarizeBy: none
+		sourceColumn: Estatus_Entrega
+
+	column Entregado_A_Tiempo
+		dataType: string
+		lineageTag: aa4516d4-0649-4d30-8664-b73428a23b88
+		summarizeBy: none
+		sourceColumn: Entregado_A_Tiempo
+
+	column Entregado_Completo
+		dataType: string
+		lineageTag: 615342bc-2375-4aba-9075-fb69de9d4089
+		summarizeBy: none
+		sourceColumn: Entregado_Completo
+
+	column OTIF
+		dataType: string
+		lineageTag: fa04a8cf-3b16-4f0b-8014-1ac062766acf
+		summarizeBy: none
+		sourceColumn: OTIF
+
+	column Costo_Combustible_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 43cac78a-6dc0-46c5-85bd-931ca66f94e8
+		summarizeBy: sum
+		sourceColumn: Costo_Combustible_RD
+
+	column Costo_Flete_Total_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3149973a-d1c6-437a-834a-7aeef32af371
+		summarizeBy: sum
+		sourceColumn: Costo_Flete_Total_RD
+
+	partition Fact_Entregas_Logistica = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Entregas_Logistica"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

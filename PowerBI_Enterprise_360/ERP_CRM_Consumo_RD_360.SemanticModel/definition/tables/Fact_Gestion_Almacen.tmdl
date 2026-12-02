@@ -1,0 +1,160 @@
+table Fact_Gestion_Almacen
+	lineageTag: 0c9e373e-f14c-456d-ab9d-64b2df0a80a0
+
+	column ID_Movimiento
+		dataType: string
+		lineageTag: 4052e9a1-2dc8-49d1-a4e5-882cfd8a0dcf
+		summarizeBy: none
+		sourceColumn: ID_Movimiento
+
+	column Fecha_Movimiento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 72ea6e34-928f-49a3-b2bb-91789673d36a
+		summarizeBy: none
+		sourceColumn: Fecha_Movimiento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tipo_Movimiento
+		dataType: string
+		lineageTag: e19c7991-e7dc-4367-afa9-7eed305af2eb
+		summarizeBy: none
+		sourceColumn: Tipo_Movimiento
+
+	column Referencia_Doc
+		dataType: string
+		lineageTag: 6ffa92f6-9647-41d8-9080-9598ec608e7a
+		summarizeBy: none
+		sourceColumn: Referencia_Doc
+
+	column Codigo_Producto
+		dataType: string
+		lineageTag: f5564b94-fd1c-4771-ae98-7fc1dd9b6663
+		summarizeBy: none
+		sourceColumn: Codigo_Producto
+
+	column Lote
+		dataType: string
+		lineageTag: b2543f41-6492-4365-a477-36cb3cf1f6f5
+		summarizeBy: none
+		sourceColumn: Lote
+
+	column Fecha_Entrada
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 4f112d93-17ec-43bd-96af-6a9551ec8ba0
+		summarizeBy: none
+		sourceColumn: Fecha_Entrada
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Salida
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 7828e554-ad20-456f-94f0-b741a8664419
+		summarizeBy: none
+		sourceColumn: Fecha_Salida
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Vencimiento
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 569d0648-b708-42d7-b93a-92481bf59f81
+		summarizeBy: none
+		sourceColumn: Fecha_Vencimiento
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Dias_En_Almacen
+		dataType: int64
+		formatString: #,0
+		lineageTag: 97cdb2ec-0bc0-4892-baa1-98983c721723
+		summarizeBy: sum
+		sourceColumn: Dias_En_Almacen
+
+	column Dias_Para_Vencer
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6d3e5ad5-829a-4993-a766-830265c55805
+		summarizeBy: sum
+		sourceColumn: Dias_Para_Vencer
+
+	column Estatus_Producto
+		dataType: string
+		lineageTag: d83f46ba-ad17-4b5f-a219-3a7db40aab22
+		summarizeBy: none
+		sourceColumn: Estatus_Producto
+
+	column Cantidad_Entrada
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9625dd51-93c3-4e58-b237-1daaa58213ef
+		summarizeBy: sum
+		sourceColumn: Cantidad_Entrada
+
+	column Cantidad_Salida
+		dataType: int64
+		formatString: #,0
+		lineageTag: dc1e9ca5-d4d5-4fb5-b4cc-9844d8b4ee6d
+		summarizeBy: sum
+		sourceColumn: Cantidad_Salida
+
+	column Saldo_Stock_Lote
+		dataType: int64
+		formatString: #,0
+		lineageTag: 30d04d59-5055-411d-a557-a2c46190ff45
+		summarizeBy: sum
+		sourceColumn: Saldo_Stock_Lote
+
+	column Inventario_Total_SKU
+		dataType: int64
+		formatString: #,0
+		lineageTag: 438428b0-70b8-493a-b573-3f866d678b54
+		summarizeBy: sum
+		sourceColumn: Inventario_Total_SKU
+
+	column Status_Stock_SKU
+		dataType: string
+		lineageTag: a3c42607-7556-481e-8926-1116363c0131
+		summarizeBy: none
+		sourceColumn: Status_Stock_SKU
+
+	column Costo_Unitario
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3ec4f850-3833-420d-9f6b-4a485cd1d7de
+		summarizeBy: sum
+		sourceColumn: Costo_Unitario
+
+	column Costo_Movimiento
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2f7bc67b-8c1a-46bb-bbea-104f32c1da85
+		summarizeBy: sum
+		sourceColumn: Costo_Movimiento
+
+	column Costo_Inventario_SKU
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f6baa667-cd74-46f1-bbc9-fc6c9189247b
+		summarizeBy: sum
+		sourceColumn: Costo_Inventario_SKU
+
+	column Observacion
+		dataType: string
+		lineageTag: 72534f43-7a8d-4a53-9c6d-17f79c8e97ea
+		summarizeBy: none
+		sourceColumn: Observacion
+
+	partition Fact_Gestion_Almacen = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Gestion_Almacen"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

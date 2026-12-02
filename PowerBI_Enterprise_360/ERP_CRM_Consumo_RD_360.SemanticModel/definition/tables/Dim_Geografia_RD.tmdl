@@ -1,0 +1,81 @@
+table Dim_Geografia_RD
+	lineageTag: fe2fcc7a-f0e5-4125-b44f-7d7069faeb85
+
+	column Codigo_Provincia
+		dataType: string
+		lineageTag: e18627b8-35dc-4ed3-b405-0e979c202f6d
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia
+
+	column Provincia
+		dataType: string
+		lineageTag: 8093dea0-0b71-44ea-b9c5-1451ec1d1c1f
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: Provincia
+
+	column Ciudad_Cabecera
+		dataType: string
+		lineageTag: 0e0302b7-62b4-4d26-a672-a198725173bb
+		summarizeBy: none
+		sourceColumn: Ciudad_Cabecera
+
+	column Macro_Region
+		dataType: string
+		lineageTag: ad281e1d-3705-4ccb-8ce0-8b7832f9ad0a
+		summarizeBy: none
+		sourceColumn: Macro_Region
+
+	column Latitud_Centro
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 74ba9f16-b9f0-4fba-86e5-144f45d53b9c
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Latitud_Centro
+
+	column Longitud_Centro
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 5a918dfc-7ce7-4fbb-bbb1-0eeccd9164d8
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Longitud_Centro
+
+	column Distancia_CEDIS_Km
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 12667ad4-8f73-4d53-83be-774080aa4471
+		summarizeBy: sum
+		sourceColumn: Distancia_CEDIS_Km
+
+	column Tiempo_Transito_Horas
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3280b896-49c5-4714-8dea-e8f9f73375f4
+		summarizeBy: sum
+		sourceColumn: Tiempo_Transito_Horas
+
+	column Peso_Mercado_Pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: be06dfe7-d196-4ffa-9dc3-508ae6c2bda9
+		summarizeBy: none
+		sourceColumn: Peso_Mercado_Pct
+
+	column Serie_Cedula
+		dataType: string
+		lineageTag: 65b6aa05-78c4-4aae-a5fb-f0093702ccb9
+		summarizeBy: none
+		sourceColumn: Serie_Cedula
+
+	partition Dim_Geografia_RD = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Geografia_RD"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

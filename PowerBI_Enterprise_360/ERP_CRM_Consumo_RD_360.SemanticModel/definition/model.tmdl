@@ -1,0 +1,39 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-DO
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["OrigenSQL", "Dim_Calendario", "Dim_Campanas_Marketing", "Dim_Choferes", "Dim_Clientes", "Dim_Empleados_RRHH", "Dim_Flota_Vehiculos", "Dim_Geografia_RD", "Dim_Productos", "Dim_Supervisores", "Dim_Vendedores", "Fact_Entregas_Logistica", "Fact_Gestion_Almacen", "Fact_Gestion_Cobros", "Fact_Marketing_Inversion", "Fact_Metas_Comerciales", "Fact_Nomina_RRHH", "Fact_Pedidos", "Fact_Produccion", "Fact_Ventas", "Fact_Visitas_Preventa", "Agg_Resumen_Inventario", "_Medidas"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Calendario
+ref table Dim_Campanas_Marketing
+ref table Dim_Choferes
+ref table Dim_Clientes
+ref table Dim_Empleados_RRHH
+ref table Dim_Flota_Vehiculos
+ref table Dim_Geografia_RD
+ref table Dim_Productos
+ref table Dim_Supervisores
+ref table Dim_Vendedores
+ref table Fact_Entregas_Logistica
+ref table Fact_Gestion_Almacen
+ref table Fact_Gestion_Cobros
+ref table Fact_Marketing_Inversion
+ref table Fact_Metas_Comerciales
+ref table Fact_Nomina_RRHH
+ref table Fact_Pedidos
+ref table Fact_Produccion
+ref table Fact_Ventas
+ref table Fact_Visitas_Preventa
+ref table Agg_Resumen_Inventario
+ref table _Medidas
+
+ref cultureInfo es-ES
+

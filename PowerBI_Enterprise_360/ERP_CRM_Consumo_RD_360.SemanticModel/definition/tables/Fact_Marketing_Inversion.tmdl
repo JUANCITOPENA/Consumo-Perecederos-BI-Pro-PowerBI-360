@@ -1,0 +1,75 @@
+table Fact_Marketing_Inversion
+	lineageTag: 3f2b296b-dabe-4b5a-9786-20485052422f
+
+	column ID_Inversion_Mkt
+		dataType: string
+		lineageTag: be8a1f34-fe7c-4633-8fbd-74da83945351
+		summarizeBy: none
+		sourceColumn: ID_Inversion_Mkt
+
+	column Fecha_Mes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0b88b143-5d2c-420e-9126-4663ccc0fcee
+		summarizeBy: none
+		sourceColumn: Fecha_Mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Campana
+		dataType: string
+		lineageTag: d9d168c5-1836-488e-9c99-2425bd7dda0b
+		summarizeBy: none
+		sourceColumn: Codigo_Campana
+
+	column Macro_Region
+		dataType: string
+		lineageTag: 6275d114-b761-46ff-91a3-f68d042fa8e3
+		summarizeBy: none
+		sourceColumn: Macro_Region
+
+	column Presupuesto_Asignado_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 939d3701-64d9-4203-a829-7d9bcdd6850d
+		summarizeBy: sum
+		sourceColumn: Presupuesto_Asignado_RD
+
+	column Inversion_Real_RD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1eb2c2d2-b6bc-42b2-9e37-dacdc1c6f376
+		summarizeBy: sum
+		sourceColumn: Inversion_Real_RD
+
+	column Impresiones_Alcance
+		dataType: int64
+		formatString: #,0
+		lineageTag: ad96f9f5-ad02-4c95-8348-4b718c7cba71
+		summarizeBy: sum
+		sourceColumn: Impresiones_Alcance
+
+	column Clientes_Impactados
+		dataType: int64
+		formatString: #,0
+		lineageTag: aafc678b-2af6-4161-abb5-1b4c9caca59d
+		summarizeBy: sum
+		sourceColumn: Clientes_Impactados
+
+	column Leads_Generados
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6f1b5940-e750-4b16-bd7c-f854c1879e3e
+		summarizeBy: sum
+		sourceColumn: Leads_Generados
+
+	partition Fact_Marketing_Inversion = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Marketing_Inversion"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,130 @@
+table Fact_Pedidos
+	lineageTag: d10bf008-b3b7-4154-8817-b5635240cffc
+
+	column ID_Pedido_Linea
+		dataType: string
+		lineageTag: 12d36b99-26bf-4870-a46c-050dba16878d
+		summarizeBy: none
+		sourceColumn: ID_Pedido_Linea
+
+	column ID_Pedido
+		dataType: string
+		lineageTag: a4914e16-8cd8-4367-958a-1bd1992e33b9
+		summarizeBy: none
+		sourceColumn: ID_Pedido
+
+	column ID_Visita
+		dataType: string
+		lineageTag: 1f487e88-14e8-405d-a948-a326135ab6e1
+		summarizeBy: none
+		sourceColumn: ID_Visita
+
+	column Fecha_Pedido
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6650e47f-9f9f-4f39-817b-cc8795c06860
+		summarizeBy: none
+		sourceColumn: Fecha_Pedido
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Cliente
+		dataType: string
+		lineageTag: 4ce3a185-e623-40da-9069-e66c793fa8ba
+		summarizeBy: none
+		sourceColumn: Codigo_Cliente
+
+	column Codigo_Vendedor
+		dataType: string
+		lineageTag: 2fb22e49-7056-4e4d-b23b-384db2b9cfec
+		summarizeBy: none
+		sourceColumn: Codigo_Vendedor
+
+	column Codigo_Supervisor
+		dataType: string
+		lineageTag: 9f36d193-89b0-4b03-9390-6aededf179ce
+		summarizeBy: none
+		sourceColumn: Codigo_Supervisor
+
+	column Codigo_Provincia
+		dataType: string
+		lineageTag: 780b72e4-5d40-494b-912c-d3fb52c4bdc2
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia
+
+	column Codigo_Producto
+		dataType: string
+		lineageTag: 4aecb7a3-0d7b-4994-b868-f4f9b4cd36c3
+		summarizeBy: none
+		sourceColumn: Codigo_Producto
+
+	column Codigo_Campana
+		dataType: string
+		lineageTag: cbb048de-d4b1-415a-8d8e-df8ff2a68c7b
+		summarizeBy: none
+		sourceColumn: Codigo_Campana
+
+	column Cantidad_Pedida
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e9a2ad5-9f37-4e73-a791-fcdf66706be1
+		summarizeBy: sum
+		sourceColumn: Cantidad_Pedida
+
+	column Cantidad_Facturada
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8409b227-50f9-4483-9e97-e38be686298c
+		summarizeBy: sum
+		sourceColumn: Cantidad_Facturada
+
+	column Variacion_Cantidad
+		dataType: int64
+		formatString: #,0
+		lineageTag: a2b7fd4e-84de-4a0c-b677-7f441632dd11
+		summarizeBy: sum
+		sourceColumn: Variacion_Cantidad
+
+	column Ratio_Cumplimiento_Pedido
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 6a5dcb23-8238-4707-8060-25e2be554bbb
+		summarizeBy: none
+		sourceColumn: Ratio_Cumplimiento_Pedido
+
+	column Monto_Pedido_Bruto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2a4daec5-fb6e-4e83-b214-2045dc8b6506
+		summarizeBy: sum
+		sourceColumn: Monto_Pedido_Bruto
+
+	column Monto_Facturado_Bruto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 80a723b4-a580-4dff-afc0-8cefed0ec003
+		summarizeBy: sum
+		sourceColumn: Monto_Facturado_Bruto
+
+	column Estado_Pedido
+		dataType: string
+		lineageTag: 68fb8594-5f1d-4cda-b633-41c4cdfdc3d1
+		summarizeBy: none
+		sourceColumn: Estado_Pedido
+
+	column Motivo_Variacion
+		dataType: string
+		lineageTag: 4c04b5d2-ff2e-412e-be38-84b2580e778f
+		summarizeBy: none
+		sourceColumn: Motivo_Variacion
+
+	partition Fact_Pedidos = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Pedidos"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

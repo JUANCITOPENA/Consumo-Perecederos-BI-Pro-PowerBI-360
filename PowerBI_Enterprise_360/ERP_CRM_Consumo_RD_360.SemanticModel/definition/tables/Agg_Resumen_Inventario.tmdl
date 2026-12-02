@@ -1,0 +1,168 @@
+table Agg_Resumen_Inventario
+	lineageTag: 7aa0147a-8153-4f8d-a63c-294486e5cd68
+
+	column Codigo_Producto
+		dataType: string
+		lineageTag: 254be119-941e-4454-977a-18e42c94f7e1
+		summarizeBy: none
+		sourceColumn: Codigo_Producto
+
+	column Producto
+		dataType: string
+		lineageTag: 2a491538-b38b-477e-8cb4-3cc7616542dd
+		summarizeBy: none
+		sourceColumn: Producto
+
+	column Categoria
+		dataType: string
+		lineageTag: 1db36b84-4178-4a2a-905a-640824c33ae2
+		summarizeBy: none
+		sourceColumn: Categoria
+
+	column Clasificacion_Perecedero
+		dataType: string
+		lineageTag: 6156f049-2276-4178-ae1c-e68786bc5a87
+		summarizeBy: none
+		sourceColumn: Clasificacion_Perecedero
+
+	column Vida_Util_Dias
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4eb4e557-bee8-4789-9fef-19c4dbbb3fea
+		summarizeBy: none
+		sourceColumn: Vida_Util_Dias
+
+	column Rotacion_ABC
+		dataType: string
+		lineageTag: 0d91d7ba-fa3a-4fc0-a1ad-d278136a3ada
+		summarizeBy: none
+		sourceColumn: Rotacion_ABC
+
+	column Stock_Minimo
+		dataType: int64
+		formatString: #,0
+		lineageTag: 679e1f94-3618-471e-851a-e305f0216040
+		summarizeBy: sum
+		sourceColumn: Stock_Minimo
+
+	column Stock_Maximo
+		dataType: int64
+		formatString: #,0
+		lineageTag: 360730cc-86f6-4eb4-a049-98f82fec8894
+		summarizeBy: sum
+		sourceColumn: Stock_Maximo
+
+	column Total_Entradas
+		dataType: int64
+		formatString: #,0
+		lineageTag: 74d005dd-15d8-4ea5-b84b-9385563e170a
+		summarizeBy: sum
+		sourceColumn: Total_Entradas
+
+	column Cantidad_Movimientos
+		dataType: int64
+		formatString: #,0
+		lineageTag: aab076d1-effd-489a-83ea-3376b49c9fd9
+		summarizeBy: sum
+		sourceColumn: Cantidad_Movimientos
+
+	column Total_Salidas_Venta
+		dataType: int64
+		formatString: #,0
+		lineageTag: a048cd2a-0225-41df-9473-d4aa07b0aa66
+		summarizeBy: sum
+		sourceColumn: Total_Salidas_Venta
+
+	column Total_Devoluciones
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 21903e08-b52c-493e-b6f2-d9033e72312c
+		summarizeBy: sum
+		sourceColumn: Total_Devoluciones
+
+	column Total_Merma_Vencimiento
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aff327e3-a93a-4606-bcdd-95f6c45be934
+		summarizeBy: sum
+		sourceColumn: Total_Merma_Vencimiento
+
+	column Costo_Merma_Vencimiento
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f195d81d-1eff-4d62-95d9-9c3d9e7db1e2
+		summarizeBy: sum
+		sourceColumn: Costo_Merma_Vencimiento
+
+	column Inventario_Final
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8cfcf8ec-4ba2-4029-aeaf-58a2c6aed592
+		summarizeBy: sum
+		sourceColumn: Inventario_Final
+
+	column Costo_Unitario_Cierre
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fbb3c07d-0f37-4624-a2ca-82aeb2d5a428
+		summarizeBy: sum
+		sourceColumn: Costo_Unitario_Cierre
+
+	column Precio_Venta_Cierre
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2dcb15d3-7433-4372-a3d2-ce083596447e
+		summarizeBy: sum
+		sourceColumn: Precio_Venta_Cierre
+
+	column Costo_Inventario_Final
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dc75ade2-b79f-44a6-9a94-f04ec1e47dca
+		summarizeBy: sum
+		sourceColumn: Costo_Inventario_Final
+
+	column Valor_Inventario_Venta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 53f3f437-dcfc-43e8-8436-5c371c2d4409
+		summarizeBy: sum
+		sourceColumn: Valor_Inventario_Venta
+
+	column Indice_Rotacion_Anual
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 16167660-5589-4aa0-bbb0-cb8a3f5b50d5
+		summarizeBy: sum
+		sourceColumn: Indice_Rotacion_Anual
+
+	column Dias_Inventario_DOH
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ffccc99a-dd28-466b-b806-8ba188f79bb5
+		summarizeBy: sum
+		sourceColumn: Dias_Inventario_DOH
+
+	column Tasa_Merma_Pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 2eb60dc3-01f3-4929-9fb0-34ac7a8e09fc
+		summarizeBy: none
+		sourceColumn: Tasa_Merma_Pct
+
+	column Status_Stock_Cierre
+		dataType: string
+		lineageTag: 82990f3c-640a-401e-a943-fd6113bf3eb0
+		summarizeBy: none
+		sourceColumn: Status_Stock_Cierre
+
+	partition Agg_Resumen_Inventario = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Agg_Resumen_Inventario"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+table Fact_Visitas_Preventa
+	lineageTag: 86cd015a-44d2-42ac-be00-35ead68d6018
+
+	column ID_Visita
+		dataType: string
+		lineageTag: 8f5deb01-6d91-4422-a144-07d74fa7bd1f
+		summarizeBy: none
+		sourceColumn: ID_Visita
+
+	column Fecha_Visita
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: cc22fa16-9667-40e5-80aa-50da3c99db84
+		summarizeBy: none
+		sourceColumn: Fecha_Visita
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Vendedor
+		dataType: string
+		lineageTag: 07b277ad-5a21-4bdf-a17b-6a4c3efdc6ea
+		summarizeBy: none
+		sourceColumn: Codigo_Vendedor
+
+	column Codigo_Supervisor
+		dataType: string
+		lineageTag: 74dd9514-5d32-4c00-a9e5-8eefe6c7b8c6
+		summarizeBy: none
+		sourceColumn: Codigo_Supervisor
+
+	column Codigo_Cliente
+		dataType: string
+		lineageTag: 887e69b7-9717-4d42-a090-0b38528b05c2
+		summarizeBy: none
+		sourceColumn: Codigo_Cliente
+
+	column Codigo_Provincia
+		dataType: string
+		lineageTag: d981ebc2-d9e0-4f12-888d-edb6e82f5d3f
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia
+
+	column Planificada_En_Rutero
+		dataType: string
+		lineageTag: 6b988b6e-6251-4ccf-8f04-93a1be174f03
+		summarizeBy: none
+		sourceColumn: Planificada_En_Rutero
+
+	column Lat_Visita
+		dataType: double
+		formatString: 0.000000
+		lineageTag: 50af6f6f-54df-4462-ab88-577804d00a27
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: Lat_Visita
+
+	column Lon_Visita
+		dataType: double
+		formatString: 0.000000
+		lineageTag: e2e73643-7b6a-438b-9962-e6405189c4b7
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: Lon_Visita
+
+	column Distancia_GPS_Metros
+		dataType: double
+		formatString: #,0.00
+		lineageTag: eae87be1-e565-4365-8b82-91ca882c6290
+		summarizeBy: sum
+		sourceColumn: Distancia_GPS_Metros
+
+	column Distancia_GPS_Km
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5ef4121a-46ee-4f7c-a87a-b514e5c119c5
+		summarizeBy: sum
+		sourceColumn: Distancia_GPS_Km
+
+	column Canal_Gestion
+		dataType: string
+		lineageTag: ba76fda6-bd87-41a1-8afd-95ff503aa2b6
+		summarizeBy: none
+		sourceColumn: Canal_Gestion
+
+	column Duracion_Minutos
+		dataType: int64
+		formatString: #,0
+		lineageTag: 93342071-00e8-4879-a6b5-cadbbc8f2333
+		summarizeBy: sum
+		sourceColumn: Duracion_Minutos
+
+	column Genero_Pedido
+		dataType: string
+		lineageTag: 20ceefce-e8f5-4648-8d97-461190e7294e
+		summarizeBy: none
+		sourceColumn: Genero_Pedido
+
+	column Motivo_No_Pedido
+		dataType: string
+		lineageTag: 7dc51e3e-13c2-4259-bcdf-40d599cc3d8d
+		summarizeBy: none
+		sourceColumn: Motivo_No_Pedido
+
+	partition Fact_Visitas_Preventa = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Visitas_Preventa"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

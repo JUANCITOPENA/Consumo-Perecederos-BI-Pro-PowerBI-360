@@ -1,0 +1,285 @@
+table Fact_Ventas
+	lineageTag: e466a53c-6054-4aa9-b667-60e8836c10f9
+
+	column ID_Linea
+		dataType: string
+		lineageTag: 315c3c62-b3b6-40ae-a121-b98afc4fcae5
+		summarizeBy: none
+		sourceColumn: ID_Linea
+
+	column ID_Venta
+		dataType: string
+		lineageTag: 57d3cda5-2472-4fab-baa2-454e5d68bbe4
+		summarizeBy: none
+		sourceColumn: ID_Venta
+
+	column ID_Pedido
+		dataType: string
+		lineageTag: 8b8d5abb-ccd6-4bf5-9ddc-d613909f3045
+		summarizeBy: none
+		sourceColumn: ID_Pedido
+
+	column ID_Pedido_Linea
+		dataType: string
+		lineageTag: 52456f5e-3942-4dce-a167-bf89cd0cfd29
+		summarizeBy: none
+		sourceColumn: ID_Pedido_Linea
+
+	column eNCF
+		dataType: string
+		lineageTag: 8e7467ae-14c9-4887-8185-4a95c1257068
+		summarizeBy: none
+		sourceColumn: eNCF
+
+	column Tipo_eCF
+		dataType: string
+		lineageTag: 7a7c5833-a0d9-43f3-bfc3-13bb3d9e9b9c
+		summarizeBy: none
+		sourceColumn: Tipo_eCF
+
+	column Fecha_Vencimiento_eNCF
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0086e710-9b55-49db-9458-a4f8e9bd4165
+		summarizeBy: none
+		sourceColumn: Fecha_Vencimiento_eNCF
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Estado_DGII
+		dataType: string
+		lineageTag: 334485db-5545-4de2-89c8-8f8a5757af92
+		summarizeBy: none
+		sourceColumn: Estado_DGII
+
+	column eNCF_Nota_Credito
+		dataType: string
+		lineageTag: 3aa88ab0-c0e2-4d75-86cd-92f441b17f8a
+		summarizeBy: none
+		sourceColumn: eNCF_Nota_Credito
+
+	column Fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ca5064c2-3d83-4244-b083-1d086d2f33ed
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Vendedor
+		dataType: string
+		lineageTag: 65dd303a-c2dd-47bb-a348-f4d1176f061d
+		summarizeBy: none
+		sourceColumn: Codigo_Vendedor
+
+	column Codigo_Supervisor
+		dataType: string
+		lineageTag: 90f048ce-eb10-4a64-9cae-146283064330
+		summarizeBy: none
+		sourceColumn: Codigo_Supervisor
+
+	column Codigo_Cliente
+		dataType: string
+		lineageTag: 219fed9a-8cc7-421c-a6ee-73f4236908ec
+		summarizeBy: none
+		sourceColumn: Codigo_Cliente
+
+	column Codigo_Provincia
+		dataType: string
+		lineageTag: c58e78f0-5351-4550-b5c3-d209e8318725
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia
+
+	column Codigo_Producto
+		dataType: string
+		lineageTag: dee2225e-ab8a-4821-beb8-9838f9393dc2
+		summarizeBy: none
+		sourceColumn: Codigo_Producto
+
+	column Codigo_Campana
+		dataType: string
+		lineageTag: 71034cd5-8c07-460c-ae64-c74f12782ed9
+		summarizeBy: none
+		sourceColumn: Codigo_Campana
+
+	column Tipo_Pago
+		dataType: string
+		lineageTag: 599ab1b1-4c20-4079-b6e2-948394660734
+		summarizeBy: none
+		sourceColumn: Tipo_Pago
+
+	column Lote
+		dataType: string
+		lineageTag: c4f2ab90-d7d8-4160-80d7-616876912ac6
+		summarizeBy: none
+		sourceColumn: Lote
+
+	column Cantidad
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0798f487-17e4-419c-bea5-627b1dbdb692
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+	column Precio_Compra
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ed9e4c9d-5232-4a9f-9770-c080fe3291d8
+		summarizeBy: sum
+		sourceColumn: Precio_Compra
+
+	column Precio_Lista
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6d68d9b2-adc3-4872-9640-e34c11311e8d
+		summarizeBy: sum
+		sourceColumn: Precio_Lista
+
+	column Porcentaje_Descuento
+		dataType: double
+		formatString: 0.00%
+		lineageTag: cf1f9cda-41ef-4b78-a921-0b69b8803eaf
+		summarizeBy: none
+		sourceColumn: Porcentaje_Descuento
+
+	column Descuento_Monto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 800e8461-8c1c-4fba-9015-e8710cd08d54
+		summarizeBy: sum
+		sourceColumn: Descuento_Monto
+
+	column Precio_Venta
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 93811ae5-2d28-4622-8088-82c99b4dbeb1
+		summarizeBy: sum
+		sourceColumn: Precio_Venta
+
+	column Tasa_ITBIS
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d25f76c1-5b0d-4903-9b03-199bc1b24d85
+		summarizeBy: none
+		sourceColumn: Tasa_ITBIS
+
+	column Costos
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af533570-aaea-4727-bb7c-616a694bfa06
+		summarizeBy: sum
+		sourceColumn: Costos
+
+	column Subtotal
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 09a670e7-d842-48f9-baa2-09a0000600d8
+		summarizeBy: sum
+		sourceColumn: Subtotal
+
+	column ITBIS
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 460a73c3-d1e5-4a8f-8c5a-d55f06d5c3b2
+		summarizeBy: sum
+		sourceColumn: ITBIS
+
+	column Total
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b87ab804-6aba-4c6d-89e3-93f7413118d9
+		summarizeBy: sum
+		sourceColumn: Total
+
+	column Margen
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5b16565b-812a-4403-9e63-7113c1f2b207
+		summarizeBy: sum
+		sourceColumn: Margen
+
+	column Porcentaje_Margen
+		dataType: double
+		formatString: 0.00%
+		lineageTag: b3b0312e-525c-4bc7-acab-ed6ee62d79bc
+		summarizeBy: none
+		sourceColumn: Porcentaje_Margen
+
+	column Tipo_Ajuste
+		dataType: string
+		lineageTag: 588e4cd0-8e54-401a-9f05-53103dd3ddd6
+		summarizeBy: none
+		sourceColumn: Tipo_Ajuste
+
+	column Ajuste_Ingresos_Totales
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 855f9b23-75f9-477a-aecf-2122ab50a0a7
+		summarizeBy: sum
+		sourceColumn: Ajuste_Ingresos_Totales
+
+	column Subtotal_Neto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7acaca04-66e4-441c-96d0-672ba1119256
+		summarizeBy: sum
+		sourceColumn: Subtotal_Neto
+
+	column ITBIS_Neto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a933b38c-3c84-448e-a250-e00d5364c92a
+		summarizeBy: sum
+		sourceColumn: ITBIS_Neto
+
+	column Total_Neto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9f62b343-6e1d-4827-8755-5dc63da46c5a
+		summarizeBy: sum
+		sourceColumn: Total_Neto
+
+	column Costo_Neto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dd57853e-8bdf-4def-a2ce-4af864fdfb0a
+		summarizeBy: sum
+		sourceColumn: Costo_Neto
+
+	column Margen_Neto
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e5b9b54e-549b-4cc6-a26b-3e16bbe6dd17
+		summarizeBy: sum
+		sourceColumn: Margen_Neto
+
+	column Porcentaje_Margen_Neto
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 067ba144-9e6f-4f3e-be11-e4b190cd225a
+		summarizeBy: none
+		sourceColumn: Porcentaje_Margen_Neto
+
+	column Estatus_Entrega
+		dataType: string
+		lineageTag: 12591af4-688b-4dde-914e-449af3318d6e
+		summarizeBy: none
+		sourceColumn: Estatus_Entrega
+
+	column Status_Pagos
+		dataType: string
+		lineageTag: f561c39a-0647-4e99-9f9a-33af8cb13d9a
+		summarizeBy: none
+		sourceColumn: Status_Pagos
+
+	partition Fact_Ventas = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Ventas"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

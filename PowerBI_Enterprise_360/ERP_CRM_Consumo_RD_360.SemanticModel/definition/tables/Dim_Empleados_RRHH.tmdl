@@ -1,0 +1,90 @@
+table Dim_Empleados_RRHH
+	lineageTag: c04e87a1-3ca1-4f29-a3da-348081307fa7
+
+	column Codigo_Empleado
+		dataType: string
+		lineageTag: 5d9dae85-5933-4a48-8ec8-01d96f246548
+		summarizeBy: none
+		sourceColumn: Codigo_Empleado
+
+	column Codigo_Rol_Ref
+		dataType: string
+		lineageTag: 81799490-1b98-46bb-b2a2-8aa75ec5748d
+		summarizeBy: none
+		sourceColumn: Codigo_Rol_Ref
+
+	column Nombre_Completo
+		dataType: string
+		lineageTag: 94ea4e18-c358-4995-9e8f-9e8dbb0b94e1
+		summarizeBy: none
+		sourceColumn: Nombre_Completo
+
+	column Foto_URL
+		dataType: string
+		lineageTag: 5f2c9ef7-91bb-4084-b46e-e6fecf8a94cf
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Foto_URL
+
+	column Departamento
+		dataType: string
+		lineageTag: 6938e160-5d35-45ce-bbbb-d6a3a082eae6
+		summarizeBy: none
+		sourceColumn: Departamento
+
+	column Puesto
+		dataType: string
+		lineageTag: 32afd5e1-84ed-47ac-ae9f-3bd56d01e7be
+		summarizeBy: none
+		sourceColumn: Puesto
+
+	column Macro_Region
+		dataType: string
+		lineageTag: 4b7d3a7e-ab92-403a-9498-c0a200c4ed65
+		summarizeBy: none
+		sourceColumn: Macro_Region
+
+	column Fecha_Ingreso
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 0006dc1c-ddef-4114-86bb-c9ecfc85ba62
+		summarizeBy: none
+		sourceColumn: Fecha_Ingreso
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Salario_Base_RD
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9c4411d1-485b-4606-97cd-e5a9fb99b4cf
+		summarizeBy: sum
+		sourceColumn: Salario_Base_RD
+
+	column Elegible_Horas_Extras
+		dataType: string
+		lineageTag: bbb3ac27-c18d-496c-9558-b8c2d40b83c3
+		summarizeBy: none
+		sourceColumn: Elegible_Horas_Extras
+
+	column Elegible_Comisiones
+		dataType: string
+		lineageTag: 9bdc1261-4ceb-48ee-8b9b-397c59a9dd4d
+		summarizeBy: none
+		sourceColumn: Elegible_Comisiones
+
+	column Estado_Empleado
+		dataType: string
+		lineageTag: c4d45437-4847-4192-a70d-22b0e143c08b
+		summarizeBy: none
+		sourceColumn: Estado_Empleado
+
+	partition Dim_Empleados_RRHH = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Empleados_RRHH"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

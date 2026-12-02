@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagrama ER Interactivo Animado — ERP_CRM_CONSUMO_RD_PRO (21 Tablas · 49 FKs)</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #475569;
+    --border: #0F172A;
+    --dim: #065F46;
+    --fact: #1E3A8A;
+    --agg: #4338CA;
+    --accent: #DA291C;
+    --parent: #2563EB;
+    --pk-bg: #FEF3C7;
+    --pk-border: #D97706;
+    --fk-out-bg: #FEE2E2;
+    --fk-out-border: #DA291C;
+    --fk-in-bg: #DBEAFE;
+    --fk-in-border: #2563EB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header Neo-Brutalista */
+  header {
+    background: #FFFFFF;
+    border-bottom: 3px solid #000;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 30;
+    flex-wrap: wrap;
+  }
+  .title-box h1 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.3px;
+  }
+  .title-box p {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border: 2px solid #000;
+    background: #FFF;
+    color: #000;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #000;
+    transition: transform 0.1s, background 0.15s, color 0.15s;
+    user-select: none;
+  }
+  .btn:hover { background: #F1F5F9; }
+  .btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #000; }
+  .btn.active { background: #0F172A; color: #FFF; }
+  .btn.btn-tour { background: #FEF3C7; color: #78350F; }
+  .btn.btn-tour.running {
+    background: #DA291C;
+    color: #FFF;
+    animation: btnPulse 1.4s ease-in-out infinite;
+  }
+  .btn.btn-toggle.active { background: #1E3A8A; color: #FFF; }
+
+  .legend {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid #000;
+    display: inline-block;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .line-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 3px;
+    vertical-align: middle;
+    margin-right: 4px;
+    border-radius: 2px;
+  }
+
+  /* Lienzo */
+  #viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+    background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  #viewport:active { cursor: grabbing; }
+  #stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2220px;
+    height: 1450px;
+    transform-origin: 0 0;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #stage.dragging { transition: none; }
+
+  svg.edge-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2220px;
+    height: 1450px;
+    pointer-events: none;
+    overflow: visible;
+  }
+  svg#edges-bg { z-index: 2; }
+  svg#edges-active { z-index: 24; }
+
+  /* Tarjetas de Tablas */
+  .tbl {
+    position: absolute;
+    width: 256px;
+    background: #FFF;
+    border: 2.5px solid #000;
+    box-shadow: 4px 4px 0 #000;
+    font-size: 11px;
+    z-index: 6;
+    cursor: pointer;
+    transition:
+      opacity 0.28s ease,
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.25s ease,
+      border-color 0.25s ease,
+      filter 0.28s ease;
+  }
+  .tbl:hover {
+    z-index: 20;
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 0 #DA291C;
+  }
+  .tbl.dimmed {
+    opacity: 0.14;
+    filter: grayscale(0.75);
+    z-index: 3;
+  }
+  .tbl.dimmed:hover {
+    opacity: 0.72;
+    filter: grayscale(0.15);
+    z-index: 20;
+  }
+
+  /* Estados animados de coincidencia */
+  .tbl.is-selected {
+    z-index: 22;
+    border-color: #000;
+    transform: scale(1.035);
+    animation: selectedGlow 1.9s ease-in-out infinite;
+  }
+  .tbl.is-child {
+    z-index: 16;
+    border-color: var(--accent);
+    box-shadow: 5px 5px 0 var(--accent);
+    animation: cardPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards, childBreath 2.2s ease-in-out 0.38s infinite;
+  }
+  .tbl.is-parent {
+    z-index: 16;
+    border-color: var(--parent);
+    box-shadow: 5px 5px 0 var(--parent);
+    animation: cardPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards, parentBreath 2.2s ease-in-out 0.38s infinite;
+  }
+  .tbl.is-domain-hit {
+    z-index: 14;
+    animation: cardPopIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Etiqueta flotante de rol (MADRE / HIJA / SELECCIONADA) */
+  .role-tag {
+    position: absolute;
+    top: -13px;
+    right: 8px;
+    padding: 1.5px 7px;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    border: 2px solid #000;
+    box-shadow: 2px 2px 0 #000;
+    text-transform: uppercase;
+    display: none;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .tbl.is-selected .role-tag.tag-sel {
+    display: inline-block;
+    background: #FACC15;
+    color: #0F172A;
+    animation: tagBounce 0.35s ease;
+  }
+  .tbl.is-child .role-tag.tag-child {
+    display: inline-block;
+    background: #DA291C;
+    color: #FFFFFF;
+    animation: tagBounce 0.35s ease;
+  }
+  .tbl.is-parent .role-tag.tag-parent {
+    display: inline-block;
+    background: #2563EB;
+    color: #FFFFFF;
+    animation: tagBounce 0.35s ease;
+  }
+
+  .tbl-hdr {
+    padding: 6px 8px;
+    color: #FFF;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000;
+    gap: 6px;
+  }
+  .tbl-hdr.dim { background: var(--dim); }
+  .tbl-hdr.fact { background: var(--fact); }
+  .tbl-hdr.agg { background: var(--agg); }
+  .badge {
+    font-size: 10px;
+    background: rgba(255,255,255,0.22);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Filas de columnas y resaltado animado del campo relacional */
+  .cols { padding: 4px 6px; line-height: 1.45; }
+  .col-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #F1F5F9;
+    padding: 2px 4px;
+    border-left: 3px solid transparent;
+    border-radius: 2px;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    position: relative;
+  }
+  .col-row:last-child { border-bottom: none; }
+  .col-row.match-pk {
+    background: var(--pk-bg);
+    border-left: 3.5px solid var(--pk-border);
+    color: #78350F;
+    font-weight: 800;
+    animation: fieldPulsePK 1.6s ease-in-out infinite;
+  }
+  .col-row.match-fk-out {
+    background: var(--fk-out-bg);
+    border-left: 3.5px solid var(--fk-out-border);
+    color: #7F1D1D;
+    font-weight: 800;
+    animation: fieldPulseOut 1.6s ease-in-out infinite;
+  }
+  .col-row.match-fk-in {
+    background: var(--fk-in-bg);
+    border-left: 3.5px solid var(--fk-in-border);
+    color: #1E3A8A;
+    font-weight: 800;
+    animation: fieldPulseIn 1.6s ease-in-out infinite;
+  }
+  .col-row.match-pk .type,
+  .col-row.match-fk-out .type,
+  .col-row.match-fk-in .type {
+    color: #0F172A;
+    font-weight: 700;
+  }
+
+  .pk { color: #B45309; font-weight: 800; }
+  .fk { color: #1D4ED8; font-weight: 700; }
+  .uk { color: #7C3AED; font-weight: 700; }
+  .type { color: #64748B; font-size: 9.5px; font-family: Consolas, monospace; margin-left: 6px; }
+
+  /* Animaciones SVG */
+  .edge-ambient {
+    stroke-dasharray: 5 7;
+    animation: flowAmbient 2.8s linear infinite;
+  }
+  .edge-base-draw {
+    animation: drawPath 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .edge-stream {
+    stroke-dasharray: 10 12;
+    animation: flowForward 0.95s linear infinite;
+  }
+  .port-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: portPulse 1.5s ease-out infinite;
+  }
+  .edge-pill-g {
+    animation: fadePill 0.42s ease forwards;
+  }
+
+  /* Barra inferior */
+  #info-bar {
+    background: #0F172A;
+    color: #FFF;
+    font-size: 12px;
+    padding: 7px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    z-index: 30;
+    flex-wrap: wrap;
+  }
+  #status-msg { font-weight: 600; }
+  .status-chip {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-left: 6px;
+  }
+  .chip-out { background: #DA291C; color: #FFF; }
+  .chip-in { background: #2563EB; color: #FFF; }
+
+  /* Keyframes */
+  @keyframes flowForward {
+    from { stroke-dashoffset: 22; }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes flowAmbient {
+    from { stroke-dashoffset: 24; }
+    to   { stroke-dashoffset: 0; }
+  }
+  @keyframes drawPath {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes selectedGlow {
+    0%, 100% { box-shadow: 6px 6px 0 #000, 0 0 0 3px rgba(250, 204, 21, 0.9); }
+    50%      { box-shadow: 8px 8px 0 #DA291C, 0 0 0 7px rgba(218, 41, 28, 0.25); }
+  }
+  @keyframes childBreath {
+    0%, 100% { box-shadow: 5px 5px 0 #DA291C, 0 0 0 0 rgba(218, 41, 28, 0.35); }
+    50%      { box-shadow: 6px 6px 0 #DA291C, 0 0 0 6px rgba(218, 41, 28, 0); }
+  }
+  @keyframes parentBreath {
+    0%, 100% { box-shadow: 5px 5px 0 #2563EB, 0 0 0 0 rgba(37, 99, 235, 0.35); }
+    50%      { box-shadow: 6px 6px 0 #2563EB, 0 0 0 6px rgba(37, 99, 235, 0); }
+  }
+  @keyframes cardPopIn {
+    0%   { transform: scale(0.97) translateY(3px); }
+    60%  { transform: scale(1.02) translateY(-2px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+  @keyframes tagBounce {
+    0%   { opacity: 0; transform: translateY(5px) scale(0.85); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fieldPulsePK {
+    0%, 100% { background: #FEF3C7; }
+    50%      { background: #FDE68A; }
+  }
+  @keyframes fieldPulseOut {
+    0%, 100% { background: #FEE2E2; }
+    50%      { background: #FECACA; }
+  }
+  @keyframes fieldPulseIn {
+    0%, 100% { background: #DBEAFE; }
+    50%      { background: #BFDBFE; }
+  }
+  @keyframes portPulse {
+    0%   { transform: scale(0.85); opacity: 0.9; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  @keyframes fadePill {
+    from { opacity: 0; transform: translateY(3px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes btnPulse {
+    0%, 100% { box-shadow: 2px 2px 0 #000, 0 0 0 0 rgba(218, 41, 28, 0.5); }
+    50%      { box-shadow: 2px 2px 0 #000, 0 0 0 6px rgba(218, 41, 28, 0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-box">
+    <h1>DIAGRAMA ER INTERACTIVO — ERP_CRM_CONSUMO_RD_PRO (SQL Server)</h1>
+    <p>21 Tablas · 49 Foreign Keys (WITH CHECK) · 6 Vistas · 95,139 Filas · Clic en tabla para animar relaciones PK ➔ FK</p>
+  </div>
+  <div class="controls">
+    <button class="btn active" data-dom="all" onclick="filterDomain('all', this)">Todo (21)</button>
+    <button class="btn" data-dom="comercial" onclick="filterDomain('comercial', this)">Comercial & CRM</button>
+    <button class="btn" data-dom="logistica" onclick="filterDomain('logistica', this)">Logística GPS</button>
+    <button class="btn" data-dom="supply" onclick="filterDomain('supply', this)">Producción & FEFO</button>
+    <button class="btn" data-dom="finanzas" onclick="filterDomain('finanzas', this)">Finanzas & RRHH</button>
+    <button class="btn btn-tour" id="btn-tour" onclick="toggleTour()" title="Recorrido animado automático ideal para video">▶ Auto-Tour</button>
+    <button class="btn btn-toggle active" id="btn-labels" onclick="toggleLabels()" title="Mostrar/ocultar etiquetas de clave sobre las flechas">🏷️ Etiquetas</button>
+    <button class="btn" onclick="zoomBy(1.14)">+ Zoom</button>
+    <button class="btn" onclick="zoomBy(0.88)">- Zoom</button>
+    <button class="btn" onclick="resetView()">Ajustar</button>
+  </div>
+  <div class="legend">
+    <span><i class="dot" style="background:#065F46"></i>Dimensión (10)</span>
+    <span><i class="dot" style="background:#1E3A8A"></i>Hecho (10)</span>
+    <span><i class="dot" style="background:#4338CA"></i>Snapshot (1)</span>
+    <span><i class="line-swatch" style="background:#DA291C"></i>Madre ➔ Hija</span>
+    <span><i class="line-swatch" style="background:#2563EB"></i>Madre ➔ Seleccionada</span>
+  </div>
+</header>
+
+<div id="viewport">
+  <div id="stage">
+    <svg id="edges-bg" class="edge-layer"></svg>
+    <svg id="edges-active" class="edge-layer"></svg>
+  </div>
+</div>
+
+<div id="info-bar">
+  <span id="status-msg">Haz clic en cualquier tabla para animar sus Foreign Keys campo a campo (PK ➔ FK). Usa ▶ Auto-Tour para modo presentación.</span>
+  <span>Servidor: (localdb)\MSSQLLocalDB · BD: ERP_CRM_CONSUMO_RD_PRO · Cuadre Ventas=Cobros: Diff 0.00</span>
+</div>
+
+<script>
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const TABLES = [
+  // Fila superior: Dimensiones conformadas
+  { id: "Dim_Calendario", type: "dim", rows: "943", x: 960, y: 30, domains: ["comercial","logistica","supply","finanzas"],
+    cols: [["PK","Fecha","DATE"],["","Anio / Trimestre / Mes","INT/STR"],["","Anio_Mes_Orden","INT"],["","Es_Quincena / Feriado","STR"],["","Temporada","STR"]] },
+  { id: "Dim_Geografia_RD", type: "dim", rows: "32", x: 50, y: 30, domains: ["comercial","logistica","finanzas"],
+    cols: [["PK","Codigo_Provincia","STR"],["","Provincia / Macro_Region","STR"],["","Latitud / Longitud","DEC(12,6)"],["","Distancia_CEDIS_Km","DEC(18,2)"],["","Tiempo_Transito_Horas","DEC"]] },
+  { id: "Dim_Supervisores", type: "dim", rows: "8", x: 350, y: 30, domains: ["comercial","finanzas"],
+    cols: [["PK","Codigo_Supervisor","STR"],["","Supervisor","STR"],["","Foto_URL (RandomUser)","STR"],["","Zona_Supervision","STR"],["","Salario_Base_RD","DEC"]] },
+  { id: "Dim_Flota_Vehiculos", type: "dim", rows: "82", x: 650, y: 30, domains: ["comercial","logistica"],
+    cols: [["PK","Codigo_Vehiculo","STR"],["","Placa_RD / Flota_Op","STR"],["","Marca / Modelo","STR"],["","Tipo_Vehiculo / Refrig.","STR"],["","Capacidad_Kg / KmGal","DEC"]] },
+  { id: "Dim_Productos", type: "dim", rows: "50", x: 1320, y: 30, domains: ["comercial","supply"],
+    cols: [["PK","Codigo_Producto","STR"],["","Producto / Categoria","STR"],["","Rotacion_ABC / Vida_Util","STR/INT"],["","Tasa_ITBIS (0/16/18%)","DEC"],["","Stock_Min / Max / Peso","INT/DEC"]] },
+  { id: "Dim_Campanas_Marketing", type: "dim", rows: "19", x: 1620, y: 30, domains: ["comercial","finanzas"],
+    cols: [["PK","Codigo_Campana","STR"],["","Nombre_Campana","STR"],["","Canal_Marketing","STR"],["","Fecha_Inicio / Fin","DATE"],["","Presupuesto_RD","DEC"]] },
+  { id: "Dim_Empleados_RRHH", type: "dim", rows: "115", x: 1920, y: 30, domains: ["finanzas"],
+    cols: [["PK","Codigo_Empleado","STR"],["","Codigo_Rol_Ref","STR"],["","Nombre / Foto_URL","STR"],["","Departamento / Puesto","STR"],["","Salario_Base_RD / HE","DEC/STR"]] },
+
+  // Fila media-alta: Dimensiones operativas (Vendedores, Clientes, Choferes)
+  { id: "Dim_Vendedores", type: "dim", rows: "50", x: 260, y: 270, domains: ["comercial","finanzas"],
+    cols: [["PK","Codigo_Vendedor","STR"],["","Vendedor / Foto_URL","STR"],["FK","Codigo_Supervisor","STR"],["FK","Codigo_Provincia_Base","STR"],["FK","Codigo_Vehiculo","STR"],["","Codigo_Ruta (Exclusiva)","STR"]] },
+  { id: "Dim_Clientes", type: "dim", rows: "5,000", x: 50, y: 550, domains: ["comercial","logistica","finanzas"],
+    cols: [["PK","Codigo_Cliente","STR"],["","Cliente / Tipo_Negocio","STR"],["","RNC_Cedula (DGII OK)","STR"],["","Tipo_eCF (E31/32/44/45)","STR"],["","Latitud / Longitud GPS","DEC(12,6)"],["FK","Codigo_Provincia","STR"],["FK","Codigo_Vendedor","STR"]] },
+  { id: "Dim_Choferes", type: "dim", rows: "32", x: 650, y: 270, domains: ["logistica"],
+    cols: [["PK","Codigo_Chofer","STR"],["","Chofer / Foto_URL","STR"],["","Licencia_Tipo (Cat 3/4)","STR"],["","Tipo_Ruta_Logistica","STR"],["FK","Codigo_Vehiculo","STR"]] },
+
+  // Fila central: Flujo Core Transaccional (Visitas -> Pedidos -> Ventas -> Entregas -> Cobros)
+  { id: "Fact_Visitas_Preventa", type: "fact", rows: "18,500", x: 375, y: 550, domains: ["comercial"],
+    cols: [["PK","ID_Visita","STR"],["FK","Fecha_Visita","DATE"],["FK","Codigo_Vendedor / Sup","STR"],["FK","Codigo_Cliente / Prov","STR"],["","Lat / Lon + Dist_Metros","DEC"],["","Canal_Gestion / Pedido?","STR"]] },
+  { id: "Fact_Pedidos", type: "fact", rows: "16,060", x: 700, y: 550, domains: ["comercial","supply"],
+    cols: [["PK","ID_Pedido_Linea","STR"],["FK","ID_Visita / Fecha_Pedido","STR/DATE"],["FK","Cliente / Ven / Sup / Prov","STR"],["FK","Codigo_Producto / Camp","STR"],["","Cant_Pedida / Facturada","BIGINT"],["","Ratio (85%-110%) / Motivo","DEC/STR"]] },
+  { id: "Fact_Ventas", type: "fact", rows: "15,105", x: 1025, y: 550, domains: ["comercial","finanzas"],
+    cols: [["PK","ID_Linea","STR"],["FK","ID_Pedido_Linea / Fecha","STR/DATE"],["","ID_Venta / eNCF (13ch)","STR"],["FK","Cliente / Ven / Sup / Prov","STR"],["FK","Codigo_Producto / Camp","STR"],["","Subtotal / ITBIS / Total","DEC"],["","Costo / Margen_Neto","DEC"]] },
+  { id: "Fact_Gestion_Cobros", type: "fact", rows: "6,532", x: 1025, y: 900, domains: ["comercial","finanzas"],
+    cols: [["PK","ID_Cobro","STR"],["UK","ID_Venta (Cuadre 0.00)","STR"],["FK","Fecha_Emision","DATE"],["FK","Cliente / Ven / Prov","STR"],["","Total_Neto_Facturado","DEC"],["","Cobrado / Pendiente","DEC"],["","Dias_Mora / Aging","INT/STR"]] },
+  { id: "Fact_Entregas_Logistica", type: "fact", rows: "6,354", x: 650, y: 900, domains: ["logistica"],
+    cols: [["PK","ID_Entrega","STR"],["FK","ID_Venta (Cobros UK)","STR"],["FK","Fecha_Despacho","DATE"],["FK","Codigo_Chofer / Vehiculo","STR"],["FK","Codigo_Cliente / Prov","STR"],["","Desv_GPS_Metros / OTIF","DEC/STR"],["","Costo_Comb / Flete_RD","DEC"]] },
+
+  // Derecha: Supply Chain (Producción, Almacén FEFO, Snapshot) y Finanzas (Metas, RRHH, Marketing)
+  { id: "Fact_Produccion", type: "fact", rows: "1,500", x: 1350, y: 310, domains: ["supply"],
+    cols: [["PK","ID_Orden_Prod","STR"],["FK","Fecha_Orden","DATE"],["FK","Codigo_Producto","STR"],["","Planificada / Producida","BIGINT"],["","Cumplimiento_Plan_Pct","DEC"],["","Horas_Parada / Motivo","DEC/STR"]] },
+  { id: "Fact_Gestion_Almacen", type: "fact", rows: "19,546", x: 1350, y: 590, domains: ["supply"],
+    cols: [["PK","ID_Movimiento","STR"],["FK","Fecha_Movimiento","DATE"],["FK","Codigo_Producto","STR"],["","Tipo_Mov / Lote FEFO","STR"],["","Entrada / Salida / Saldo","BIGINT"],["","Dias_Para_Vencer","BIGINT"]] },
+  { id: "Agg_Resumen_Inventario", type: "agg", rows: "50", x: 1350, y: 900, domains: ["supply"],
+    cols: [["PK","Codigo_Producto (FK 1:1)","STR"],["","Inventario_Final","BIGINT"],["","Dias_Inventario_DOH","DEC"],["","Indice_Rotacion_Anual","DEC"],["","Tasa_Merma_Pct (4.48%)","DEC"],["","Status_Stock_Cierre","STR"]] },
+  { id: "Fact_Metas_Comerciales", type: "fact", rows: "1,500", x: 340, y: 900, domains: ["comercial","finanzas"],
+    cols: [["PK","ID_Meta","STR"],["FK","Fecha_Mes","DATE"],["FK","Codigo_Vendedor","STR"],["FK","Codigo_Supervisor","STR"],["","Meta_Venta_Neta","DEC"],["","Meta_Margen / Unidades","DEC/INT"]] },
+  { id: "Fact_Marketing_Inversion", type: "fact", rows: "212", x: 1650, y: 310, domains: ["finanzas","comercial"],
+    cols: [["PK","ID_Inversion_Mkt","STR"],["FK","Fecha_Mes","DATE"],["FK","Codigo_Campana","STR"],["","Macro_Region","STR"],["","Inversion_Real_RD","DEC"],["","Impresiones / Leads","BIGINT"]] },
+  { id: "Fact_Nomina_RRHH", type: "fact", rows: "3,450", x: 1920, y: 310, domains: ["finanzas"],
+    cols: [["PK","ID_Nomina","STR"],["FK","Fecha_Mes","DATE"],["FK","Codigo_Empleado","STR"],["","Salario_Base / HE 35-100","DEC"],["","Comisiones / Incentivos","DEC"],["","AFP / SFS / ISR / Neto","DEC"],["","Costo_Total_Empresa_RD","DEC"]] },
+];
+
+// 49 Foreign Keys Exactas: [tablaMadre, idxColPK, tablaHija, idxColFK, etiquetaCampo, cardinalidad]
+const EDGES = [
+  // Dimensiones -> Dimensiones (6)
+  ["Dim_Supervisores", 0, "Dim_Vendedores", 2, "Codigo_Supervisor", "1:N"],
+  ["Dim_Geografia_RD", 0, "Dim_Vendedores", 3, "Codigo_Provincia", "1:N"],
+  ["Dim_Flota_Vehiculos", 0, "Dim_Vendedores", 4, "Codigo_Vehiculo", "1:N"],
+  ["Dim_Flota_Vehiculos", 0, "Dim_Choferes", 4, "Codigo_Vehiculo", "1:N"],
+  ["Dim_Geografia_RD", 0, "Dim_Clientes", 5, "Codigo_Provincia", "1:N"],
+  ["Dim_Vendedores", 0, "Dim_Clientes", 6, "Codigo_Vendedor", "1:N"],
+
+  // Flujo Transaccional Core (3)
+  ["Fact_Visitas_Preventa", 0, "Fact_Pedidos", 1, "ID_Visita", "1:N"],
+  ["Fact_Pedidos", 0, "Fact_Ventas", 1, "ID_Pedido_Linea", "1:N"],
+  ["Fact_Gestion_Cobros", 1, "Fact_Entregas_Logistica", 1, "ID_Venta (UK)", "1:1"],
+
+  // Calendario -> 10 Facts (10)
+  ["Dim_Calendario", 0, "Fact_Visitas_Preventa", 1, "Fecha_Visita", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Pedidos", 1, "Fecha_Pedido", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Ventas", 1, "Fecha_Venta", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Entregas_Logistica", 2, "Fecha_Despacho", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Gestion_Cobros", 2, "Fecha_Emision", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Produccion", 1, "Fecha_Orden", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Gestion_Almacen", 1, "Fecha_Movimiento", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Metas_Comerciales", 1, "Fecha_Mes", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Nomina_RRHH", 1, "Fecha_Mes", "1:N"],
+  ["Dim_Calendario", 0, "Fact_Marketing_Inversion", 1, "Fecha_Mes", "1:N"],
+
+  // Clientes -> Facts (5)
+  ["Dim_Clientes", 0, "Fact_Visitas_Preventa", 3, "Codigo_Cliente", "1:N"],
+  ["Dim_Clientes", 0, "Fact_Pedidos", 2, "Codigo_Cliente", "1:N"],
+  ["Dim_Clientes", 0, "Fact_Ventas", 3, "Codigo_Cliente", "1:N"],
+  ["Dim_Clientes", 0, "Fact_Entregas_Logistica", 4, "Codigo_Cliente", "1:N"],
+  ["Dim_Clientes", 0, "Fact_Gestion_Cobros", 3, "Codigo_Cliente", "1:N"],
+
+  // Vendedores & Supervisores -> Facts (9)
+  ["Dim_Vendedores", 0, "Fact_Visitas_Preventa", 2, "Codigo_Vendedor", "1:N"],
+  ["Dim_Vendedores", 0, "Fact_Pedidos", 2, "Codigo_Vendedor", "1:N"],
+  ["Dim_Vendedores", 0, "Fact_Ventas", 3, "Codigo_Vendedor", "1:N"],
+  ["Dim_Vendedores", 0, "Fact_Gestion_Cobros", 3, "Codigo_Vendedor", "1:N"],
+  ["Dim_Vendedores", 0, "Fact_Metas_Comerciales", 2, "Codigo_Vendedor", "1:N"],
+  ["Dim_Supervisores", 0, "Fact_Visitas_Preventa", 2, "Codigo_Supervisor", "1:N"],
+  ["Dim_Supervisores", 0, "Fact_Pedidos", 2, "Codigo_Supervisor", "1:N"],
+  ["Dim_Supervisores", 0, "Fact_Ventas", 3, "Codigo_Supervisor", "1:N"],
+  ["Dim_Supervisores", 0, "Fact_Metas_Comerciales", 3, "Codigo_Supervisor", "1:N"],
+
+  // Geografía -> Facts (5)
+  ["Dim_Geografia_RD", 0, "Fact_Visitas_Preventa", 3, "Codigo_Provincia", "1:N"],
+  ["Dim_Geografia_RD", 0, "Fact_Pedidos", 2, "Codigo_Provincia", "1:N"],
+  ["Dim_Geografia_RD", 0, "Fact_Ventas", 3, "Codigo_Provincia", "1:N"],
+  ["Dim_Geografia_RD", 0, "Fact_Entregas_Logistica", 4, "Codigo_Provincia", "1:N"],
+  ["Dim_Geografia_RD", 0, "Fact_Gestion_Cobros", 3, "Codigo_Provincia", "1:N"],
+
+  // Productos -> Facts + Agg (5)
+  ["Dim_Productos", 0, "Fact_Pedidos", 3, "Codigo_Producto", "1:N"],
+  ["Dim_Productos", 0, "Fact_Ventas", 4, "Codigo_Producto", "1:N"],
+  ["Dim_Productos", 0, "Fact_Produccion", 2, "Codigo_Producto", "1:N"],
+  ["Dim_Productos", 0, "Fact_Gestion_Almacen", 2, "Codigo_Producto", "1:N"],
+  ["Dim_Productos", 0, "Agg_Resumen_Inventario", 0, "Codigo_Producto", "1:1"],
+
+  // Choferes, Flota, Empleados, Marketing (6)
+  ["Dim_Choferes", 0, "Fact_Entregas_Logistica", 3, "Codigo_Chofer", "1:N"],
+  ["Dim_Flota_Vehiculos", 0, "Fact_Entregas_Logistica", 3, "Codigo_Vehiculo", "1:N"],
+  ["Dim_Empleados_RRHH", 0, "Fact_Nomina_RRHH", 2, "Codigo_Empleado", "1:N"],
+  ["Dim_Campanas_Marketing", 0, "Fact_Marketing_Inversion", 2, "Codigo_Campana", "1:N"],
+  ["Dim_Campanas_Marketing", 0, "Fact_Pedidos", 3, "Codigo_Campana", "1:N"],
+  ["Dim_Campanas_Marketing", 0, "Fact_Ventas", 4, "Codigo_Campana", "1:N"],
+];
+
+// Secuencia sugerida para el Auto-Tour (video corto de LinkedIn)
+const TOUR_SEQUENCE = [
+  "Dim_Clientes",
+  "Fact_Visitas_Preventa",
+  "Fact_Pedidos",
+  "Fact_Ventas",
+  "Fact_Entregas_Logistica",
+  "Fact_Gestion_Cobros",
+  "Dim_Productos",
+  "Dim_Vendedores",
+  "Dim_Calendario"
+];
+
+const stage = document.getElementById("stage");
+const svgBg = document.getElementById("edges-bg");
+const svgActive = document.getElementById("edges-active");
+const statusMsg = document.getElementById("status-msg");
+const btnTour = document.getElementById("btn-tour");
+const btnLabels = document.getElementById("btn-labels");
+
+const tableMap = Object.fromEntries(TABLES.map(t => [t.id, t]));
+const nodeEls = {};
+const rowEls = {};
+let selectedId = null;
+let activeDomain = "all";
+let showLabels = true;
+let tourTimer = null;
+let tourIdx = 0;
+
+function createSvgEl(tag, attrs = {}) {
+  const el = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
+
+function initMarkers(svgEl) {
+  const defs = createSvgEl("defs");
+
+  const makeArrow = (id, color) => {
+    const marker = createSvgEl("marker", {
+      id,
+      viewBox: "0 0 12 12",
+      refX: "9.5",
+      refY: "6",
+      markerWidth: "8.5",
+      markerHeight: "8.5",
+      orient: "auto-start-reverse"
+    });
+    marker.appendChild(createSvgEl("path", {
+      d: "M 1 1.5 L 10.5 6 L 1 10.5 L 3.2 6 Z",
+      fill: color
+    }));
+    return marker;
+  };
+
+  defs.appendChild(makeArrow("arrow-out", "#DA291C"));
+  defs.appendChild(makeArrow("arrow-in", "#2563EB"));
+  defs.appendChild(makeArrow("arrow-dom", "#0F172A"));
+  defs.appendChild(makeArrow("arrow-muted", "#94A3B8"));
+
+  // Filtro de resplandor sutil para partículas viajeras
+  const glow = createSvgEl("filter", { id: "particle-glow", x: "-50%", y: "-50%", width: "200%", height: "200%" });
+  const blur = createSvgEl("feGaussianBlur", { stdDeviation: "2.2", result: "coloredBlur" });
+  const merge = createSvgEl("feMerge");
+  merge.appendChild(createSvgEl("feMergeNode", { in: "coloredBlur" }));
+  merge.appendChild(createSvgEl("feMergeNode", { in: "SourceGraphic" }));
+  glow.appendChild(blur);
+  glow.appendChild(merge);
+  defs.appendChild(glow);
+
+  svgEl.appendChild(defs);
+}
+
+function renderTables() {
+  TABLES.forEach(t => {
+    const el = document.createElement("div");
+    el.className = "tbl";
+    el.style.left = t.x + "px";
+    el.style.top = t.y + "px";
+    el.dataset.id = t.id;
+
+    const colsHtml = t.cols.map(([tag, name, typ], idx) => {
+      const cls = tag === "PK" ? "pk" : (tag === "FK" ? "fk" : (tag === "UK" ? "uk" : ""));
+      const pref = tag ? `<span class="${cls}">[${tag}]</span> ` : "";
+      return `<div class="col-row" data-col="${idx}"><span>${pref}${name}</span><span class="type">${typ}</span></div>`;
+    }).join("");
+
+    el.innerHTML = `
+      <span class="role-tag tag-sel">★ Seleccionada</span>
+      <span class="role-tag tag-child">➔ Hija (FK)</span>
+      <span class="role-tag tag-parent">⬅ Madre (PK)</span>
+      <div class="tbl-hdr ${t.type}"><span>${t.id}</span><span class="badge">${t.rows}</span></div>
+      <div class="cols">${colsHtml}</div>
+    `;
+
+    el.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      stopTour();
+      selectTable(t.id);
+    });
+
+    stage.appendChild(el);
+    nodeEls[t.id] = el;
+    rowEls[t.id] = Array.from(el.querySelectorAll(".col-row"));
+  });
+}
+
+// Calcula el punto de anclaje EXACTO (x, y) en el borde lateral de la fila PK/FK
+function getFieldAnchors(fromId, fromIdx, toId, toIdx) {
+  const elA = nodeEls[fromId];
+  const elB = nodeEls[toId];
+  const rA = (rowEls[fromId] && rowEls[fromId][fromIdx]) || elA;
+  const rB = (rowEls[toId] && rowEls[toId][toIdx]) || elB;
+
+  const yA = elA.offsetTop + rA.offsetTop + rA.offsetHeight / 2;
+  const yB = elB.offsetTop + rB.offsetTop + rB.offsetHeight / 2;
+
+  const leftA = elA.offsetLeft;
+  const rightA = elA.offsetLeft + elA.offsetWidth;
+  const centerA = leftA + elA.offsetWidth / 2;
+
+  const leftB = elB.offsetLeft;
+  const rightB = elB.offsetLeft + elB.offsetWidth;
+  const centerB = leftB + elB.offsetWidth / 2;
+
+  let x1, x2, dir1, dir2;
+  const dx = centerB - centerA;
+
+  if (Math.abs(dx) < 170) {
+    // Apiladas en la misma columna: salir y entrar por el mismo lado (curva en C limpia)
+    const goRight = centerA > 1100;
+    if (goRight) {
+      x1 = rightA + 2;
+      x2 = rightB + 4;
+      dir1 = 1; dir2 = 1;
+    } else {
+      x1 = leftA - 2;
+      x2 = leftB - 4;
+      dir1 = -1; dir2 = -1;
+    }
+  } else if (dx > 0) {
+    // Madre a la izquierda -> Hija a la derecha
+    x1 = rightA + 2;
+    x2 = leftB - 4;
+    dir1 = 1; dir2 = -1;
+  } else {
+    // Madre a la derecha -> Hija a la izquierda
+    x1 = leftA - 2;
+    x2 = rightB + 4;
+    dir1 = -1; dir2 = 1;
+  }
+
+  // Calcular puntos de control Bézier elegantes sin aplastar la curva
+  const dist = Math.hypot(x2 - x1, yB - yA);
+  const offset = (dir1 === dir2)
+    ? Math.max(70, Math.min(140, Math.abs(yB - yA) * 0.28 + 55))
+    : Math.max(55, Math.min(240, Math.abs(x2 - x1) * 0.44 + dist * 0.05));
+
+  const cx1 = x1 + dir1 * offset;
+  const cx2 = x2 + dir2 * offset;
+
+  // Punto medio real en la curva Bézier (t = 0.5) para colocar la etiqueta sin desalinear
+  const midX = 0.125 * x1 + 0.375 * cx1 + 0.375 * cx2 + 0.125 * x2;
+  const midY = 0.125 * yA + 0.375 * yA + 0.375 * yB + 0.125 * yB;
+
+  return {
+    x1, y1: yA,
+    x2, y2: yB,
+    d: `M ${x1} ${yA} C ${cx1} ${yA}, ${cx2} ${yB}, ${x2} ${yB}`,
+    midX, midY
+  };
+}
+
+function clearFieldHighlights() {
+  Object.values(rowEls).forEach(rows => {
+    rows.forEach(r => r.classList.remove("match-pk", "match-fk-out", "match-fk-in"));
+  });
+}
+
+function clearTableStates() {
+  Object.values(nodeEls).forEach(el => {
+    el.classList.remove("dimmed", "is-selected", "is-child", "is-parent", "is-domain-hit");
+  });
+}
+
+function renderActiveEdge(geom, opts) {
+  const { color, markerId, label, card, idx, labelOffsetY = 0 } = opts;
+  const g = createSvgEl("g");
+  const pathId = `active-path-${idx}`;
+
+  // 1. Halo blanco sutil para máxima legibilidad sobre cruces
+  g.appendChild(createSvgEl("path", {
+    d: geom.d,
+    fill: "none",
+    stroke: "#FFFFFF",
+    "stroke-width": "6.5",
+    "stroke-linecap": "round",
+    opacity: "0.78"
+  }));
+
+  // 2. Línea base con efecto Draw-In (se dibuja desde la tabla madre hacia la hija)
+  const basePath = createSvgEl("path", {
+    id: pathId,
+    d: geom.d,
+    fill: "none",
+    stroke: color,
+    "stroke-width": "2.8",
+    "stroke-linecap": "round",
+    opacity: "0.9",
+    "marker-end": `url(#${markerId})`
+  });
+  g.appendChild(basePath);
+
+  // 3. Flujo continuo direccional (Madre -> Hija)
+  const streamPath = createSvgEl("path", {
+    d: geom.d,
+    fill: "none",
+    stroke: "#FFFFFF",
+    "stroke-width": "1.9",
+    "stroke-linecap": "round",
+    opacity: "0.85",
+    class: "edge-stream"
+  });
+  g.appendChild(streamPath);
+
+  // 4. Puerto de salida en la tabla madre (anillo radar + punto sólido)
+  g.appendChild(createSvgEl("circle", {
+    cx: geom.x1,
+    cy: geom.y1,
+    r: "5.5",
+    fill: "none",
+    stroke: color,
+    "stroke-width": "2",
+    class: "port-ripple"
+  }));
+  g.appendChild(createSvgEl("circle", {
+    cx: geom.x1,
+    cy: geom.y1,
+    r: "4.5",
+    fill: "#FACC15",
+    stroke: "#000000",
+    "stroke-width": "1.6"
+  }));
+
+  // 5. Partícula luminosa viajando desde la PK madre hacia la FK hija
+  const dur = (1.55 + (idx % 4) * 0.22).toFixed(2) + "s";
+  const begin = ((idx % 5) * 0.14).toFixed(2) + "s";
+  const particle = createSvgEl("circle", {
+    r: "4.6",
+    fill: color,
+    stroke: "#FFFFFF",
+    "stroke-width": "1.6",
+    filter: "url(#particle-glow)"
+  });
+  const animMotion = createSvgEl("animateMotion", {
+    dur,
+    begin,
+    repeatCount: "indefinite",
+    rotate: "auto"
+  });
+  const mpath = createSvgEl("mpath");
+  mpath.setAttributeNS("http://www.w3.org/1999/xlink", "href", `#${pathId}`);
+  mpath.setAttribute("href", `#${pathId}`);
+  animMotion.appendChild(mpath);
+  particle.appendChild(animMotion);
+  g.appendChild(particle);
+
+  // 6. Píldora flotante con nombre del campo clave + cardinalidad
+  if (showLabels && label) {
+    const textStr = `${label} (${card})`;
+    const pillW = Math.max(72, textStr.length * 6.2 + 14);
+    const pillH = 18;
+    const lx = geom.midX - pillW / 2;
+    const ly = geom.midY - pillH / 2 + labelOffsetY;
+
+    const pillG = createSvgEl("g", { class: "edge-pill-g" });
+    pillG.appendChild(createSvgEl("rect", {
+      x: lx,
+      y: ly,
+      width: pillW,
+      height: pillH,
+      rx: "3",
+      fill: "#FFFFFF",
+      stroke: color,
+      "stroke-width": "1.8"
+    }));
+    const txt = createSvgEl("text", {
+      x: geom.midX,
+      y: ly + 12.2,
+      "text-anchor": "middle",
+      "font-size": "9.5",
+      "font-weight": "800",
+      "font-family": "Consolas, monospace",
+      fill: "#0F172A"
+    });
+    txt.textContent = textStr;
+    pillG.appendChild(txt);
+    g.appendChild(pillG);
+  }
+
+  svgActive.appendChild(g);
+
+  // Activar Draw-In real midiendo longitud exacta de la curva recién montada
+  try {
+    const totalLen = basePath.getTotalLength();
+    basePath.style.strokeDasharray = `${totalLen}`;
+    basePath.style.strokeDashoffset = `${totalLen}`;
+    basePath.classList.add("edge-base-draw");
+  } catch (_) {}
+}
+
+function drawEdges(highlightId = null, domain = "all") {
+  svgBg.innerHTML = "";
+  svgActive.innerHTML = "";
+  initMarkers(svgBg);
+  initMarkers(svgActive);
+
+  let activeIdx = 0;
+  const usedLabelSpots = [];
+
+  EDGES.forEach(([a, colA, b, colB, keyName, card]) => {
+    const geom = getFieldAnchors(a, colA, b, colB);
+    const ta = tableMap[a];
+    const tb = tableMap[b];
+    const isHit = highlightId && (a === highlightId || b === highlightId);
+    const inDom = domain === "all" || (ta.domains.includes(domain) && tb.domains.includes(domain));
+
+    if (highlightId) {
+      if (isHit) {
+        const isOutgoing = (a === highlightId);
+        const color = isOutgoing ? "#DA291C" : "#2563EB";
+        const markerId = isOutgoing ? "arrow-out" : "arrow-in";
+
+        // Evitar que dos etiquetas se monten exactamente en el mismo punto
+        let offsetY = 0;
+        for (const spot of usedLabelSpots) {
+          if (Math.hypot(spot.x - geom.midX, spot.y - (geom.midY + offsetY)) < 36) {
+            offsetY += (offsetY <= 0 ? 22 : -44);
+          }
+        }
+        usedLabelSpots.push({ x: geom.midX, y: geom.midY + offsetY });
+
+        renderActiveEdge(geom, {
+          color,
+          markerId,
+          label: keyName,
+          card,
+          idx: activeIdx++,
+          labelOffsetY: offsetY
+        });
+      } else {
+        svgBg.appendChild(createSvgEl("path", {
+          d: geom.d,
+          fill: "none",
+          stroke: "#CBD5E1",
+          "stroke-width": "1",
+          opacity: "0.14"
+        }));
+      }
+    } else {
+      // Modo general o filtro por dominio
+      if (domain !== "all" && inDom) {
+        renderActiveEdge(geom, {
+          color: "#0F172A",
+          markerId: "arrow-dom",
+          label: null, // En filtro de dominio mantenemos limpio sin saturar con 20 etiquetas
+          card,
+          idx: activeIdx++
+        });
+      } else {
+        // Vista completa: curvas suaves con flujo sutil direccional hacia las flechas
+        svgBg.appendChild(createSvgEl("path", {
+          d: geom.d,
+          fill: "none",
+          stroke: inDom ? "#64748B" : "#CBD5E1",
+          "stroke-width": inDom ? "1.35" : "0.8",
+          opacity: inDom ? "0.42" : "0.1",
+          "marker-end": inDom ? "url(#arrow-muted)" : ""
+        }));
+        if (inDom) {
+          svgBg.appendChild(createSvgEl("path", {
+            d: geom.d,
+            fill: "none",
+            stroke: "#1E3A8A",
+            "stroke-width": "1.2",
+            opacity: "0.24",
+            class: "edge-ambient"
+          }));
+        }
+      }
+    }
+  });
+}
+
+function selectTable(id, fromTour = false) {
+  selectedId = (!fromTour && selectedId === id) ? null : id;
+  clearTableStates();
+  clearFieldHighlights();
+
+  if (!selectedId) {
+    filterDomain(activeDomain, document.querySelector(`.controls .btn[data-dom="${activeDomain}"]`), true);
+    return;
+  }
+
+  const children = new Set();
+  const parents = new Set();
+  let outCount = 0;
+  let inCount = 0;
+
+  EDGES.forEach(([a, colA, b, colB]) => {
+    if (a === selectedId) {
+      children.add(b);
+      outCount++;
+      // Iluminar campo PK madre en seleccionada y campo FK hijo en tabla destino
+      rowEls[a][colA]?.classList.add("match-pk");
+      rowEls[b][colB]?.classList.add("match-fk-out");
+    } else if (b === selectedId) {
+      parents.add(a);
+      inCount++;
+      // Iluminar campo PK madre en tabla origen y campo FK entrante en seleccionada
+      rowEls[a][colA]?.classList.add("match-pk");
+      rowEls[b][colB]?.classList.add("match-fk-in");
+    }
+  });
+
+  Object.entries(nodeEls).forEach(([tid, el]) => {
+    if (tid === selectedId) {
+      el.classList.add("is-selected");
+    } else if (children.has(tid)) {
+      el.classList.add("is-child");
+    } else if (parents.has(tid)) {
+      el.classList.add("is-parent");
+    } else {
+      el.classList.add("dimmed");
+    }
+  });
+
+  drawEdges(selectedId, activeDomain);
+
+  const totalFKs = outCount + inCount;
+  const totalTables = new Set([...children, ...parents]).size;
+  statusMsg.innerHTML =
+    `Tabla activa: <strong>${selectedId}</strong> — ${totalFKs} FKs en ${totalTables} tablas relacionadas ` +
+    `<span class="status-chip chip-out">➔ ${outCount} Salientes (Madre ➔ Hija)</span>` +
+    `<span class="status-chip chip-in">⬅ ${inCount} Entrantes (Madre ➔ Esta)</span>`;
+}
+
+function filterDomain(dom, btn, keepTour = false) {
+  if (!keepTour) stopTour();
+  activeDomain = dom;
+  selectedId = null;
+  clearTableStates();
+  clearFieldHighlights();
+
+  document.querySelectorAll(".controls .btn[data-dom]").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+
+  let visibleCount = 0;
+  TABLES.forEach(t => {
+    const ok = dom === "all" || t.domains.includes(dom);
+    if (ok) {
+      visibleCount++;
+      if (dom !== "all") nodeEls[t.id].classList.add("is-domain-hit");
+    } else {
+      nodeEls[t.id].classList.add("dimmed");
+    }
+  });
+
+  drawEdges(null, dom);
+  statusMsg.textContent = dom === "all"
+    ? "Vista completa: 21 tablas y 49 Foreign Keys activas. Haz clic en cualquier tabla para animar su flujo PK ➔ FK."
+    : `Dominio activo: ${dom.toUpperCase()} (${visibleCount} tablas conectadas con flujo direccional animado).`;
+}
+
+function toggleLabels() {
+  showLabels = !showLabels;
+  btnLabels.classList.toggle("active", showLabels);
+  drawEdges(selectedId, activeDomain);
+}
+
+function toggleTour() {
+  if (tourTimer) {
+    stopTour();
+    return;
+  }
+  btnTour.classList.add("running");
+  btnTour.textContent = "⏹ Detener Tour";
+  resetView();
+  tourIdx = 0;
+  selectTable(TOUR_SEQUENCE[tourIdx], true);
+  tourTimer = setInterval(() => {
+    tourIdx = (tourIdx + 1) % TOUR_SEQUENCE.length;
+    selectTable(TOUR_SEQUENCE[tourIdx], true);
+  }, 2900);
+}
+
+function stopTour() {
+  if (!tourTimer) return;
+  clearInterval(tourTimer);
+  tourTimer = null;
+  btnTour.classList.remove("running");
+  btnTour.textContent = "▶ Auto-Tour";
+}
+
+// Pan & Zoom fluido
+let scale = 0.62, panX = 20, panY = 15, dragging = false, sx = 0, sy = 0;
+const vp = document.getElementById("viewport");
+function applyTransform() { stage.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`; }
+function zoomBy(f) { scale = Math.min(1.65, Math.max(0.32, scale * f)); applyTransform(); }
+function resetView() {
+  scale = Math.min((vp.clientWidth - 40) / 2200, (vp.clientHeight - 40) / 1180);
+  panX = Math.max(16, (vp.clientWidth - 2200 * scale) / 2);
+  panY = 18;
+  applyTransform();
+}
+
+vp.addEventListener("mousedown", e => {
+  if (e.target.closest(".tbl")) return;
+  dragging = true;
+  stage.classList.add("dragging");
+  sx = e.clientX - panX;
+  sy = e.clientY - panY;
+});
+window.addEventListener("mousemove", e => {
+  if (!dragging) return;
+  panX = e.clientX - sx;
+  panY = e.clientY - sy;
+  applyTransform();
+});
+window.addEventListener("mouseup", () => {
+  dragging = false;
+  stage.classList.remove("dragging");
+});
+vp.addEventListener("dblclick", () => {
+  stopTour();
+  if (selectedId) selectTable(selectedId);
+});
+vp.addEventListener("wheel", e => {
+  e.preventDefault();
+  zoomBy(e.deltaY < 0 ? 1.09 : 0.91);
+}, { passive: false });
+
+// Atajo ESC para limpiar selección o detener tour
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    stopTour();
+    if (selectedId) selectTable(selectedId);
+  }
+});
+
+renderTables();
+setTimeout(() => {
+  drawEdges(null, "all");
+  resetView();
+}, 60);
+</script>
+</body>
+</html>

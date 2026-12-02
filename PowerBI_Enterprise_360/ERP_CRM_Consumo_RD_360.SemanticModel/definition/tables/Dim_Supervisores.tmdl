@@ -1,0 +1,72 @@
+table Dim_Supervisores
+	lineageTag: 51c4ec71-bce8-44ab-b25a-71459fb28a67
+
+	column Codigo_Supervisor
+		dataType: string
+		lineageTag: 4de734dd-7a66-4ee4-95d4-b8a08d44d7c5
+		summarizeBy: none
+		sourceColumn: Codigo_Supervisor
+
+	column Supervisor
+		dataType: string
+		lineageTag: c1119ec6-9970-4031-8f22-59eab716b815
+		summarizeBy: none
+		sourceColumn: Supervisor
+
+	column Foto_URL
+		dataType: string
+		lineageTag: 3c216a14-9904-4616-b752-4a2ab7b5ab1f
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Foto_URL
+
+	column Email_Corporativo
+		dataType: string
+		lineageTag: ac65322e-2388-4f04-902a-1a823659082f
+		summarizeBy: none
+		sourceColumn: Email_Corporativo
+
+	column Telefono
+		dataType: string
+		lineageTag: 3a19d8c8-3e09-4176-b1d1-fadd9bb5abf2
+		summarizeBy: none
+		sourceColumn: Telefono
+
+	column Zona_Supervision
+		dataType: string
+		lineageTag: ea6250c0-ff52-43e0-855d-b19126108430
+		summarizeBy: none
+		sourceColumn: Zona_Supervision
+
+	column Macro_Region
+		dataType: string
+		lineageTag: 5c999cff-0791-4e1c-abaf-77e688988ce2
+		summarizeBy: none
+		sourceColumn: Macro_Region
+
+	column Salario_Base_RD
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5e78f5a1-c760-471b-b61b-2d120d3e49c4
+		summarizeBy: sum
+		sourceColumn: Salario_Base_RD
+
+	column Fecha_Ingreso
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 472bc2a3-3772-4b55-b9ad-04fcf2a5b8b9
+		summarizeBy: none
+		sourceColumn: Fecha_Ingreso
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Supervisores = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Supervisores"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

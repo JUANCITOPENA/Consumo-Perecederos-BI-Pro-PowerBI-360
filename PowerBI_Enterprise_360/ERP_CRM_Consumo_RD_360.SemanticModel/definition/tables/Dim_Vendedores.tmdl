@@ -1,0 +1,115 @@
+table Dim_Vendedores
+	lineageTag: b564a62f-1b79-4093-b7c1-729b0efa711f
+
+	column Codigo_Vendedor
+		dataType: string
+		lineageTag: 1aa7b7ca-736e-4345-845b-0effd13f74b3
+		summarizeBy: none
+		sourceColumn: Codigo_Vendedor
+
+	column Vendedor
+		dataType: string
+		lineageTag: 93f0f828-f4d3-47a1-830d-d139af75674f
+		summarizeBy: none
+		sourceColumn: Vendedor
+
+	column Foto_URL
+		dataType: string
+		lineageTag: 628dedc7-e1f8-48e2-939a-ea0e6c63913c
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Foto_URL
+
+	column Email_Corporativo
+		dataType: string
+		lineageTag: ffd46aa7-24d5-499a-b889-507bc522c71d
+		summarizeBy: none
+		sourceColumn: Email_Corporativo
+
+	column Telefono
+		dataType: string
+		lineageTag: 6f006767-04b3-479a-a800-517a68977557
+		summarizeBy: none
+		sourceColumn: Telefono
+
+	column Codigo_Supervisor
+		dataType: string
+		lineageTag: 7fac5592-a7f9-4ba9-b7d0-55bf4b5fa4d0
+		summarizeBy: none
+		sourceColumn: Codigo_Supervisor
+
+	column Codigo_Ruta
+		dataType: string
+		lineageTag: 36bf554e-7232-4adb-8cc3-f7af07e0456f
+		summarizeBy: none
+		sourceColumn: Codigo_Ruta
+
+	column Micro_Zona_Exclusiva
+		dataType: string
+		lineageTag: fdd0715d-ac8f-44fc-a3a1-2b04c1d95fad
+		summarizeBy: none
+		sourceColumn: Micro_Zona_Exclusiva
+
+	column Codigo_Provincia_Base
+		dataType: string
+		lineageTag: 2e369246-22a2-40ab-9bb5-30a284254e91
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia_Base
+
+	column Macro_Region
+		dataType: string
+		lineageTag: bfa759d0-280e-4233-8bcf-413843fa74ad
+		summarizeBy: none
+		sourceColumn: Macro_Region
+
+	column Tipo_Fuerza
+		dataType: string
+		lineageTag: 34e8c41e-436e-4d85-a972-fbd010362cb2
+		summarizeBy: none
+		sourceColumn: Tipo_Fuerza
+
+	column Nivel_Comercial
+		dataType: string
+		lineageTag: f02d845a-2cd5-4453-845f-1e72edb26bd8
+		summarizeBy: none
+		sourceColumn: Nivel_Comercial
+
+	column Codigo_Vehiculo
+		dataType: string
+		lineageTag: 2082f564-b8e9-4615-b490-8c06ca2f8e1d
+		summarizeBy: none
+		sourceColumn: Codigo_Vehiculo
+
+	column Salario_Base_RD
+		dataType: int64
+		formatString: #,0
+		lineageTag: b98fc1c3-ca60-4b1f-a45a-5313fbb62905
+		summarizeBy: sum
+		sourceColumn: Salario_Base_RD
+
+	column Comision_Pct
+		dataType: double
+		formatString: 0.00%
+		lineageTag: e0187e48-8337-4403-933a-cd83803c318d
+		summarizeBy: none
+		sourceColumn: Comision_Pct
+
+	column Fecha_Ingreso
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: ff7e4734-fcef-49d1-b2d2-9447cdf9e8dc
+		summarizeBy: none
+		sourceColumn: Fecha_Ingreso
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Vendedores = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Vendedores"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

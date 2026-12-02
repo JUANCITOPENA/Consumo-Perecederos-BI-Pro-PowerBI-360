@@ -1,0 +1,84 @@
+table Dim_Choferes
+	lineageTag: f0c94623-4b67-4675-87eb-8ea4255655aa
+
+	column Codigo_Chofer
+		dataType: string
+		lineageTag: 1b9f9771-0912-4a83-880f-5d4d6bf5bc82
+		summarizeBy: none
+		sourceColumn: Codigo_Chofer
+
+	column Chofer
+		dataType: string
+		lineageTag: 6e0463d0-4b4c-4e76-b72d-77ab40a16c6e
+		summarizeBy: none
+		sourceColumn: Chofer
+
+	column Foto_URL
+		dataType: string
+		lineageTag: e9da39c4-697d-48f7-b2af-8c8fd063fb43
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: Foto_URL
+
+	column Telefono
+		dataType: string
+		lineageTag: b7c8211b-f084-4d9e-b7c5-92ab6ce99dbc
+		summarizeBy: none
+		sourceColumn: Telefono
+
+	column Licencia_Tipo
+		dataType: string
+		lineageTag: 1b0ee4dd-b0bd-4cb0-9e9e-496788a30e05
+		summarizeBy: none
+		sourceColumn: Licencia_Tipo
+
+	column Tipo_Ruta_Logistica
+		dataType: string
+		lineageTag: e74773a8-bd32-479f-9ac3-378567ac3545
+		summarizeBy: none
+		sourceColumn: Tipo_Ruta_Logistica
+
+	column Macro_Region_Asignada
+		dataType: string
+		lineageTag: febf4ebd-3670-434a-aa40-89616571ab5f
+		summarizeBy: none
+		sourceColumn: Macro_Region_Asignada
+
+	column Codigo_Vehiculo
+		dataType: string
+		lineageTag: 93fc88b0-44de-48da-a08e-639fbf22c2e1
+		summarizeBy: none
+		sourceColumn: Codigo_Vehiculo
+
+	column Base_Salida
+		dataType: string
+		lineageTag: 560c306b-d8cd-4301-83db-f69b5dbcdb54
+		summarizeBy: none
+		sourceColumn: Base_Salida
+
+	column Salario_Base_RD
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0058319f-f80f-4073-906e-d9dfaf725e7f
+		summarizeBy: sum
+		sourceColumn: Salario_Base_RD
+
+	column Fecha_Ingreso
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3d4c42f1-707f-4d4a-b20e-74528bd9bee7
+		summarizeBy: none
+		sourceColumn: Fecha_Ingreso
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Choferes = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Choferes"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

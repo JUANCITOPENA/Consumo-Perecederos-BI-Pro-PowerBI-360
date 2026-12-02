@@ -1,0 +1,177 @@
+table Fact_Gestion_Cobros
+	lineageTag: 9c12fc6d-6aa9-478c-b080-ea20c81261c3
+
+	column ID_Cobro
+		dataType: string
+		lineageTag: a6954cac-888e-44fb-b5ef-714341f4e190
+		summarizeBy: none
+		sourceColumn: ID_Cobro
+
+	column ID_Venta
+		dataType: string
+		lineageTag: f5a38b7d-cdba-4e8d-94dc-16234e8f6c13
+		summarizeBy: none
+		sourceColumn: ID_Venta
+
+	column eNCF
+		dataType: string
+		lineageTag: e620a525-7312-4fdc-85b2-23d2f8b70712
+		summarizeBy: none
+		sourceColumn: eNCF
+
+	column Fecha_Emision
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 230ec0e3-674a-4b5b-ac19-174cc122600b
+		summarizeBy: none
+		sourceColumn: Fecha_Emision
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Vencimiento_Pago
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9cec9adb-a0a4-4a4f-bc28-7501875600e5
+		summarizeBy: none
+		sourceColumn: Fecha_Vencimiento_Pago
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Fecha_Ultimo_Pago
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b62f407c-7495-4f3a-b62a-60b683d80e4e
+		summarizeBy: none
+		sourceColumn: Fecha_Ultimo_Pago
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Codigo_Cliente
+		dataType: string
+		lineageTag: 2fe98f88-b2c6-4616-a957-3b2e0e678fef
+		summarizeBy: none
+		sourceColumn: Codigo_Cliente
+
+	column Codigo_Vendedor
+		dataType: string
+		lineageTag: bdaa47b4-8cb4-423f-be54-0a0ef4f6b2ba
+		summarizeBy: none
+		sourceColumn: Codigo_Vendedor
+
+	column Codigo_Provincia
+		dataType: string
+		lineageTag: 73fe02c1-3fd4-46fa-b7b6-9d13bc8259ff
+		summarizeBy: none
+		sourceColumn: Codigo_Provincia
+
+	column Tipo_Pago
+		dataType: string
+		lineageTag: 0aacbf44-0595-4c8d-be65-b4a4cbed35a5
+		summarizeBy: none
+		sourceColumn: Tipo_Pago
+
+	column Plazo_Credito_Dias
+		dataType: int64
+		formatString: #,0
+		lineageTag: 15a4ad12-feda-45d1-b639-6137882a4be8
+		summarizeBy: none
+		sourceColumn: Plazo_Credito_Dias
+
+	column Dias_Mora
+		dataType: int64
+		formatString: #,0
+		lineageTag: c3eed5c1-9c8e-4ee1-854e-df746692c911
+		summarizeBy: sum
+		sourceColumn: Dias_Mora
+
+	column Rango_Antiguedad_Saldo
+		dataType: string
+		lineageTag: 9d96df2c-d30c-449e-b384-85c06f38b666
+		summarizeBy: none
+		sourceColumn: Rango_Antiguedad_Saldo
+
+	column Estatus_Entrega
+		dataType: string
+		lineageTag: 20ae8801-7c68-4c01-9972-15b31ebf7d93
+		summarizeBy: none
+		sourceColumn: Estatus_Entrega
+
+	column Status_Pagos
+		dataType: string
+		lineageTag: 8ef22edf-4996-46a8-8900-62d9c2dce784
+		summarizeBy: none
+		sourceColumn: Status_Pagos
+
+	column Subtotal_Bruto_Factura
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7470aff8-412e-401c-a534-dd33be08cec2
+		summarizeBy: sum
+		sourceColumn: Subtotal_Bruto_Factura
+
+	column Descuento_Factura
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f77fded6-625c-4521-8822-1bce79c0fdca
+		summarizeBy: sum
+		sourceColumn: Descuento_Factura
+
+	column ITBIS_Bruto_Factura
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9a068792-f15e-4856-80a0-543423fc0f4c
+		summarizeBy: sum
+		sourceColumn: ITBIS_Bruto_Factura
+
+	column Total_Bruto_Factura
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3c73ad47-39c5-469b-940b-58662d62f8eb
+		summarizeBy: sum
+		sourceColumn: Total_Bruto_Factura
+
+	column Ajuste_Ingresos_Factura
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 97741f5d-1c27-4cd8-98ee-2f8308f29f17
+		summarizeBy: sum
+		sourceColumn: Ajuste_Ingresos_Factura
+
+	column Total_Neto_Facturado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 662eb051-92f9-4808-a03a-bbb82e41b65e
+		summarizeBy: sum
+		sourceColumn: Total_Neto_Facturado
+
+	column Monto_Cobrado
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a8531ee9-a99c-43a8-b969-a1ef70d977dd
+		summarizeBy: sum
+		sourceColumn: Monto_Cobrado
+
+	column Saldo_Pendiente
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f2d1aea4-03c2-42ff-8ec8-595a62cd91b2
+		summarizeBy: sum
+		sourceColumn: Saldo_Pendiente
+
+	column Porcentaje_Recuperado
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 0ad27435-c1a2-4bed-9582-b9f8e1009b45
+		summarizeBy: none
+		sourceColumn: Porcentaje_Recuperado
+
+	partition Fact_Gestion_Cobros = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Fact_Gestion_Cobros"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+

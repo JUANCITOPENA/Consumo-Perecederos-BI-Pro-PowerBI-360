@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ERP_CRM_Consumo_RD_360"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8b94c8f1-870f-433a-926d-7e9cca0e97c6"
+  }
+}

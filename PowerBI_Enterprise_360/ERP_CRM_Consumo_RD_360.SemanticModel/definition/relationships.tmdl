@@ -1,0 +1,160 @@
+relationship 5408f830-f582-4687-b4eb-14f655a1ab0a
+	fromColumn: Fact_Ventas.Fecha
+	toColumn: Dim_Calendario.Fecha
+
+relationship ee0ae9ad-b8ff-400e-b764-521c2831dfe2
+	fromColumn: Fact_Pedidos.Fecha_Pedido
+	toColumn: Dim_Calendario.Fecha
+
+relationship 3f161a00-6477-4b16-a4ed-9e55aa9abe43
+	fromColumn: Fact_Visitas_Preventa.Fecha_Visita
+	toColumn: Dim_Calendario.Fecha
+
+relationship 192f119b-4a3e-435e-9512-38f34a578a3a
+	fromColumn: Fact_Entregas_Logistica.Fecha_Despacho
+	toColumn: Dim_Calendario.Fecha
+
+relationship 1f4e5177-509d-48d9-9911-d207f359b2d3
+	fromColumn: Fact_Produccion.Fecha_Orden
+	toColumn: Dim_Calendario.Fecha
+
+relationship f0ef8acb-9c3c-4c13-864b-d39916862c48
+	fromColumn: Fact_Gestion_Almacen.Fecha_Movimiento
+	toColumn: Dim_Calendario.Fecha
+
+relationship dd46cee0-405b-4dd8-a505-4a9bdd90fec9
+	fromColumn: Fact_Gestion_Cobros.Fecha_Emision
+	toColumn: Dim_Calendario.Fecha
+
+relationship 54c2faae-ecd0-41ca-87d8-0bdc3d42e405
+	fromColumn: Fact_Metas_Comerciales.Fecha_Mes
+	toColumn: Dim_Calendario.Fecha
+
+relationship d151e1e6-ad99-4733-9a1c-561f0cda5f30
+	fromColumn: Fact_Nomina_RRHH.Fecha_Mes
+	toColumn: Dim_Calendario.Fecha
+
+relationship 07ef9ea4-39ae-4ec9-bbb4-a9a45bc06d2f
+	fromColumn: Fact_Marketing_Inversion.Fecha_Mes
+	toColumn: Dim_Calendario.Fecha
+
+relationship dd3e0ac0-f640-4406-9da3-fc787771fe85
+	fromColumn: Fact_Ventas.Codigo_Producto
+	toColumn: Dim_Productos.Codigo_Producto
+
+relationship 50080912-b48b-41ce-8bf0-7db30eb3aa03
+	fromColumn: Fact_Pedidos.Codigo_Producto
+	toColumn: Dim_Productos.Codigo_Producto
+
+relationship 71727ba8-5876-46f5-99e7-8eea2ad51c2b
+	fromColumn: Fact_Produccion.Codigo_Producto
+	toColumn: Dim_Productos.Codigo_Producto
+
+relationship f32208c0-5d99-489c-b3a3-deb1b8ab3431
+	fromColumn: Fact_Gestion_Almacen.Codigo_Producto
+	toColumn: Dim_Productos.Codigo_Producto
+
+relationship acfe0cb7-2d97-4055-8806-0ea5f3d9b267
+	fromColumn: Agg_Resumen_Inventario.Codigo_Producto
+	toColumn: Dim_Productos.Codigo_Producto
+
+relationship 8c398eac-0799-4bf5-b82b-880fa0dbd66d
+	fromColumn: Fact_Ventas.Codigo_Cliente
+	toColumn: Dim_Clientes.Codigo_Cliente
+
+relationship ce1cd2cd-3da9-432f-92b2-1e7162505e73
+	fromColumn: Fact_Pedidos.Codigo_Cliente
+	toColumn: Dim_Clientes.Codigo_Cliente
+
+relationship c6d938d9-dd40-43d8-a741-634850c961ad
+	fromColumn: Fact_Visitas_Preventa.Codigo_Cliente
+	toColumn: Dim_Clientes.Codigo_Cliente
+
+relationship 93e330af-ee7e-4f23-a6ea-bce432de2652
+	fromColumn: Fact_Entregas_Logistica.Codigo_Cliente
+	toColumn: Dim_Clientes.Codigo_Cliente
+
+relationship 3756e92e-b075-4846-8443-1e19730fa941
+	fromColumn: Fact_Gestion_Cobros.Codigo_Cliente
+	toColumn: Dim_Clientes.Codigo_Cliente
+
+relationship 5d014701-15c1-4c2b-b461-f3f38503485b
+	fromColumn: Fact_Ventas.Codigo_Vendedor
+	toColumn: Dim_Vendedores.Codigo_Vendedor
+
+relationship 33d7950c-7f45-4d48-8c67-24ba4b479138
+	fromColumn: Fact_Pedidos.Codigo_Vendedor
+	toColumn: Dim_Vendedores.Codigo_Vendedor
+
+relationship 747b86d5-ddf2-478f-9df4-b7491fe6b129
+	fromColumn: Fact_Visitas_Preventa.Codigo_Vendedor
+	toColumn: Dim_Vendedores.Codigo_Vendedor
+
+relationship 64ddcd1e-59a1-4900-8746-1af856c3bb45
+	fromColumn: Fact_Gestion_Cobros.Codigo_Vendedor
+	toColumn: Dim_Vendedores.Codigo_Vendedor
+
+relationship a780f768-f8a7-4e07-ae46-103aa7d5b52a
+	fromColumn: Fact_Metas_Comerciales.Codigo_Vendedor
+	toColumn: Dim_Vendedores.Codigo_Vendedor
+
+relationship b20dee29-d9e7-4d54-a5be-f81d3f57839e
+	fromColumn: Fact_Ventas.Codigo_Supervisor
+	toColumn: Dim_Supervisores.Codigo_Supervisor
+
+relationship ded12b01-1e57-415e-8b63-82a517cea4cd
+	fromColumn: Fact_Pedidos.Codigo_Supervisor
+	toColumn: Dim_Supervisores.Codigo_Supervisor
+
+relationship 6fd34e01-152b-476e-95b5-5a38683ccf2a
+	fromColumn: Fact_Visitas_Preventa.Codigo_Supervisor
+	toColumn: Dim_Supervisores.Codigo_Supervisor
+
+relationship 4cc669f9-052e-4d34-abc9-8101d4df68b3
+	fromColumn: Fact_Metas_Comerciales.Codigo_Supervisor
+	toColumn: Dim_Supervisores.Codigo_Supervisor
+
+relationship f9040317-72b2-4788-ae6f-8fb94d4a11f4
+	fromColumn: Fact_Ventas.Codigo_Provincia
+	toColumn: Dim_Geografia_RD.Codigo_Provincia
+
+relationship 51296e19-7196-40e4-81d9-a4f007a5ff54
+	fromColumn: Fact_Pedidos.Codigo_Provincia
+	toColumn: Dim_Geografia_RD.Codigo_Provincia
+
+relationship 962fd879-4971-465b-9501-84865cc9c7cd
+	fromColumn: Fact_Visitas_Preventa.Codigo_Provincia
+	toColumn: Dim_Geografia_RD.Codigo_Provincia
+
+relationship a02c6ded-b561-4320-a769-3bb7b36ebdc3
+	fromColumn: Fact_Entregas_Logistica.Codigo_Provincia
+	toColumn: Dim_Geografia_RD.Codigo_Provincia
+
+relationship c7860725-4e4c-41e0-826c-7d199ff77c17
+	fromColumn: Fact_Gestion_Cobros.Codigo_Provincia
+	toColumn: Dim_Geografia_RD.Codigo_Provincia
+
+relationship 7d4eee71-8a67-4ab5-b26c-1b58c6e35728
+	fromColumn: Fact_Ventas.Codigo_Campana
+	toColumn: Dim_Campanas_Marketing.Codigo_Campana
+
+relationship e74ab3ce-4298-434b-aa4d-69035c477500
+	fromColumn: Fact_Pedidos.Codigo_Campana
+	toColumn: Dim_Campanas_Marketing.Codigo_Campana
+
+relationship 6895b80b-8ee8-4cd4-9bb0-5c0ff8eb734b
+	fromColumn: Fact_Marketing_Inversion.Codigo_Campana
+	toColumn: Dim_Campanas_Marketing.Codigo_Campana
+
+relationship 8e56e0e3-5afb-4993-8d69-34fafbfff9ac
+	fromColumn: Fact_Entregas_Logistica.Codigo_Chofer
+	toColumn: Dim_Choferes.Codigo_Chofer
+
+relationship a71f1ea5-e734-4a03-bb09-c4cf05fe3bc9
+	fromColumn: Fact_Entregas_Logistica.Codigo_Vehiculo
+	toColumn: Dim_Flota_Vehiculos.Codigo_Vehiculo
+
+relationship 9870f5f2-c5fe-41f4-bd12-1e6e3162466a
+	fromColumn: Fact_Nomina_RRHH.Codigo_Empleado
+	toColumn: Dim_Empleados_RRHH.Codigo_Empleado
+

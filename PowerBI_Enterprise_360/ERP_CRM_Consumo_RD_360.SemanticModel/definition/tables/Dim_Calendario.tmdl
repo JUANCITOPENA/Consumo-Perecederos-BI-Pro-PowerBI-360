@@ -1,0 +1,145 @@
+table Dim_Calendario
+	lineageTag: 1ae27fae-568e-4a01-b00a-0231c494326c
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: a82827d3-80ff-4d5f-bda6-ec05b43ac10f
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: #,0
+		lineageTag: 82716406-cffc-4afa-8e33-81302ead9f9b
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Semestre
+		dataType: string
+		lineageTag: 59c6b471-d694-4a27-a5ee-f23bccf0a5e2
+		summarizeBy: none
+		sourceColumn: Semestre
+
+	column Trimestre
+		dataType: string
+		lineageTag: 6d05ced5-6c8a-4078-9829-13ec5c7b401d
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column Anio_Trimestre
+		dataType: string
+		lineageTag: b4be1acc-288f-47d3-8478-b5719e957567
+		summarizeBy: none
+		sourceColumn: Anio_Trimestre
+
+	column Mes_Num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 24d9c9a8-883d-4b1e-943a-7d4acfb74b0e
+		summarizeBy: none
+		sourceColumn: Mes_Num
+
+	column Mes_Nombre
+		dataType: string
+		lineageTag: 6ec4f7f4-eac3-4ba9-bc60-fd570cf7d7d7
+		summarizeBy: none
+		sourceColumn: Mes_Nombre
+		sortByColumn: Mes_Num
+
+	column Mes_Corto
+		dataType: string
+		lineageTag: 718fd74e-05be-454c-8fa6-6e6a5edf26d7
+		summarizeBy: none
+		sourceColumn: Mes_Corto
+		sortByColumn: Mes_Num
+
+	column Anio_Mes
+		dataType: string
+		lineageTag: 548ae9a3-deec-4cf8-b1e1-03b019ea2344
+		summarizeBy: none
+		sourceColumn: Anio_Mes
+		sortByColumn: Anio_Mes_Orden
+
+	column Anio_Mes_Orden
+		dataType: int64
+		formatString: #,0
+		lineageTag: 138cc964-f265-45dd-b15c-9339c75cb49c
+		summarizeBy: none
+		sourceColumn: Anio_Mes_Orden
+
+	column Fecha_Mes
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6a35a7f7-a891-47d0-bfc0-d9116403855c
+		summarizeBy: none
+		sourceColumn: Fecha_Mes
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Semana_Anio
+		dataType: int64
+		formatString: #,0
+		lineageTag: 679762c4-a13c-4c17-a6bc-c357310f523c
+		summarizeBy: none
+		sourceColumn: Semana_Anio
+
+	column Dia_Mes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 291ecba7-a1c5-4039-9a09-46dbe5cc215a
+		summarizeBy: none
+		sourceColumn: Dia_Mes
+
+	column Dia_Semana_Num
+		dataType: int64
+		formatString: #,0
+		lineageTag: 132a138b-c63c-4725-96fa-5990113b6e67
+		summarizeBy: none
+		sourceColumn: Dia_Semana_Num
+
+	column Dia_Semana
+		dataType: string
+		lineageTag: 9f9fda2e-1499-4d67-8a67-5f8862ca8464
+		summarizeBy: none
+		sourceColumn: Dia_Semana
+		sortByColumn: Dia_Semana_Num
+
+	column Es_Fin_Semana
+		dataType: string
+		lineageTag: 09abc426-94b1-4c8f-a5e1-a72633698e81
+		summarizeBy: none
+		sourceColumn: Es_Fin_Semana
+
+	column Es_Quincena
+		dataType: string
+		lineageTag: 90390e58-fd41-43c1-b1fc-ee1edae80f64
+		summarizeBy: none
+		sourceColumn: Es_Quincena
+
+	column Es_Feriado_RD
+		dataType: string
+		lineageTag: d105b3e8-4d9e-4cf6-b7f2-33bdc28b24c0
+		summarizeBy: none
+		sourceColumn: Es_Feriado_RD
+
+	column Temporada
+		dataType: string
+		lineageTag: cfe347e3-b9d3-4214-acd7-bc1a78eaef59
+		summarizeBy: none
+		sourceColumn: Temporada
+
+	partition Dim_Calendario = m
+		mode: import
+		source =
+				let
+				    Origen = OrigenSQL{[Schema="dbo",Item="Dim_Calendario"]}[Data]
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
