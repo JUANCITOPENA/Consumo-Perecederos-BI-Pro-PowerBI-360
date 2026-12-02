@@ -49,8 +49,15 @@ SCHEMA_PAGES = "https://developer.microsoft.com/json-schemas/fabric/item/report/
 HTML_VISUAL_TYPE = "htmlContent443BE3AD55E043BF878BED274D3A6855"
 
 FOLDER_ADV = "09. Geo-Mapas, Clusters, Cuadrante y Narrativa"
-MARKER_BEGIN = "\t/// === BEGIN_ADV_MEASURES_PAG678 ==="
-MARKER_END = "\t/// === END_ADV_MEASURES_PAG678 ==="
+# NOTA TMDL ESTRICTA: Jamás usar '///' como marcador suelto (TMDL interpreta '///' como Description obligatoria del objeto siguiente).
+ADV_MEASURE_NAMES = [
+    "Provincias Activas", "Clientes Activos", "Distancia Media CEDIS (Km)",
+    "Dias Mora Promedio", "Cluster Pago-Venta Cliente", "Cuadrante Vendedor",
+    "HTML_Sidebar_Tooltip_Card", "HTML_KPI_GeoMapas_1x6", "HTML_Insight_GeoMapas",
+    "HTML_Geo_Mapa_SVG_Cruces", "HTML_KPI_Analitica_Avanzada_1x6", "HTML_Insight_Analitica_Clusters",
+    "HTML_Heatmap_Region_Categoria", "HTML_Clusters_Ventas_Pagos", "HTML_KPI_Cuadrante_Vendedores_1x6",
+    "HTML_Insight_Cuadrante_Vendedores", "HTML_Cuadrante_Vendedores_4Partes", "HTML_Tooltip_Resumen_Ejecutivo",
+]
 
 
 def _lit(val: str) -> dict:
@@ -538,7 +545,7 @@ def fmt_measure(name: str, expr: str, fmt: str = None, folder: str = FOLDER_ADV)
 
 def build_new_dax_measures() -> str:
     """Construye todas las nuevas medidas DAX (estándar RD$ & COALESCE) para Págs 6, 7, 8 y Tooltip."""
-    blocks = [MARKER_BEGIN]
+    blocks = []
 
     # ---------- 1. MEDIDAS ESCALARES NUEVAS ----------
     blocks.append(fmt_measure(
@@ -1315,7 +1322,6 @@ RETURN
 "</div>" """
     ))
 
-    blocks.append(MARKER_END)
     return "\n".join(blocks) + "\n"
 
 
@@ -1323,12 +1329,12 @@ def inject_measures_tmdl():
     with open(MEDIDAS_TMDL, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Si ya existía un bloque anterior de este script, lo reemplazamos de forma idempotente
-    pattern = re.compile(
-        re.escape(MARKER_BEGIN) + r".*?" + re.escape(MARKER_END) + r"\r?\n?",
-        re.S,
-    )
-    content = pattern.sub("", content)
+    # Remover de forma idempotente cualquier versión previa de estas 18 medidas por nombre exacto (sin marcadores ///)
+    for mname in ADV_MEASURE_NAMES:
+        q = re.escape(f"'{mname}'")
+        nq = re.escape(mname)
+        pat = re.compile(rf"(?m)^\tmeasure (?:{q}|{nq}) =.*?(?=^\t(?:measure |column |partition |annotation ))", re.S)
+        content = pat.sub("", content)
 
     new_block = build_new_dax_measures()
     anchor = "\tcolumn _Dummy"

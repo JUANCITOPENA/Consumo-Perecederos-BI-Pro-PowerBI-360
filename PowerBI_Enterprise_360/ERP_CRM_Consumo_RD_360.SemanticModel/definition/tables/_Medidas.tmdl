@@ -1235,7 +1235,6 @@ table _Medidas
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: f32ed2b6-ea38-42d3-b110-4d938281de2c
 
-	/// === BEGIN_ADV_MEASURES_PAG678 ===
 	measure 'Provincias Activas' = COALESCE(CALCULATE(DISTINCTCOUNT(Dim_Geografia_RD[Codigo_Provincia]), Fact_Ventas), 0)
 		formatString: #,##0
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
@@ -1998,11 +1997,9 @@ table _Medidas
 			    "<span>🇩🇴 DGII e-CF Activo · Cuadre Ventas=Cobros Diff 0.00</span>" &
 			    "<span>ERP_CRM_CONSUMO_RD_PRO · Storytelling 360°</span>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: cb128d49-5a6b-4aa1-a11b-fb7fd9961297
-
-	/// === END_ADV_MEASURES_PAG678 ===
 
 	column _Dummy
 		dataType: string
