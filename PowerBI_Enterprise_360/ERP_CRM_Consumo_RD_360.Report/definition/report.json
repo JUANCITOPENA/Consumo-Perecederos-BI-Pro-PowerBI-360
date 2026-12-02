@@ -53,6 +53,17 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "portada_fondo_enterprise_rd.jpg",
+          "path": "portada_fondo_enterprise_rd.jpg",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {
