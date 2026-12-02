@@ -490,10 +490,24 @@
       "visualTooltip": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ReportPage'"
+                }
+              }
+            },
             "section": {
               "expr": {
                 "Literal": {
-                  "Value": "'tooltip_chofer'"
+                  "Value": "'tooltip_resumen_ejecutivo'"
                 }
               }
             }

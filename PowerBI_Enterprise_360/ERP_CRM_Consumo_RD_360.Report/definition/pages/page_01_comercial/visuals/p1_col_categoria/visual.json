@@ -280,7 +280,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Pasa el cursor para detalle SKU'"
+                  "Value": "'Pasa el cursor para Resumen Ejecutivo por Categoría'"
                 }
               }
             },
@@ -466,7 +466,7 @@
             "section": {
               "expr": {
                 "Literal": {
-                  "Value": "'tooltip_producto'"
+                  "Value": "'tooltip_resumen_ejecutivo'"
                 }
               }
             }

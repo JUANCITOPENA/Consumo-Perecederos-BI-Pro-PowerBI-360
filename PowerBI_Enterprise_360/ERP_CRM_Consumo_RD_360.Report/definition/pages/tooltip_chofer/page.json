@@ -3,8 +3,8 @@
   "name": "tooltip_chofer",
   "displayName": "🚛 Tooltip Chofer HD",
   "displayOption": "ActualSize",
-  "height": 340,
-  "width": 520,
+  "height": 420,
+  "width": 640,
   "visibility": "HiddenInViewMode",
   "type": "Tooltip"
 }

@@ -1186,25 +1186,50 @@ table _Medidas
 			VAR _foto = COALESCE(MINX(VALUES(Dim_Choferes[Foto_URL]), Dim_Choferes[Foto_URL]), "https://randomuser.me/api/portraits/men/45.jpg")
 			VAR _lic = COALESCE(MINX(VALUES(Dim_Choferes[Licencia_Tipo]), Dim_Choferes[Licencia_Tipo]), "Cat. 4")
 			VAR _ruta = COALESCE(MINX(VALUES(Dim_Choferes[Tipo_Ruta_Logistica]), Dim_Choferes[Tipo_Ruta_Logistica]), "CEDIS")
-			VAR _otif = [% OTIF Entregas]
+			VAR _base = COALESCE(MINX(VALUES(Dim_Choferes[Base_Salida]), Dim_Choferes[Base_Salida]), "CEDIS SD")
+			VAR _reg = COALESCE(MINX(VALUES(Dim_Choferes[Macro_Region_Asignada]), Dim_Choferes[Macro_Region_Asignada]), "Nacional")
+			VAR _veh = COALESCE(MINX(VALUES(Dim_Choferes[Codigo_Vehiculo]), Dim_Choferes[Codigo_Vehiculo]), "Flota RD")
+			VAR _otif = COALESCE([% OTIF Entregas], 0)
 			VAR _col = IF(_otif >= 0.85, "#10B981", IF(_otif >= 0.78, "#F59E0B", "#EF4444"))
+			VAR _bgB = IF(_otif >= 0.85, "#ECFDF5", IF(_otif >= 0.78, "#FFFBEB", "#FEF2F2"))
+			VAR _pctBar = INT(ROUND(MIN(1, MAX(0, _otif)) * 100, 0))
+			VAR _desp = COALESCE([Total Despachos], 0)
+			VAR _gps = COALESCE([% Entregas GPS Verificadas], 0)
+			VAR _km = COALESCE([Km Recorridos CEDIS], 0)
+			VAR _ton = COALESCE([Peso Despachado Ton], 0)
+			VAR _fleteM = DIVIDE(COALESCE([Costo Logistico Total], 0), 1000000, 0)
+			VAR _desv = COALESCE([Desviacion GPS Entrega (m)], 0)
 			RETURN
-			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;font-family:Segoe UI,sans-serif;background:#FFF;border:2.5px solid #0F172A;border-top:7px solid " & _col & ";border-radius:10px;padding:14px 16px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;'>" &
-			  "<div style='display:flex;gap:12px;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:10px;margin-bottom:10px;'>" &
-			    "<img src='" & _foto & "' style='width:68px;height:68px;border-radius:50%;border:2.5px solid #0F172A;object-fit:cover;'/>" &
-			    "<div><div style='font-size:16px;font-weight:800;color:#0F172A;'>🚛 " & _nom & "</div>" &
-			    "<div style='font-size:11px;color:#475569;'>🪪 Licencia: " & _lic & " · Base: CEDIS SD</div>" &
-			    "<div style='font-size:11px;color:#1E3A8A;font-weight:700;'>🛣️ " & _ruta & "</div></div>" &
+			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;font-family:Segoe UI,sans-serif;background:#FFFFFF;border:3px solid #0F172A;border-top:8px solid " & _col & ";border-radius:12px;padding:18px 20px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;'>" &
+			  "<div style='display:flex;gap:14px;align-items:center;justify-content:space-between;border-bottom:2px solid #E2E8F0;padding-bottom:12px;'>" &
+			    "<div style='display:flex;gap:14px;align-items:center;min-width:0;'>" &
+			      "<img src='" & _foto & "' style='width:86px;height:86px;border-radius:50%;border:3.5px solid " & _col & ";object-fit:cover;flex-shrink:0;box-shadow:0 4px 10px rgba(15,23,42,0.18);'/>" &
+			      "<div style='min-width:0;'>" &
+			        "<div style='font-size:21px;font-weight:900;color:#0F172A;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>🚛 " & _nom & "</div>" &
+			        "<div style='font-size:12.5px;color:#334155;font-weight:700;margin-top:4px;'>🪪 Lic. " & _lic & " · 🏢 " & _base & " · 🚚 " & _veh & "</div>" &
+			        "<div style='font-size:12.5px;color:#1E3A8A;font-weight:800;margin-top:3px;'>🛣️ " & _ruta & " · 📍 " & _reg & "</div>" &
+			      "</div>" &
+			    "</div>" &
+			    "<div style='background:" & _bgB & ";border:2px solid " & _col & ";border-radius:10px;padding:8px 14px;text-align:center;flex-shrink:0;'>" &
+			      "<div style='font-size:10px;font-weight:900;color:#475569;letter-spacing:0.6px;'>OTIF REAL</div>" &
+			      "<div style='font-size:23px;font-weight:900;color:" & _col & ";line-height:1.1;'>" & FORMAT(_otif,"0.0%") & "</div>" &
+			    "</div>" &
 			  "</div>" &
-			  "<div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;'>" &
-			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;'><div style='font-size:10.5px;color:#475569;font-weight:800;'>DESPACHOS</div><div style='font-size:16px;font-weight:900;'>" & FORMAT([Total Despachos],"#,##0") & "</div></div>" &
-			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;'><div style='font-size:10.5px;color:#475569;font-weight:800;'>OTIF REAL</div><div style='font-size:16px;font-weight:900;color:" & _col & ";'>" & FORMAT(_otif,"0.0%") & "</div></div>" &
-			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;'><div style='font-size:10.5px;color:#475569;font-weight:800;'>GPS ENTREGA OK</div><div style='font-size:16px;font-weight:900;'>" & FORMAT([% Entregas GPS Verificadas],"0.0%") & "</div></div>" &
-			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;'><div style='font-size:10.5px;color:#475569;font-weight:800;'>KM RECORRIDOS</div><div style='font-size:16px;font-weight:900;'>" & FORMAT([Km Recorridos CEDIS],"#,##0") & " km</div></div>" &
-			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;'><div style='font-size:10.5px;color:#475569;font-weight:800;'>CARGA MOVIDA</div><div style='font-size:16px;font-weight:900;'>" & FORMAT([Peso Despachado Ton],"#,##0.0") & " T</div></div>" &
-			    "<div style='background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:8px;'><div style='font-size:10.5px;color:#475569;font-weight:800;'>COSTO FLETE</div><div style='font-size:16px;font-weight:900;'>RD$ " & FORMAT(DIVIDE([Costo Logistico Total],1000000,0),"#,##0.0") & "M</div></div>" &
+			  "<div style='margin:6px 0 4px 0;'>" &
+			    "<div style='display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#475569;margin-bottom:4px;'><span>CUMPLIMIENTO OTIF EN RUTA</span><span>Meta Operativa: 85.0%</span></div>" &
+			    "<div style='width:100%;height:10px;background:#E2E8F0;border-radius:999px;overflow:hidden;'>" &
+			      "<div style='width:" & _pctBar & "%;height:100%;background:" & _col & ";border-radius:999px;'></div>" &
+			    "</div>" &
 			  "</div>" &
-			  "<div style='margin-top:10px;font-size:11px;font-weight:700;color:#334155;'>" & [Semaforo OTIF] & " · Desviación GPS promedio: " & FORMAT([Desviacion GPS Entrega (m)],"#,##0") & " metros</div>" &
+			  "<div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;'>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #1E3A8A;border-radius:9px;padding:10px 12px;'><div style='font-size:11px;color:#475569;font-weight:800;letter-spacing:0.4px;'>📦 DESPACHOS</div><div style='font-size:21px;font-weight:900;color:#0F172A;margin-top:2px;'>" & FORMAT(_desp,"#,##0") & "</div></div>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid " & _col & ";border-radius:9px;padding:10px 12px;'><div style='font-size:11px;color:#475569;font-weight:800;letter-spacing:0.4px;'>🎯 OTIF ENTREGAS</div><div style='font-size:21px;font-weight:900;color:" & _col & ";margin-top:2px;'>" & FORMAT(_otif,"0.0%") & "</div></div>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #0EA5E9;border-radius:9px;padding:10px 12px;'><div style='font-size:11px;color:#475569;font-weight:800;letter-spacing:0.4px;'>📍 GPS VERIFICADO</div><div style='font-size:21px;font-weight:900;color:#0F172A;margin-top:2px;'>" & FORMAT(_gps,"0.0%") & "</div></div>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #6366F1;border-radius:9px;padding:10px 12px;'><div style='font-size:11px;color:#475569;font-weight:800;letter-spacing:0.4px;'>🛣️ KM RECORRIDOS</div><div style='font-size:21px;font-weight:900;color:#0F172A;margin-top:2px;'>" & FORMAT(_km,"#,##0") & " km</div></div>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #0D9488;border-radius:9px;padding:10px 12px;'><div style='font-size:11px;color:#475569;font-weight:800;letter-spacing:0.4px;'>⚖️ CARGA MOVIDA</div><div style='font-size:21px;font-weight:900;color:#0F172A;margin-top:2px;'>" & FORMAT(_ton,"#,##0.0") & " T</div></div>" &
+			    "<div style='background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:5px solid #F59E0B;border-radius:9px;padding:10px 12px;'><div style='font-size:11px;color:#475569;font-weight:800;letter-spacing:0.4px;'>💰 COSTO FLETE</div><div style='font-size:21px;font-weight:900;color:#0F172A;margin-top:2px;'>RD$ " & FORMAT(_fleteM,"#,##0.0") & "M</div></div>" &
+			  "</div>" &
+			  "<div style='background:#0F172A;color:#F8FAFC;border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:800;display:flex;justify-content:space-between;align-items:center;'><span>" & [Semaforo OTIF] & "</span><span style='color:#38BDF8;'>📡 Desviación GPS prom.: " & FORMAT(_desv,"#,##0") & " m</span></div>" &
 			"</div>"
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: e8fa15b5-ab78-4151-af03-adfc3f4c1a7d
