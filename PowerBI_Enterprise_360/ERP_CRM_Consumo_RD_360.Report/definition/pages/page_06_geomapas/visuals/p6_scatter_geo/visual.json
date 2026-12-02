@@ -9,29 +9,10 @@
     "width": 720
   },
   "visual": {
-    "visualType": "scatterChart",
+    "visualType": "lineClusteredColumnComboChart",
     "query": {
       "queryState": {
         "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Dim_Geografia_RD"
-                    }
-                  },
-                  "Property": "Provincia"
-                }
-              },
-              "queryRef": "Dim_Geografia_RD.Provincia",
-              "nativeQueryRef": "Provincia",
-              "active": true
-            }
-          ]
-        },
-        "Series": {
           "projections": [
             {
               "field": {
@@ -46,49 +27,12 @@
               },
               "queryRef": "Dim_Geografia_RD.Macro_Region",
               "nativeQueryRef": "Macro_Region",
-              "active": true
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Distancia Media CEDIS (Km)"
-                }
-              },
-              "queryRef": "_Medidas.Distancia Media CEDIS (Km)",
-              "nativeQueryRef": "Distancia Media CEDIS (Km)",
-              "active": true
+              "active": true,
+              "displayName": "🗺️ Macro-Región"
             }
           ]
         },
         "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "% OTIF Entregas"
-                }
-              },
-              "queryRef": "_Medidas.% OTIF Entregas",
-              "nativeQueryRef": "% OTIF Entregas",
-              "active": true
-            }
-          ]
-        },
-        "Size": {
           "projections": [
             {
               "field": {
@@ -103,7 +47,28 @@
               },
               "queryRef": "_Medidas.Ventas Netas",
               "nativeQueryRef": "Ventas Netas",
-              "active": true
+              "active": true,
+              "displayName": "💰 Ventas Netas"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% OTIF Entregas"
+                }
+              },
+              "queryRef": "_Medidas.% OTIF Entregas",
+              "nativeQueryRef": "% OTIF Entregas",
+              "active": true,
+              "displayName": "🚛 % OTIF Entregas"
             }
           ]
         }
@@ -130,7 +95,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
                 }
               }
             },
@@ -144,7 +109,7 @@
           }
         }
       ],
-      "categoryLabels": [
+      "labels": [
         {
           "properties": {
             "show": {
@@ -157,7 +122,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
@@ -171,6 +143,40 @@
                   }
                 }
               }
+            },
+            "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "lineStyles": [
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "3.5D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "markerSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
             }
           }
         }
@@ -181,14 +187,21 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "9.5D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
@@ -197,7 +210,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#334155'"
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
@@ -216,6 +229,13 @@
                 }
               }
             },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ventas Netas (RD$)'"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -228,7 +248,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#334155'"
+                      "Value": "'#475569'"
                     }
                   }
                 }
@@ -254,6 +274,51 @@
             }
           }
         }
+      ],
+      "y2Axis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% OTIF Entregas'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#059669'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -270,7 +335,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'🚛 Cruce Logístico: Distancia CEDIS (Km) vs % OTIF (Tamaño = Ventas)'"
+                  "Value": "'🚛 Decisión Logística: Ventas (Barras) vs % OTIF (Línea) por Región'"
                 }
               }
             },
@@ -315,7 +380,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clic en cualquier burbuja filtra el Radar y la Matriz · Hover → Briefing 360°'"
+                  "Value": "'Detecta en 3s regiones de alto volumen con brecha OTIF · Clic filtra Mapa & Matriz'"
                 }
               }
             },
@@ -513,20 +578,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "72581d103aa758c90003",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Geografia_RD"
-              }
-            },
-            "Property": "Provincia"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
         "name": "c0bf37c57928ef74f698",
         "field": {
           "Column": {
@@ -541,7 +592,7 @@
         "type": "Categorical"
       },
       {
-        "name": "d4d06373f905dc1833c3",
+        "name": "df7d66a03345a8926db7",
         "field": {
           "Measure": {
             "Expression": {
@@ -549,7 +600,7 @@
                 "Entity": "_Medidas"
               }
             },
-            "Property": "Distancia Media CEDIS (Km)"
+            "Property": "Ventas Netas"
           }
         },
         "type": "Advanced"
@@ -564,20 +615,6 @@
               }
             },
             "Property": "% OTIF Entregas"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "df7d66a03345a8926db7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Ventas Netas"
           }
         },
         "type": "Advanced"

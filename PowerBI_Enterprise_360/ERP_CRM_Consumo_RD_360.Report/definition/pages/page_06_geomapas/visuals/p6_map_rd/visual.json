@@ -41,12 +41,13 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Ventas Netas"
+                  "Property": "% Participacion Ventas"
                 }
               },
-              "queryRef": "_Medidas.Ventas Netas",
-              "nativeQueryRef": "Ventas Netas",
-              "active": true
+              "queryRef": "_Medidas.% Participacion Ventas",
+              "nativeQueryRef": "% Participacion Ventas",
+              "active": true,
+              "displayName": "% Participación"
             }
           ]
         },
@@ -186,25 +187,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#0F172A'"
-                    }
-                  }
+                  "Value": "false"
                 }
               }
             }
@@ -281,7 +264,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'🗺️ Mapa Interactivo RD (32 Provincias GPS) — Clic filtra toda la página'"
+                  "Value": "'🗺️ Mapa RD: % Participación en Ventas por Provincia (32 GPS)'"
                 }
               }
             },
@@ -326,7 +309,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Coordenadas reales Lat/Lon · Pasa el cursor → Briefing Ejecutivo Narrativo 360°'"
+                  "Value": "'Burbuja proporcional al % de participación · Clic filtra todo · Hover → Briefing 360°'"
                 }
               }
             },
@@ -520,5 +503,75 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "097f1b760c61dbdd685f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Geografia_RD"
+              }
+            },
+            "Property": "Provincia"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "134fcd87cb64b47e3b6a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% Participacion Ventas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6cbded8993708b5bd218",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Geografia_RD"
+                  }
+                },
+                "Property": "Longitud_Centro"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9d94e685ea680ada5dff",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Geografia_RD"
+                  }
+                },
+                "Property": "Latitud_Centro"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

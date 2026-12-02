@@ -54,6 +54,22 @@
                       "Entity": "_Medidas"
                     }
                   },
+                  "Property": "% Participacion Ventas"
+                }
+              },
+              "queryRef": "_Medidas.% Participacion Ventas",
+              "nativeQueryRef": "% Participacion Ventas",
+              "active": true,
+              "displayName": "📊 Part.%"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
                   "Property": "Ventas Netas"
                 }
               },
@@ -86,22 +102,6 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Margen"
-                }
-              },
-              "queryRef": "_Medidas.% Margen",
-              "nativeQueryRef": "% Margen",
-              "active": true,
-              "displayName": "📊 Mg %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
                   "Property": "% OTIF Entregas"
                 }
               },
@@ -118,13 +118,13 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "% Recuperacion Cartera"
+                  "Property": "% Costo Logistico s/Venta"
                 }
               },
-              "queryRef": "_Medidas.% Recuperacion Cartera",
-              "nativeQueryRef": "% Recuperacion Cartera",
+              "queryRef": "_Medidas.% Costo Logistico s/Venta",
+              "nativeQueryRef": "% Costo Logistico s/Venta",
               "active": true,
-              "displayName": "🏦 Cobro"
+              "displayName": "⛽ Flete%"
             },
             {
               "field": {
@@ -672,6 +672,20 @@
         "type": "Categorical"
       },
       {
+        "name": "ec6bc7becbf84388ca05",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "% Participacion Ventas"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
         "name": "a826bd51d2bbab75c16a",
         "field": {
           "Measure": {
@@ -700,20 +714,6 @@
         "type": "Advanced"
       },
       {
-        "name": "3c4b9861a3f0f9ecf5b9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "% Margen"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "509c21730eada7952461",
         "field": {
           "Measure": {
@@ -728,7 +728,7 @@
         "type": "Advanced"
       },
       {
-        "name": "544b0e99a3f00ee59592",
+        "name": "670e64dbe84524199a94",
         "field": {
           "Measure": {
             "Expression": {
@@ -736,7 +736,7 @@
                 "Entity": "_Medidas"
               }
             },
-            "Property": "% Recuperacion Cartera"
+            "Property": "% Costo Logistico s/Venta"
           }
         },
         "type": "Advanced"
