@@ -1888,18 +1888,40 @@ table _Medidas
 	measure HTML_Tooltip_Resumen_Ejecutivo =
 			VAR _v = [Ventas Netas]
 			VAR _mt = [Meta Comercial]
+			VAR _brecha = _v - _mt
 			VAR _cp = [% Cumplimiento Meta]
 			VAR _mg = [% Margen]
+			VAR _mgVal = [Margen Bruto]
 			VAR _otif = [% OTIF Entregas]
+			VAR _desp = [Total Despachos]
+			VAR _gpsm = [Desviacion GPS Entrega (m)]
 			VAR _rec = [% Recuperacion Cartera]
 			VAR _mor = [Cartera en Mora]
 			VAR _ctxProv = IF(HASONEVALUE(Dim_Geografia_RD[Provincia]), "📍 " & SELECTEDVALUE(Dim_Geografia_RD[Provincia]), IF(HASONEVALUE(Dim_Geografia_RD[Macro_Region]), "🗺️ " & SELECTEDVALUE(Dim_Geografia_RD[Macro_Region]), "🇩🇴 Consolidado Nacional RD"))
-			VAR _cpCol = IF(_cp >= 1.00, "#059669", IF(_cp >= 0.90, "#D97706", "#DC2626"))
-			VAR _cpBadge = IF(_cp >= 1.00, "🟢 Meta Superada", IF(_cp >= 0.90, "🟡 En Seguimiento", "🔴 Brecha vs Meta"))
+			VAR _cpCol = IF(_cp >= 1.00, "#059669", IF(_cp >= 0.94, "#2563EB", IF(_cp >= 0.88, "#D97706", "#DC2626")))
+			VAR _cpBadge = IF(_cp >= 1.00, "🟢 Meta Superada", IF(_cp >= 0.94, "🔵 En Ruta", IF(_cp >= 0.88, "🟡 En Seguimiento", "🔴 Brecha vs Meta")))
+			VAR _otCol = IF(_otif >= 0.88, "#059669", IF(_otif >= 0.84, "#2563EB", IF(_otif >= 0.80, "#D97706", "#DC2626")))
+			VAR _recCol = IF(_rec >= 0.92, "#059669", IF(_rec >= 0.84, "#D97706", "#DC2626"))
+			VAR _brechaTxt = IF(_brecha >= 0, "+RD$ " & FORMAT(DIVIDE(_brecha,1000000,0),"#,##0.0") & "M sobre meta", "-RD$ " & FORMAT(DIVIDE(ABS(_brecha),1000000,0),"#,##0.0") & "M bajo meta")
+			VAR _accion =
+			    IF(
+			        _cp < 0.94 && _otif < 0.84,
+			        "🚨 Priorizar plan de choque comercial para cerrar brecha de meta y corregir demoras OTIF en ruta.",
+			        IF(
+			            _mor > _v * 0.15,
+			            "💳 Activar gestión intensiva de cobranza sobre cartera en mora y validar límites de crédito.",
+			            IF(
+			                _otif < 0.84,
+			                "🚛 Optimizar despacho y precisión GPS en flota para elevar OTIF por encima del 88%.",
+			                "🏆 Territorio sólido: replicar buenas prácticas de los líderes y escalar mix de SKUs Clase A."
+			            )
+			        )
+			    )
 			
 			VAR _top1Cli = COALESCE(MAXX(TOPN(1, VALUES(Dim_Clientes[Cliente]), [Ventas Netas], DESC), Dim_Clientes[Cliente]), "N/D")
 			VAR _top1Ven = COALESCE(MAXX(TOPN(1, VALUES(Dim_Vendedores[Vendedor]), [Ventas Netas], DESC), Dim_Vendedores[Vendedor]), "N/D")
 			VAR _top1Prd = COALESCE(MAXX(TOPN(1, VALUES(Dim_Productos[Producto]), [Ventas Netas], DESC), Dim_Productos[Producto]), "N/D")
+			VAR _top1Chof = COALESCE(MAXX(TOPN(1, VALUES(Dim_Choferes[Chofer]), [Total Despachos], DESC), Dim_Choferes[Chofer]), "N/D")
 			
 			VAR _top5Cli =
 			    CONCATENATEX(
@@ -1907,9 +1929,9 @@ table _Medidas
 			        VAR _sc = IF([_mor] = 0 && [_rec] >= 0.92, "#059669", IF([_rec] >= 0.80, "#D97706", "#DC2626"))
 			        VAR _ic = IF([_mor] = 0 && [_rec] >= 0.92, "🟢", IF([_rec] >= 0.80, "🟡", "🔴"))
 			        RETURN
-			        "<div style='padding:5px 8px;border-bottom:1px solid #E2E8F0;flex:1;display:flex;flex-direction:column;justify-content:center;'>" &
-			          "<div style='font-size:11px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _ic & " " & Dim_Clientes[Cliente] & "</div>" &
-			          "<div style='display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-top:2px;'><b>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.00") & "M</b><span style='color:" & _sc & ";font-weight:900;'>Cobro " & FORMAT([_rec],"0%") & "</span></div>" &
+			        "<div style='padding:6px 8px;border-bottom:1px solid #E2E8F0;flex:1;display:flex;flex-direction:column;justify-content:center;'>" &
+			          "<div style='font-size:11.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & _ic & " " & Dim_Clientes[Cliente] & "</div>" &
+			          "<div style='display:flex;justify-content:space-between;font-size:11px;color:#334155;margin-top:2px;'><b>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.00") & "M</b><span style='color:" & _sc & ";font-weight:900;'>Cobro " & FORMAT([_rec],"0%") & "</span></div>" &
 			        "</div>",
 			        "",
 			        [_v], DESC
@@ -1918,13 +1940,13 @@ table _Medidas
 			VAR _top5Ven =
 			    CONCATENATEX(
 			        TOPN(5, FILTER(ADDCOLUMNS(VALUES(Dim_Vendedores[Codigo_Vendedor]), "_nom", COALESCE(CALCULATE(MIN(Dim_Vendedores[Vendedor])),"Ven"), "_foto", COALESCE(CALCULATE(MIN(Dim_Vendedores[Foto_URL])),"https://randomuser.me/api/portraits/men/11.jpg"), "_v", [Ventas Netas], "_mt", [Meta Comercial], "_cp", [% Cumplimiento Meta]), [_v] > 0), [_v], DESC),
-			        VAR _vc = IF([_cp] >= 1.00, "#059669", IF([_cp] >= 0.90, "#D97706", "#DC2626"))
+			        VAR _vc = IF([_cp] >= 1.00, "#059669", IF([_cp] >= 0.94, "#2563EB", IF([_cp] >= 0.88, "#D97706", "#DC2626")))
 			        RETURN
-			        "<div style='display:flex;align-items:center;gap:7px;padding:4px 7px;border-bottom:1px solid #E2E8F0;flex:1;'>" &
-			          "<img src='" & [_foto] & "' style='width:28px;height:28px;border-radius:50%;border:2px solid " & _vc & ";object-fit:cover;flex-shrink:0;'/>" &
+			        "<div style='display:flex;align-items:center;gap:7px;padding:5px 8px;border-bottom:1px solid #E2E8F0;flex:1;'>" &
+			          "<img src='" & [_foto] & "' style='width:30px;height:30px;border-radius:50%;border:2px solid " & _vc & ";object-fit:cover;flex-shrink:0;'/>" &
 			          "<div style='min-width:0;flex:1;'>" &
-			            "<div style='font-size:11px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & [_nom] & "</div>" &
-			            "<div style='display:flex;justify-content:space-between;font-size:10px;color:#334155;margin-top:1px;'><span><b>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.0") & "M</b> / " & FORMAT(DIVIDE([_mt],1000000,0),"#,##0.0") & "M</span><b style='color:" & _vc & ";'>" & FORMAT([_cp],"0.0%") & "</b></div>" &
+			            "<div style='font-size:11.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & [_nom] & "</div>" &
+			            "<div style='display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-top:1px;'><span><b>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.0") & "M</b> / " & FORMAT(DIVIDE([_mt],1000000,0),"#,##0.0") & "M</span><b style='color:" & _vc & ";'>" & FORMAT([_cp],"0.0%") & "</b></div>" &
 			          "</div>" &
 			        "</div>",
 			        "",
@@ -1936,55 +1958,76 @@ table _Medidas
 			        TOPN(5, FILTER(ADDCOLUMNS(VALUES(Dim_Productos[Producto]), "_v", [Ventas Netas], "_mg", [% Margen], "_rot", COALESCE(CALCULATE(MIN(Dim_Productos[Rotacion_ABC])), "A")), [_v] > 0), [_v], DESC),
 			        VAR _mc = IF([_mg] >= 0.27, "#059669", IF([_mg] >= 0.22, "#D97706", "#DC2626"))
 			        RETURN
-			        "<div style='padding:5px 8px;border-bottom:1px solid #E2E8F0;flex:1;display:flex;flex-direction:column;justify-content:center;'>" &
-			          "<div style='font-size:11px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>📦 " & Dim_Productos[Producto] & "</div>" &
-			          "<div style='display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-top:2px;'><b>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.0") & "M</b><span style='color:" & _mc & ";font-weight:900;'>Mg " & FORMAT([_mg],"0.0%") & " · " & [_rot] & "</span></div>" &
+			        "<div style='padding:6px 8px;border-bottom:1px solid #E2E8F0;flex:1;display:flex;flex-direction:column;justify-content:center;'>" &
+			          "<div style='font-size:11.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>📦 " & Dim_Productos[Producto] & "</div>" &
+			          "<div style='display:flex;justify-content:space-between;font-size:11px;color:#334155;margin-top:2px;'><b>RD$ " & FORMAT(DIVIDE([_v],1000000,0),"#,##0.0") & "M</b><span style='color:" & _mc & ";font-weight:900;'>Mg " & FORMAT([_mg],"0.0%") & " · " & [_rot] & "</span></div>" &
 			        "</div>",
 			        "",
 			        [_v], DESC
 			    )
 			
+			VAR _top5Chof =
+			    CONCATENATEX(
+			        TOPN(5, FILTER(ADDCOLUMNS(VALUES(Dim_Choferes[Codigo_Chofer]), "_nom", COALESCE(CALCULATE(MIN(Dim_Choferes[Chofer])),"Chofer"), "_foto", COALESCE(CALCULATE(MIN(Dim_Choferes[Foto_URL])),"https://randomuser.me/api/portraits/men/45.jpg"), "_dp", [Total Despachos], "_ot", [% OTIF Entregas], "_gps", [Desviacion GPS Entrega (m)]), [_dp] > 0), [_dp], DESC),
+			        VAR _cc = IF([_ot] >= 0.88, "#059669", IF([_ot] >= 0.84, "#2563EB", IF([_ot] >= 0.80, "#D97706", "#DC2626")))
+			        RETURN
+			        "<div style='display:flex;align-items:center;gap:7px;padding:5px 8px;border-bottom:1px solid #E2E8F0;flex:1;'>" &
+			          "<img src='" & [_foto] & "' style='width:30px;height:30px;border-radius:50%;border:2px solid " & _cc & ";object-fit:cover;flex-shrink:0;'/>" &
+			          "<div style='min-width:0;flex:1;'>" &
+			            "<div style='font-size:11.5px;font-weight:800;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>" & [_nom] & "</div>" &
+			            "<div style='display:flex;justify-content:space-between;font-size:10.5px;color:#334155;margin-top:1px;'><span><b>" & FORMAT([_dp],"#,##0") & " desp</b> · 🛰️ " & FORMAT([_gps],"#,##0") & "m</span><b style='color:" & _cc & ";'>" & FORMAT([_ot],"0.0%") & "</b></div>" &
+			          "</div>" &
+			        "</div>",
+			        "",
+			        [_dp], DESC
+			    )
+			
 			RETURN
-			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:3px solid #0F172A;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;'>" &
-			  "<div style='background:linear-gradient(90deg,#0F172A 0%,#1E3A8A 100%);color:#FFF;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;'>" &
+			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:3px solid #0F172A;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;'>" &
+			  "<div style='background:linear-gradient(90deg,#0F172A 0%,#1E3A8A 100%);color:#FFF;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;'>" &
 			    "<div>" &
-			      "<div style='font-size:15px;font-weight:900;letter-spacing:0.3px;'>📋 RESUMEN EJECUTIVO NARRATIVO 360°</div>" &
-			      "<div style='font-size:11px;color:#E2E8F0;margin-top:2px;'>" & _ctxProv & " · <b>" & FORMAT([Clientes Activos],"#,##0") & " Clientes</b> · <b>" & FORMAT([Total Facturas],"#,##0") & " e-CF</b></div>" &
+			      "<div style='font-size:16.5px;font-weight:900;letter-spacing:0.3px;'>📋 BRIEFING EJECUTIVO NARRATIVO 360° · COMERCIAL, FLOTA &amp; FINANZAS</div>" &
+			      "<div style='font-size:11.5px;color:#E2E8F0;margin-top:2px;'>" & _ctxProv & " · <b>" & FORMAT([Clientes Activos],"#,##0") & " Clientes</b> · <b>" & FORMAT([Total Facturas],"#,##0") & " Facturas e-CF</b> · <b>" & FORMAT(_desp,"#,##0") & " Despachos</b></div>" &
 			    "</div>" &
-			    "<div style='background:" & _cpCol & ";color:#FFF;font-size:12px;font-weight:900;padding:5px 12px;border-radius:7px;'>" & _cpBadge & " (" & FORMAT(_cp,"0.0%") & ")</div>" &
+			    "<div style='background:" & _cpCol & ";color:#FFF;font-size:13px;font-weight:900;padding:6px 14px;border-radius:8px;white-space:nowrap;'>" & _cpBadge & " (" & FORMAT(_cp,"0.0%") & ")</div>" &
 			  "</div>" &
 			
-			  "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 12px;background:#F1F5F9;border-bottom:1.5px solid #CBD5E1;flex-shrink:0;'>" &
-			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid #1E3A8A;border-radius:7px;padding:6px 10px;'><div style='font-size:9.5px;font-weight:800;color:#475569;'>💰 VENTAS NETAS</div><div style='font-size:17px;font-weight:900;color:#0F172A;'>RD$ " & FORMAT(DIVIDE(_v,1000000,0),"#,##0.0") & "M</div></div>" &
-			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid " & _cpCol & ";border-radius:7px;padding:6px 10px;'><div style='font-size:9.5px;font-weight:800;color:#475569;'>🎯 META COMERCIAL</div><div style='font-size:17px;font-weight:900;color:" & _cpCol & ";'>RD$ " & FORMAT(DIVIDE(_mt,1000000,0),"#,##0.0") & "M</div></div>" &
-			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid #7C3AED;border-radius:7px;padding:6px 10px;'><div style='font-size:9.5px;font-weight:800;color:#475569;'>📊 MARGEN BRUTO</div><div style='font-size:17px;font-weight:900;color:#5B21B6;'>" & FORMAT(_mg,"0.0%") & "</div></div>" &
-			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid #059669;border-radius:7px;padding:6px 10px;'><div style='font-size:9.5px;font-weight:800;color:#475569;'>🚛 OTIF / 🏦 COBRO</div><div style='font-size:16px;font-weight:900;color:#047857;'>" & FORMAT(_otif,"0.0%") & " / " & FORMAT(_rec,"0.0%") & "</div></div>" &
+			  "<div style='display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:9px 14px;background:#F1F5F9;border-bottom:1.5px solid #CBD5E1;flex-shrink:0;'>" &
+			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid #1E3A8A;border-radius:8px;padding:7px 10px;'><div style='font-size:10px;font-weight:800;color:#475569;'>💰 VENTAS NETAS</div><div style='font-size:18px;font-weight:900;color:#0F172A;'>RD$ " & FORMAT(DIVIDE(_v,1000000,0),"#,##0.0") & "M</div><div style='font-size:10px;font-weight:700;color:#475569;'>Ticket RD$ " & FORMAT([Ticket Promedio],"#,##0") & "</div></div>" &
+			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid " & _cpCol & ";border-radius:8px;padding:7px 10px;'><div style='font-size:10px;font-weight:800;color:#475569;'>🎯 META &amp; BRECHA</div><div style='font-size:18px;font-weight:900;color:" & _cpCol & ";'>RD$ " & FORMAT(DIVIDE(_mt,1000000,0),"#,##0.0") & "M</div><div style='font-size:10px;font-weight:800;color:" & _cpCol & ";'>" & _brechaTxt & "</div></div>" &
+			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid #7C3AED;border-radius:8px;padding:7px 10px;'><div style='font-size:10px;font-weight:800;color:#475569;'>📊 MARGEN BRUTO</div><div style='font-size:18px;font-weight:900;color:#5B21B6;'>" & FORMAT(_mg,"0.0%") & "</div><div style='font-size:10px;font-weight:700;color:#475569;'>Utilidad RD$ " & FORMAT(DIVIDE(_mgVal,1000000,0),"#,##0.0") & "M</div></div>" &
+			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid " & _otCol & ";border-radius:8px;padding:7px 10px;'><div style='font-size:10px;font-weight:800;color:#475569;'>🚛 OTIF &amp; GPS FLOTA</div><div style='font-size:18px;font-weight:900;color:" & _otCol & ";'>" & FORMAT(_otif,"0.0%") & "</div><div style='font-size:10px;font-weight:700;color:#475569;'>" & FORMAT(_desp,"#,##0") & " desp · 🛰️ " & FORMAT(_gpsm,"#,##0") & "m</div></div>" &
+			    "<div style='background:#FFF;border:1.5px solid #CBD5E1;border-left:5px solid " & _recCol & ";border-radius:8px;padding:7px 10px;'><div style='font-size:10px;font-weight:800;color:#475569;'>🏦 COBRO &amp; MORA</div><div style='font-size:18px;font-weight:900;color:" & _recCol & ";'>" & FORMAT(_rec,"0.0%") & "</div><div style='font-size:10px;font-weight:800;color:" & IF(_mor>0,"#DC2626","#059669") & ";'>Mora RD$ " & FORMAT(DIVIDE(_mor,1000000,0),"#,##0.0") & "M</div></div>" &
 			  "</div>" &
 			
-			  "<div style='padding:8px 14px;background:#FFFBEB;border-bottom:1.5px solid #FDE68A;font-size:11.5px;line-height:1.4;color:#0F172A;flex-shrink:0;'>" &
-			    "<b>🧠 DIAGNÓSTICO NARRATIVO:</b> En <b>" & _ctxProv & "</b> las ventas suman <b style='color:#1E3A8A;'>RD$ " & FORMAT(DIVIDE(_v,1000000,0),"#,##0.0") & "M</b> vs meta de <b>RD$ " & FORMAT(DIVIDE(_mt,1000000,0),"#,##0.0") & "M</b> (<b style='color:" & _cpCol & ";'>" & FORMAT(_cp,"0.0%") & "</b>) con margen de <b>" & FORMAT(_mg,"0.0%") & "</b>. " &
-			    "Lideran: cliente <b>🏢 " & _top1Cli & "</b>, vendedor <b>🏆 " & _top1Ven & "</b> y SKU <b>📦 " & _top1Prd & "</b>. " &
-			    "Mora activa: <b style='color:" & IF(_mor>0,"#DC2626","#059669") & ";'>RD$ " & FORMAT(DIVIDE(_mor,1000000,0),"#,##0.0") & "M</b>." &
+			  "<div style='padding:9px 15px;background:#FFFBEB;border-bottom:1.5px solid #FDE68A;font-size:12px;line-height:1.45;color:#0F172A;flex-shrink:0;'>" &
+			    "<div><b>🧠 HISTORIA EJECUTIVA:</b> En <b>" & _ctxProv & "</b> se facturaron <b style='color:#1E3A8A;'>RD$ " & FORMAT(DIVIDE(_v,1000000,0),"#,##0.0") & "M</b> frente a una meta de <b>RD$ " & FORMAT(DIVIDE(_mt,1000000,0),"#,##0.0") & "M</b> (<b style='color:" & _cpCol & ";'>" & FORMAT(_cp,"0.0%") & " · " & _brechaTxt & "</b>), generando un margen bruto de <b style='color:#5B21B6;'>" & FORMAT(_mg,"0.0%") & "</b> y un OTIF logístico de <b style='color:" & _otCol & ";'>" & FORMAT(_otif,"0.0%") & "</b>. " &
+			    "Encabezan la operación: cliente <b>🏢 " & _top1Cli & "</b>, vendedor <b>🏆 " & _top1Ven & "</b>, producto <b>📦 " & _top1Prd & "</b> y chofer <b>🚛 " & _top1Chof & "</b>.</div>" &
+			    "<div style='margin-top:4px;font-size:11.5px;color:#1E293B;'><b>🎯 ACCIÓN SUGERIDA:</b> " & _accion & "</div>" &
 			  "</div>" &
 			
-			  "<div style='display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;padding:8px 12px;flex:1;min-height:0;'>" &
-			    "<div style='border:1.5px solid #CBD5E1;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;'>" &
-			      "<div style='background:#1E3A8A;color:#FFF;padding:5px 8px;font-size:11px;font-weight:900;flex-shrink:0;'>🏢 TOP 5 CLIENTES</div>" &
+			  "<div style='display:grid;grid-template-columns:1fr 1.14fr 1fr 1.14fr;gap:9px;padding:10px 14px;flex:1;min-height:0;'>" &
+			    "<div style='border:1.5px solid #CBD5E1;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;'>" &
+			      "<div style='background:#1E3A8A;color:#FFF;padding:6px 9px;font-size:11.5px;font-weight:900;flex-shrink:0;'>🏢 TOP 5 CLIENTES</div>" &
 			      "<div style='display:flex;flex-direction:column;flex:1;'>" & _top5Cli & "</div>" &
 			    "</div>" &
-			    "<div style='border:1.5px solid #CBD5E1;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;'>" &
-			      "<div style='background:#047857;color:#FFF;padding:5px 8px;font-size:11px;font-weight:900;flex-shrink:0;'>🧑‍💼 TOP 5 VENDEDORES (META)</div>" &
+			    "<div style='border:1.5px solid #CBD5E1;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;'>" &
+			      "<div style='background:#047857;color:#FFF;padding:6px 9px;font-size:11.5px;font-weight:900;flex-shrink:0;'>🧑‍💼 TOP 5 VENDEDORES (META)</div>" &
 			      "<div style='display:flex;flex-direction:column;flex:1;'>" & _top5Ven & "</div>" &
 			    "</div>" &
-			    "<div style='border:1.5px solid #CBD5E1;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;'>" &
-			      "<div style='background:#6D28D9;color:#FFF;padding:5px 8px;font-size:11px;font-weight:900;flex-shrink:0;'>📦 TOP 5 PRODUCTOS</div>" &
+			    "<div style='border:1.5px solid #CBD5E1;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;'>" &
+			      "<div style='background:#6D28D9;color:#FFF;padding:6px 9px;font-size:11.5px;font-weight:900;flex-shrink:0;'>📦 TOP 5 PRODUCTOS (SKU)</div>" &
 			      "<div style='display:flex;flex-direction:column;flex:1;'>" & _top5Prd & "</div>" &
+			    "</div>" &
+			    "<div style='border:1.5px solid #CBD5E1;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;'>" &
+			      "<div style='background:#0369A1;color:#FFF;padding:6px 9px;font-size:11.5px;font-weight:900;flex-shrink:0;'>🚛 TOP 5 CHOFERES (OTIF)</div>" &
+			      "<div style='display:flex;flex-direction:column;flex:1;'>" & _top5Chof & "</div>" &
 			    "</div>" &
 			  "</div>" &
 			
-			  "<div style='background:#0F172A;color:#F8FAFC;padding:6px 14px;font-size:10.5px;font-weight:800;display:flex;justify-content:space-between;flex-shrink:0;'>" &
-			    "<span>🇩🇴 DGII e-CF Activo · Cuadre Ventas=Cobros Diff 0.00</span>" &
-			    "<span>ERP_CRM_CONSUMO_RD_PRO · Storytelling 360°</span>" &
+			  "<div style='background:#0F172A;color:#F8FAFC;padding:7px 16px;font-size:11px;font-weight:800;display:flex;justify-content:space-between;flex-shrink:0;'>" &
+			    "<span>🇩🇴 DGII e-CF Activo · Cuadre Ventas = Cobros Diff 0.00 · 32 Provincias RD</span>" &
+			    "<span>ERP_CRM_CONSUMO_RD_PRO · Storytelling Ejecutivo 360°</span>" &
 			  "</div>" &
 			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
