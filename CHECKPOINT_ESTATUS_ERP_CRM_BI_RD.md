@@ -1,7 +1,7 @@
 # CHECKPOINT Y ESTATUS MAESTRO — `Consumo_Perecederos_BI_Pro` (ERP + CRM + SQL Server + Power BI 360° RD)
 
-> **Última Actualización:** 2026-12-02 10:26 (AST / RD)
-> **Estado General:** 100% Operativo, Auditado (8 Páginas PBIP + 5 Tooltips HD + 141 Medidas DAX), Stress-Tested (1,562.7 TPS Reales), Versionado en Git y Respaldado en `.backup/`
+> **Última Actualización:** 2026-12-02 11:05 (AST / RD)
+> **Estado General:** 100% Operativo, Auditado Zero-Frown (8 Páginas PBIP v2.0 Full-Bleed + 5 Tooltips HD + 141 Medidas DAX + 104 Visuales), Stress-Tested (1,562.7 TPS Reales), Versionado en Git y Respaldado en `.backup/`
 > **Carpeta Raíz:** `C:\Users\User\Desktop\CARPETA DE TRABAJO DE ANTIGRAVITY CLI-JPV\Consumo_Perecederos_BI_Pro`
 > **Autor:** Ing. Juancito Peña Vizcaíno (DataIADev)
 
@@ -46,12 +46,13 @@
   3. `🏭 03. Supply Chain & CxC` (`1920×1080`, 13 visuales)
   4. `🧠 04. Finanzas, ML & OKRs` (`1920×1080`, 12 visuales)
   5. `🏛️ 05. Acerca del Autor` (`1920×1080`, 3 visuales)
-  6. `🗺️ 06. Geo-Mapas & Cruces` (`1920×1080`, 13 visuales — Mapa Nativo RD 32 Provincias + Radar Geo-GPS SVG + Scatter Distancia CEDIS vs OTIF + Matriz de Cruces Territoriales)
-  7. `🔬 07. Heatmap & Clusters` (`1920×1080`, 13 visuales — Mapa de Calor HTML Macro-Región × Categoría + Clustering Ventas × Pagos × Mora en 4 segmentos + Scatter Cobranza vs Ventas + Tabla Maestra 5,000 Clientes)
-  8. `🎯 08. Cuadrante Vendedores` (`1920×1080`, 12 visuales — Matriz Estratégica 2×2 en HTML Content Verde/Púrpura/Amarillo/Rojo con fotos circulares HD de vendedores, etiquetas y KPIs + Barra Regional + Tabla Ranking 50 Vendedores)
-  9. **5 Páginas Tooltip HD (`type: Tooltip`):** `tooltip_vendedor`, `tooltip_chofer`, `tooltip_producto`, `tooltip_cliente` (`520×340`) + **`tooltip_resumen_ejecutivo`** (`740×580` — Resumen Ejecutivo Narrativo 360° con Top 5 Clientes, Top 5 Vendedores con foto y meta, Top 5 Productos, KPIs, negritas, colores semánticos y emojis).
-  - **Backup previo a Páginas 06–08:** `.backup\PowerBI_Enterprise_360_pre_pag678_20261202_1016.zip`.
-  - **Script quirúrgico reproducible:** `scripts\agregar_paginas_avanzadas_pbip.py` (141 medidas totales en `_Medidas.tmdl`, 0 `lineageTag` duplicados, 0 referencias rotas, páginas 01–05 100% intactas).
+  6. `🗺️ 06. Geo-Mapas & Cruces` (`1920×1080`, 15 visuales v2.0 Full-Bleed — Mapa Nativo RD 32 Provincias con `Avg(Latitud/Longitud)` sin error `LocationAndLatLongGroup` + Botones Tile horizontales `Macro-Región`/`Segmento` + Radar Geo-GPS SVG + Scatter Distancia CEDIS vs OTIF + Matriz de Cruces Territoriales)
+  7. `🔬 07. Heatmap & Clusters` (`1920×1080`, 15 visuales v2.0 Full-Bleed — Botones Tile `Categoría`/`Tipo Pago` + Mapa de Calor HTML Macro-Región × Categoría + Clustering Ventas × Pagos × Mora en 4 segmentos + Scatter Cobranza vs Ventas + Tabla Maestra 5,000 Clientes)
+  8. `🎯 08. Cuadrante Vendedores` (`1920×1080`, 15 visuales v2.0 Full-Bleed — Botones Tile `Macro-Región`/`Fuerza`/`Año` + Matriz Estratégica 2×2 en HTML Content Verde/Púrpura/Amarillo/Rojo con fotos circulares HD `38px`, barras de progreso y KPIs + Barra Regional + Tabla Ranking 50 Vendedores)
+  9. **5 Páginas Tooltip HD Full-Bleed (`type: Tooltip`):** `tooltip_vendedor`, `tooltip_chofer`, `tooltip_producto`, `tooltip_cliente` (`520×340`) + **`tooltip_resumen_ejecutivo`** (`780×560` — Resumen Ejecutivo Narrativo 360° con Top 5 Clientes, Top 5 Vendedores con foto `28px` y meta, Top 5 Productos, KPIs, negritas, colores semánticos y emojis).
+  - **Skill Global Zero-Frown Creada & Validada:** `tmdl-pbip-strict-validator-jpv` (`C:\Users\User\.gemini\skills\tmdl-pbip-strict-validator-jpv\scripts\validar_tmdl_pbip_global.py` — 12 Reglas Inmutables: cero `///` huérfanos, cero `DataViewMappingError_LocationAndLatLongGroup`, HTML Full-Bleed, `lineageTag` únicos, `FORMAT RD$`, `TableExInteractionManager`). Resultado auditoría: **27 `.tmdl` | 22 tablas | 141 medidas | 13 páginas | 104 visuales → 0 ERRORES**.
+  - **Backups ZIP recientes:** `.backup\PowerBI_Enterprise_360_pre_pag678_20261202_1016.zip` y `.backup\PowerBI_Enterprise_360_checkpoint_20261202_1104.zip` (incluye los últimos ajustes manuales de Juancito en Power BI Desktop sobre Páginas 01–08).
+  - **Regla de Oro para Retomar:** Preservar los ajustes manuales en Power BI Desktop (`page_01` a `page_08`) realizando solo ediciones quirúrgicas y validando siempre con `validar_tmdl_pbip_global.py` (Exit Code 0).
 - **Errores Resueltos:** Frown `TableExInteractionManager (isMeasure)` corregido (`active: true` + `filterConfig` completo en tablas), Tooltips migrados a `type: 'ReportPage'`, gráficos descongestionados con medidas Top 10 y `rowPadding: 7D`.
 
 ---

@@ -1305,7 +1305,7 @@ table _Medidas
 			    "<div style='display:flex;justify-content:space-between;font-size:12px;'><span>Ventas:</span><b>RD$ " & FORMAT(DIVIDE(_v,1000000,0),"#,##0.0") & "M</b></div>" &
 			    "<div style='display:flex;justify-content:space-between;font-size:12px;margin-top:3px;'><span>Meta:</span><b style='color:" & _col & ";'>" & FORMAT(_cp,"0.0%") & "</b></div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 5a94ba7a-c712-43c9-a42b-80fe75943990
 
@@ -1361,7 +1361,7 @@ table _Medidas
 			    "<div style='font-size:24px;font-weight:900;color:#0F172A;line-height:1.1;'>" & FORMAT(_rec,"0.0%") & "</div>" &
 			    "<div style='border-top:1px solid #E2E8F0;padding-top:6px;display:flex;justify-content:space-between;align-items:center;'><span style='font-size:11px;color:#475569;'>Mora: <b>" & FORMAT([% Morosidad Cartera],"0.0%") & "</b></span><span style='background:" & _rb & ";color:" & _rc & ";font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:5px;'>Diff 0.00</span></div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 3639db54-9b6d-4dbc-b4f6-d2c296e5597d
 
@@ -1373,7 +1373,7 @@ table _Medidas
 			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0 16px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-left:6px solid #0284C7;border-radius:8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#0F172A;'>" &
 			  "<div><b>🗺️ INTELIGENCIA GEO-TERRITORIAL RD:</b> Región motor: <b style='color:#1E3A8A;'>" & _topReg & "</b> · Plaza #1: <b>📍 " & _topProv & "</b> · Mejor OTIF: <b style='color:#059669;'>🚛 " & _bestOtif & "</b> · Cobertura sobre <b>" & FORMAT([Provincias Activas],"#,##0") & " provincias</b> y <b>" & FORMAT([Clientes Activos],"#,##0") & " clientes GPS</b>.</div>" &
 			  "<div style='font-size:11.5px;font-weight:800;background:#E0F2FE;color:#0369A1;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>👆 Clic en Mapa/Botones filtra todo · Hover → Briefing 360°</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: fa0c0537-59da-4de5-bbaa-dcd4fd422c77
 
@@ -1443,7 +1443,7 @@ table _Medidas
 			      _regRows &
 			    "</div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: fbe7d2e3-122b-4ba3-a571-577f79a3b5f6
 
@@ -1493,7 +1493,7 @@ table _Medidas
 			    "<div style='font-size:24px;font-weight:900;color:#0F172A;'>" & FORMAT([% Margen],"0.0%") & "</div>" &
 			    "<div style='border-top:1px solid #E2E8F0;padding-top:6px;display:flex;justify-content:space-between;align-items:center;'><span style='font-size:11px;color:#475569;'>Facturas e-CF:</span><span style='background:#EDE9FE;color:#5B21B6;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:5px;'>" & FORMAT([Total Facturas],"#,##0") & "</span></div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 8c339140-cf4c-414b-ad52-c86aa3da6088
 
@@ -1504,7 +1504,7 @@ table _Medidas
 			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0 16px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-left:6px solid #7C3AED;border-radius:8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#0F172A;'>" &
 			  "<div><b>🔬 ANALÍTICA AVANZADA &amp; CLUSTERS:</b> Canal motor: <b style='color:#1E3A8A;'>🏪 " & _topNeg & "</b> · Categoría más caliente: <b style='color:#7C3AED;'>🔥 " & _topCat & "</b> · Cobranza en <b>" & FORMAT([% Recuperacion Cartera],"0.0%") & "</b> con saldo pendiente de <b>RD$ " & FORMAT(DIVIDE([Cartera Pendiente CxC],1000000,0),"#,##0.0") & "M</b>.</div>" &
 			  "<div style='font-size:11.5px;font-weight:800;background:#EDE9FE;color:#5B21B6;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>👆 Usa botones superiores o Scatter para filtrar Heatmap &amp; Clusters</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: b2293601-e60c-4991-bd02-0571a9e813ba
 
@@ -1576,7 +1576,7 @@ table _Medidas
 			    "</table>" &
 			  "</div>" &
 			  "<div style='margin-top:8px;font-size:11px;color:#334155;font-weight:700;flex-shrink:0;'>💡 Cada celda cruza <b>Ventas Netas (RD$ M)</b> + <b>% Margen</b> para identificar focos calientes de alta rentabilidad por territorio.</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 94a30f22-2958-4c55-b4fd-1a90308e266e
 
@@ -1636,7 +1636,7 @@ table _Medidas
 			      "<div style='font-size:11px;color:#5B21B6;font-weight:700;'>🚀 Pago puntual · Cross-selling de combos perecederos</div>" &
 			    "</div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: bad5e4a9-55dc-49d3-9512-d54f15c30a98
 
@@ -1690,7 +1690,7 @@ table _Medidas
 			    "<div style='font-size:24px;font-weight:900;color:#0F172A;'>" & FORMAT(_mgRef,"0.0%") & " <span style='font-size:13px;color:#475569;'>Mg</span></div>" &
 			    "<div style='border-top:1px solid #E2E8F0;padding-top:5px;display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#0369A1;'><span>GPS Presencial:</span><span>" & FORMAT([% Visitas Presenciales GPS],"0.0%") & "</span></div>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: cfc92e60-3205-409d-bf31-1d6500122c66
 
@@ -1701,7 +1701,7 @@ table _Medidas
 			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0 16px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:1.5px solid #CBD5E1;border-left:6px solid #10B981;border-radius:8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#0F172A;'>" &
 			  "<div><b>🎯 COACHING POR CUADRANTES:</b> Eje X = <b>Meta (100%)</b> · Eje Y = <b>Margen Corte (" & FORMAT(_mgRef,"0.0%") & ")</b> · Líder: <b style='color:#047857;'>🏆 " & _star & "</b> · 🟢 Replicar · 🟣 Impulsar volumen · 🟡 Cuidar descuentos · 🔴 Coaching semanal.</div>" &
 			  "<div style='font-size:11.5px;font-weight:800;background:#DCFCE7;color:#065F46;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>👆 Clic en Región, Fuerza o Vendedor filtra el Cuadrante</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 3bda4176-a19e-4809-bb82-f0a1f2f69a08
 
@@ -1855,7 +1855,7 @@ table _Medidas
 			    "</div>" &
 			
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 3f93572e-502c-48f1-92af-204d7db03a03
 
@@ -1960,10 +1960,9 @@ table _Medidas
 			    "<span>🇩🇴 DGII e-CF Activo · Cuadre Ventas=Cobros Diff 0.00</span>" &
 			    "<span>ERP_CRM_CONSUMO_RD_PRO · Storytelling 360°</span>" &
 			  "</div>" &
-			"</div>" 
+			"</div>"
 		displayFolder: 09. Geo-Mapas, Clusters, Cuadrante y Narrativa
 		lineageTag: 605960d4-7e2f-496a-b714-af66ada445e9
-
 
 	column _Dummy
 		dataType: string
