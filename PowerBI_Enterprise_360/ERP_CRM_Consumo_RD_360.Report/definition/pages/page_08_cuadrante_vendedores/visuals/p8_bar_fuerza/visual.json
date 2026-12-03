@@ -3,7 +3,7 @@
   "name": "p8_bar_fuerza",
   "position": {
     "x": 1418,
-    "y": 240,
+    "y": 262,
     "z": 13000,
     "height": 294,
     "width": 490
@@ -19,14 +19,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Dim_Vendedores"
+                      "Entity": "Fact_Ventas"
                     }
                   },
-                  "Property": "Macro_Region"
+                  "Property": "Tipo_Pago"
                 }
               },
-              "queryRef": "Dim_Vendedores.Macro_Region",
-              "nativeQueryRef": "Macro_Region",
+              "queryRef": "Fact_Ventas.Tipo_Pago",
+              "nativeQueryRef": "Tipo_Pago",
               "active": true
             }
           ]
@@ -47,24 +47,27 @@
               "queryRef": "_Medidas.Ventas Netas",
               "nativeQueryRef": "Ventas Netas",
               "active": true
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Meta Comercial"
-                }
-              },
-              "queryRef": "_Medidas.Meta Comercial",
-              "nativeQueryRef": "Meta Comercial",
-              "active": true
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Ventas Netas"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {
@@ -459,7 +462,7 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ReportPage'"
+                  "Value": "'Canvas'"
                 }
               }
             },

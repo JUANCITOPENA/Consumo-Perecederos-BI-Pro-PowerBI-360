@@ -3,10 +3,10 @@
   "name": "p7_tiles_cat",
   "position": {
     "x": 252,
-    "y": 140,
+    "y": 190,
     "z": 9000,
-    "height": 42,
-    "width": 1080
+    "height": 69,
+    "width": 933
   },
   "visual": {
     "visualType": "slicer",

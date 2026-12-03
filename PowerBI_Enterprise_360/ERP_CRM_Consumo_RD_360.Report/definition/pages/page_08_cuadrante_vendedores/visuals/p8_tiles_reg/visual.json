@@ -3,9 +3,9 @@
   "name": "p8_tiles_reg",
   "position": {
     "x": 252,
-    "y": 140,
+    "y": 196,
     "z": 9000,
-    "height": 42,
+    "height": 58,
     "width": 890
   },
   "visual": {

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p8_tiles_fuerza",
   "position": {
-    "x": 1141.1822660098521,
-    "y": 139.65517241379311,
+    "x": 1152,
+    "y": 196,
     "z": 10000,
-    "height": 47.881773399014776,
-    "width": 420.29556650246303
+    "height": 58,
+    "width": 420
   },
   "visual": {
     "visualType": "slicer",

@@ -486,14 +486,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ReportPage'"
+                  "Value": "'Canvas'"
                 }
               }
             },
             "section": {
               "expr": {
                 "Literal": {
-                  "Value": "'tooltip_resumen_ejecutivo'"
+                  "Value": "'tooltip_top10_productos'"
                 }
               }
             }

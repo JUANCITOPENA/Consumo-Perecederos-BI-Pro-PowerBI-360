@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "tooltip_top10_productos",
+  "displayName": "📦 Tooltip Top 10 Productos",
+  "displayOption": "ActualSize",
+  "height": 620,
+  "width": 1020,
+  "visibility": "HiddenInViewMode",
+  "type": "Tooltip"
+}

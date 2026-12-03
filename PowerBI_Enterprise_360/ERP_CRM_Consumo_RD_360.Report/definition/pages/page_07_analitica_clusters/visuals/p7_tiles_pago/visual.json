@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p7_tiles_pago",
   "position": {
-    "x": 1342,
-    "y": 140,
+    "x": 1185,
+    "y": 190,
     "z": 10000,
-    "height": 42,
-    "width": 566
+    "height": 69,
+    "width": 723
   },
   "visual": {
     "visualType": "slicer",

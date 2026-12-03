@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_bar_provincias",
   "position": {
-    "x": 896,
+    "x": 866,
     "y": 220,
     "z": 3000,
     "height": 396,
-    "width": 540
+    "width": 570
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -66,8 +66,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -321,7 +320,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Concentración de mercado sobre 32 demarcaciones RD'"
+                  "Value": "'Pasa el cursor sobre una provincia → Top 10 Productos'"
                 }
               }
             },
@@ -500,14 +499,14 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ReportPage'"
+                  "Value": "'Canvas'"
                 }
               }
             },
             "section": {
               "expr": {
                 "Literal": {
-                  "Value": "'tooltip_resumen_ejecutivo'"
+                  "Value": "'tooltip_top10_productos'"
                 }
               }
             }

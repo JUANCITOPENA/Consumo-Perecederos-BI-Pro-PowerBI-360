@@ -3,9 +3,9 @@
   "name": "p8_tiles_anio",
   "position": {
     "x": 1572,
-    "y": 140,
+    "y": 196,
     "z": 11000,
-    "height": 42,
+    "height": 58,
     "width": 336
   },
   "visual": {

@@ -68,6 +68,16 @@
       "type": "RegisteredResources",
       "items": [
         {
+          "name": "logo_consumo_rd_360_light.png",
+          "path": "logo_consumo_rd_360_light.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_consumo_rd_360.png",
+          "path": "logo_consumo_rd_360.png",
+          "type": "Image"
+        },
+        {
           "name": "portada_fondo_enterprise_rd.jpg",
           "path": "portada_fondo_enterprise_rd.jpg",
           "type": "Image"
@@ -76,16 +86,6 @@
           "name": "Tema_AzulMarino_Enterprise_RD.json",
           "path": "Tema_AzulMarino_Enterprise_RD.json",
           "type": "CustomTheme"
-        },
-        {
-          "name": "logo_consumo_rd_360.png",
-          "path": "logo_consumo_rd_360.png",
-          "type": "Image"
-        },
-        {
-          "name": "logo_consumo_rd_360_light.png",
-          "path": "logo_consumo_rd_360_light.png",
-          "type": "Image"
         }
       ]
     }

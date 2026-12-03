@@ -3,9 +3,9 @@
   "name": "p4_tbl_clientes_ml",
   "position": {
     "x": 896,
-    "y": 634,
+    "y": 630,
     "z": 5000,
-    "height": 430,
+    "height": 434,
     "width": 1008
   },
   "visual": {
@@ -144,8 +144,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

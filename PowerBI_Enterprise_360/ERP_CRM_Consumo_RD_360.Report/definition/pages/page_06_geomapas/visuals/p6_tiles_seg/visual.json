@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p6_tiles_seg",
   "position": {
-    "x": 1222,
-    "y": 140,
+    "x": 994,
+    "y": 199,
     "z": 10000,
-    "height": 42,
-    "width": 686
+    "height": 69,
+    "width": 926
   },
   "visual": {
     "visualType": "slicer",

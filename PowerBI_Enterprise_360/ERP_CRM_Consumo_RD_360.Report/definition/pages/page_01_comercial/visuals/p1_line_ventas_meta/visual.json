@@ -6,7 +6,7 @@
     "y": 220,
     "z": 2000,
     "height": 396,
-    "width": 620
+    "width": 590
   },
   "visual": {
     "visualType": "lineChart",
@@ -45,8 +45,7 @@
                 }
               },
               "queryRef": "_Medidas.Ventas Netas",
-              "nativeQueryRef": "Ventas Netas",
-              "active": true
+              "nativeQueryRef": "Ventas Netas"
             },
             {
               "field": {
@@ -60,8 +59,7 @@
                 }
               },
               "queryRef": "_Medidas.Meta Comercial",
-              "nativeQueryRef": "Meta Comercial",
-              "active": true
+              "nativeQueryRef": "Meta Comercial"
             }
           ]
         }
@@ -97,6 +95,41 @@
               }
             },
             "enableBackground": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableDetailDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "enableValueDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "detailLabelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "leaderLines": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -184,7 +217,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "8.5D"
+                  "Value": "8D"
                 }
               }
             },
@@ -216,6 +249,13 @@
                   }
                 }
               }
+            },
+            "logAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -241,6 +281,19 @@
               "expr": {
                 "Literal": {
                   "Value": "4D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "zoom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -486,7 +539,7 @@
             "type": {
               "expr": {
                 "Literal": {
-                  "Value": "'ReportPage'"
+                  "Value": "'Canvas'"
                 }
               }
             },

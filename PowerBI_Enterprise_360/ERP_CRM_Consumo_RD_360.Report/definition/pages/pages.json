@@ -14,7 +14,8 @@
     "tooltip_chofer",
     "tooltip_producto",
     "tooltip_cliente",
-    "tooltip_resumen_ejecutivo"
+    "tooltip_resumen_ejecutivo",
+    "tooltip_top10_productos"
   ],
   "activePageName": "page_00_portada"
 }
