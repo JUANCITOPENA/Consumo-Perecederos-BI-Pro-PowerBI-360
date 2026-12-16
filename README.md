@@ -200,36 +200,9 @@ erDiagram
 
 ## 📐 Manual Completo de Medidas DAX (153 Medidas)
 
-### 🧭 Guía Paso a Paso: Cómo Entender y Usar las Medidas DAX
-Todas las métricas están centralizadas en la tabla **`_Medidas`** y siguen estándares de ingeniería BI:
-- **Cero valores en blanco (`COALESCE`):** Las medidas base envuelven agregaciones para evitar tarjetas vacías al aplicar filtros estrictos.
-- **Formato Dominicano (`RD$`):** Moneda en Pesos Dominicanos (`RD$ #,##0`) y variaciones porcentuales (`+0.0%` / `pp`).
-- **Inteligencia de Tiempo (`SPLY` / `YoY`):** Comparan automáticamente el período seleccionado contra el mismo período del año anterior usando `Dim_Calendario[Fecha]`.
+> **Total de medidas documentadas:** `153` medidas organizadas en `9` carpetas funcionales, extraídas directamente de `_Medidas.tmdl` con su **explicación funcional, formato y fórmula DAX completa** (100% visibles).
 
-| Paso | Qué quieres analizar | Carpeta en `_Medidas` | Cómo usarla en tus visuales |
-|---|---|---|---|
-| **1** | **Ventas, Costos y Margen** | `01. Ventas y Rentabilidad` | Coloca `Ventas Netas`, `Margen Bruto` y `% Margen` en Tarjetas KPI o gráficos de línea con `Dim_Calendario[Anio_Mes]`. |
-| **2** | **Metas y Quiebre de Pedidos** | `02. Metas, Pedidos y OKRs` | Cruza `Ventas Netas` vs `Meta Comercial` y `% Cumplimiento Pedido-Factura` por `Dim_Vendedores` o `Dim_Supervisores`. |
-| **3** | **Preventa y Validación GPS** | `03. CRM Preventa y GPS` | Usa `% Visitas Presenciales GPS` y `% Efectividad Visitas` en matrices de vendedores para auditar cobertura en calle. |
-| **4** | **Logística, OTIF y Flota** | `04. Logística y Flota GPS` | Evalúa `% OTIF Entregas`, `% Entregas GPS Verificadas` y `% Costo Logístico s/Venta` por `Dim_Choferes` y `Dim_Geografia_RD`. |
-| **5** | **Perecederos (FEFO) y CxC** | `05. Producción, FEFO y CxC` | Monitorea `% Tasa Merma`, `Cartera Pendiente CxC` y `% Morosidad Cartera` con `Dim_Productos[Clasificacion_Perecedero]`. |
-| **6** | **Finanzas, Nómina y ROI** | `06. Finanzas, RRHH, ROI y OKRs` | Combina `EBITDA`, `% Margen EBITDA` y `ROI Marketing` en el tablero financiero y OKRs gerenciales. |
-| **7** | **Pareto 80/20 y Clasificación** | `07. ABC, Pareto, ML y Semáforos` | Agrega `Clase ABC Producto`, `Clase ABC Cliente` y `Cluster ML Cliente` en tablas y gráficos de dispersión. |
-| **8** | **Tarjetas KPI y Badges HTML/SVG** | `08. Visuales HTML y SVG` | Asigna estas medidas al visual **HTML Content** para renderizar KPIs ejecutivos, barras de progreso y narrativas dinámicas. |
-| **9** | **Mapas RD y Cuadrantes** | `09. Geo-Mapas, Clusters, Cuadrante y Narrativa` | Úsalas en mapas coropléticos de las 32 provincias y en la matriz del cuadrante de vendedores. |
-
-### 🛠️ Cómo Crear y Aplicar la Tabla `_Medidas` desde Cero en Power BI Desktop
-1. **Crear el contenedor de medidas:** En la pestaña *Inicio*, haz clic en **Especificar datos**, nombra la tabla `_Medidas` y presiona **Cargar**.
-2. **Agregar las medidas DAX:** Haz clic derecho sobre `_Medidas` → **Nueva medida**, pega la fórmula DAX del manual y asigna su **Formato** (`RD$ #,##0`, `0.0%`, `#,##0`).
-3. **Organizar en Carpetas (`Display Folders`):** Ve a la **Vista de Modelo**, selecciona una o varias medidas y en el panel *Propiedades* → **Carpeta de presentación** escribe el nombre de la carpeta (ej. `01. Ventas y Rentabilidad`).
-4. **Activar ícono oficial de tabla de medidas:** Oculta la columna inicial `Columna1` (clic derecho → *Ocultar en la vista de informe*). Power BI convertirá `_Medidas` automáticamente en una tabla dedicada de medidas en la parte superior del panel *Datos*.
-5. **Aplicar en visuales:** Arrastra las medidas a Tarjetas KPI, Gráficos de Línea/Barras, Matrices o al visual **HTML Content** (para las carpetas `08.` y `09.`).
-
-> 📘 **Ver en página dedicada (100% desplegado):** **[docs/MANUAL_MEDIDAS_DAX.md](docs/MANUAL_MEDIDAS_DAX.md)**  
-> 💡 O haz clic en cualquiera de las **9 carpetas funcionales** aquí abajo para ver cada medida con su **explicación, formato y fórmula DAX completa**:
-
-<details>
-<summary><strong>💰 01. Ventas y Rentabilidad</strong> (18 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 💰 01. Ventas y Rentabilidad (18 medidas)
 
 #### 🔹 `Ventas Netas` • **Formato:** `#,##0`
 - **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Ventas Netas'.
@@ -357,10 +330,7 @@ Ticket Promedio =
 DIVIDE([Ventas Netas], [Total Facturas], 0)
 ```
 
-</details>
-
-<details>
-<summary><strong>🎯 02. Metas, Pedidos y OKRs</strong> (11 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 🎯 02. Metas, Pedidos y OKRs (11 medidas)
 
 #### 🔹 `Meta Comercial` • **Formato:** `#,##0`
 - **Explicación:** Consolida el objetivo comercial o presupuestario definido en Fact_Metas_Comerciales.
@@ -457,10 +427,7 @@ Fill Rate Estricto =
 DIVIDE([Unidades Pedidas] - [Unidades Quiebre], [Unidades Pedidas], 0)
 ```
 
-</details>
-
-<details>
-<summary><strong>🛰️ 03. CRM Preventa y GPS</strong> (11 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 🛰️ 03. CRM Preventa y GPS (11 medidas)
 
 #### 🔹 `Total Visitas` • **Formato:** `#,##0`
 - **Explicación:** Métrica analítica de la carpeta '03. CRM Preventa y GPS' para soporte de decisiones ejecutivas.
@@ -539,10 +506,7 @@ Ventas por Visita =
 DIVIDE([Ventas Netas], [Total Visitas], 0)
 ```
 
-</details>
-
-<details>
-<summary><strong>🚛 04. Logística y Flota GPS</strong> (14 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 🚛 04. Logística y Flota GPS (14 medidas)
 
 #### 🔹 `Total Despachos` • **Formato:** `#,##0`
 - **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
@@ -642,10 +606,7 @@ Peso Despachado Ton =
 DIVIDE(COALESCE(SUM(Fact_Entregas_Logistica[Peso_Despachado_Kg]), 0), 1000, 0)
 ```
 
-</details>
-
-<details>
-<summary><strong>🏭 05. Producción, FEFO y CxC</strong> (21 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 🏭 05. Producción, FEFO y CxC (21 medidas)
 
 #### 🔹 `Unidades Planificadas Prod` • **Formato:** `#,##0`
 - **Explicación:** Métrica de cumplimiento y costos de órdenes de producción en planta.
@@ -794,10 +755,7 @@ Documentos CxC Periodo =
 COALESCE(COUNTROWS(Fact_Gestion_Cobros), 0)
 ```
 
-</details>
-
-<details>
-<summary><strong>🧠 06. Finanzas, RRHH, ROI y OKRs</strong> (18 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 🧠 06. Finanzas, RRHH, ROI y OKRs (18 medidas)
 
 #### 🔹 `Costo Nomina Empresa` • **Formato:** `#,##0`
 - **Explicación:** Indicador de costos laborales, nómina y estructura de Recursos Humanos (TSS/AFP/SFS).
@@ -929,10 +887,7 @@ VAR _okr4 = MIN(1.15, DIVIDE(0.05, MAX(0.01, [% Tasa Merma]), 0))
 RETURN (_okr1 * 0.35 + _okr2 * 0.25 + _okr3 * 0.20 + _okr4 * 0.20)
 ```
 
-</details>
-
-<details>
-<summary><strong>📊 07. ABC, Pareto, ML y Semáforos</strong> (15 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 📊 07. ABC, Pareto, ML y Semáforos (15 medidas)
 
 #### 🔹 `% Acumulado Pareto Producto` • **Formato:** `0.0%`
 - **Explicación:** Clasificación ABC / Pareto 80-20 para priorizar productos, clientes o vendedores de mayor impacto.
@@ -1186,10 +1141,7 @@ VAR _rk = RANKX(ALLSELECTED(Dim_Choferes[Chofer]), [% OTIF Entregas], , DESC, De
 RETURN IF(_rk <= 10 && [Total Despachos] > 0, [% OTIF Entregas], BLANK())
 ```
 
-</details>
-
-<details>
-<summary><strong>🎨 08. Visuales HTML y SVG</strong> (19 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 🎨 08. Visuales HTML y SVG (19 medidas)
 
 #### 🔹 `HTML_KPI_Comercial_1x6`
 - **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
@@ -2105,10 +2057,7 @@ RETURN
 "</div>"
 ```
 
-</details>
-
-<details>
-<summary><strong>🗺️ 09. Geo-Mapas, Clusters, Cuadrante y Narrativa</strong> (26 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
+### 🗺️ 09. Geo-Mapas, Clusters, Cuadrante y Narrativa (26 medidas)
 
 #### 🔹 `Provincias Activas` • **Formato:** `#,##0`
 - **Explicación:** Conteo único (sin duplicados) de 'Provincias Activas' activos bajo los filtros seleccionados.
@@ -3227,9 +3176,32 @@ RETURN
 "</div>"
 ```
 
-</details>
+---
 
+### 🧭 Guía Paso a Paso: Cómo Entender y Usar las Medidas DAX
+Todas las métricas están centralizadas en la tabla **`_Medidas`** y siguen estándares de ingeniería BI:
+- **Cero valores en blanco (`COALESCE`):** Las medidas base envuelven agregaciones para evitar tarjetas vacías al aplicar filtros estrictos.
+- **Formato Dominicano (`RD$`):** Moneda en Pesos Dominicanos (`RD$ #,##0`) y variaciones porcentuales (`+0.0%` / `pp`).
+- **Inteligencia de Tiempo (`SPLY` / `YoY`):** Comparan automáticamente el período seleccionado contra el mismo período del año anterior usando `Dim_Calendario[Fecha]`.
 
+| Paso | Qué quieres analizar | Carpeta en `_Medidas` | Cómo usarla en tus visuales |
+|---|---|---|---|
+| **1** | **Ventas, Costos y Margen** | `01. Ventas y Rentabilidad` | Coloca `Ventas Netas`, `Margen Bruto` y `% Margen` en Tarjetas KPI o gráficos de línea con `Dim_Calendario[Anio_Mes]`. |
+| **2** | **Metas y Quiebre de Pedidos** | `02. Metas, Pedidos y OKRs` | Cruza `Ventas Netas` vs `Meta Comercial` y `% Cumplimiento Pedido-Factura` por `Dim_Vendedores` o `Dim_Supervisores`. |
+| **3** | **Preventa y Validación GPS** | `03. CRM Preventa y GPS` | Usa `% Visitas Presenciales GPS` y `% Efectividad Visitas` en matrices de vendedores para auditar cobertura en calle. |
+| **4** | **Logística, OTIF y Flota** | `04. Logística y Flota GPS` | Evalúa `% OTIF Entregas`, `% Entregas GPS Verificadas` y `% Costo Logístico s/Venta` por `Dim_Choferes` y `Dim_Geografia_RD`. |
+| **5** | **Perecederos (FEFO) y CxC** | `05. Producción, FEFO y CxC` | Monitorea `% Tasa Merma`, `Cartera Pendiente CxC` y `% Morosidad Cartera` con `Dim_Productos[Clasificacion_Perecedero]`. |
+| **6** | **Finanzas, Nómina y ROI** | `06. Finanzas, RRHH, ROI y OKRs` | Combina `EBITDA`, `% Margen EBITDA` y `ROI Marketing` en el tablero financiero y OKRs gerenciales. |
+| **7** | **Pareto 80/20 y Clasificación** | `07. ABC, Pareto, ML y Semáforos` | Agrega `Clase ABC Producto`, `Clase ABC Cliente` y `Cluster ML Cliente` en tablas y gráficos de dispersión. |
+| **8** | **Tarjetas KPI y Badges HTML/SVG** | `08. Visuales HTML y SVG` | Asigna estas medidas al visual **HTML Content** para renderizar KPIs ejecutivos, barras de progreso y narrativas dinámicas. |
+| **9** | **Mapas RD y Cuadrantes** | `09. Geo-Mapas, Clusters, Cuadrante y Narrativa` | Úsalas en mapas coropléticos de las 32 provincias y en la matriz del cuadrante de vendedores. |
+
+### 🛠️ Cómo Crear y Aplicar la Tabla `_Medidas` desde Cero en Power BI Desktop
+1. **Crear el contenedor de medidas:** En la pestaña *Inicio*, haz clic en **Especificar datos**, nombra la tabla `_Medidas` y presiona **Cargar**.
+2. **Agregar las medidas DAX:** Haz clic derecho sobre `_Medidas` → **Nueva medida**, pega la fórmula DAX del manual y asigna su **Formato** (`RD$ #,##0`, `0.0%`, `#,##0`).
+3. **Organizar en Carpetas (`Display Folders`):** Ve a la **Vista de Modelo**, selecciona una o varias medidas y en el panel *Propiedades* → **Carpeta de presentación** escribe el nombre de la carpeta (ej. `01. Ventas y Rentabilidad`).
+4. **Activar ícono oficial de tabla de medidas:** Oculta la columna inicial `Columna1` (clic derecho → *Ocultar en la vista de informe*). Power BI convertirá `_Medidas` automáticamente en una tabla dedicada de medidas en la parte superior del panel *Datos*.
+5. **Aplicar en visuales:** Arrastra las medidas a Tarjetas KPI, Gráficos de Línea/Barras, Matrices o al visual **HTML Content** (para las carpetas `08.` y `09.`).
 ---
 
 ## 📁 Estructura del Repositorio
