@@ -77,9 +77,6 @@ flowchart LR
 |---|---|
 | 📐 **[Manual Completo de Medidas DAX (153 Medidas)](docs/MANUAL_MEDIDAS_DAX.md)** | Fórmulas DAX documentadas por carpeta funcional (`01` a `09`), formatos y lógica de negocio. |
 | 🕸️ **[Arquitectura y Matriz de Relaciones (40 Relaciones)](docs/ARQUITECTURA_Y_RELACIONES.md)** | Diagrama Mermaid ER del Esquema en Estrella y tabla completa de relaciones TMDL. |
-| 📖 **[Diccionario y Auditoría Enterprise RD](docs/DICCIONARIO_Y_AUDITORIA_ENTERPRISE_RD.md)** | Definición de tablas, granularidad y reglas de negocio del dominio comercial RD. |
-| ⭐ **[Mapeo y Auditoría del Modelo Estrella](docs/MAPEO_Y_AUDITORIA_MODELO_ESTRELLA.md)** | Trazabilidad entre origen transaccional, SQL Server y Modelo Semántico. |
-| 🗺️ **[Plan Maestro ERP/CRM BI RD](docs/PLAN_MAESTRO_ERP_CRM_BI_RD.md)** | Alcance funcional, módulos cubiertos y estándares de diseño. |
 | 🗄️ **[Diagrama ER SQL Server](sql_server/DIAGRAMA_ER_ERP_CRM_CONSUMO_RD_PRO.md)** | Modelo entidad-relación físico en SQL Server. |
 
 ---
@@ -132,7 +129,7 @@ Consumo_Perecederos_BI_Pro/
 │   ├── assets/                                   # Logos y recursos visuales HD
 │   └── maps/                                     # GeoJSON / TopoJSON de República Dominicana
 ├── sql_server/                                   # Scripts SQL (DDL, FK, Vistas Analíticas y QA)
-├── docs/                                         # Manual DAX, Relaciones, Diccionario y Capturas HD
+├── docs/                                         # Manual DAX, Relaciones y Capturas HD
 └── README.md                                     # Documentación principal
 ```
 
