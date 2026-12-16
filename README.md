@@ -105,17 +105,13 @@ El modelo centraliza todas las métricas en la tabla `_Medidas` organizadas en 9
 
 ---
 
-## 📸 Galería de Capturas del Reporte
+## 📸 Galería Visual del Proyecto
 
-> 💡 *Espacio preparado para las capturas HD del dashboard. Consulta [docs/screenshots/README.md](docs/screenshots/README.md) para agregar los PNGs exportados desde Power BI Desktop.*
-
-| Vista Ejecutiva | Supply Chain & CxC |
+| Portada Ejecutiva (Power BI) | Modelo Semántico (22 Tablas • 40 Rel.) |
 |---|---|
-| ![Ejecutivo & Ventas](docs/screenshots/01_ejecutivo_ventas.png) | ![Supply Chain & CxC](docs/screenshots/03_supply_chain_cxc.png) |
+| ![Portada Ejecutiva](docs/screenshots/00_portada.jpg) | ![Modelo Semántico Power BI](docs/screenshots/modelo_estrella_relaciones.jpg) |
 
-| Geo-Mapas & Cruces RD | Cuadrante de Vendedores |
-|---|---|
-| ![Geo-Mapas RD](docs/screenshots/06_geomapas_cruces.png) | ![Cuadrante Vendedores](docs/screenshots/08_cuadrante_vendedores.png) |
+> 💡 *¿Quieres explorar las 15 vistas interactivas (9 páginas ejecutivas + 6 tooltips HD)? Abre `PowerBI_Enterprise_360/ERP_CRM_Consumo_RD_360.pbip` en Power BI Desktop. Para agregar más capturas a esta galería, consulta [docs/screenshots/README.md](docs/screenshots/README.md).*
 
 ---
 
