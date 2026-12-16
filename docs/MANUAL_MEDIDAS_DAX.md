@@ -1029,6 +1029,10 @@ RETURN
 "</div></div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_KPI_Comercial_1x6`):**
+
+![HTML_KPI_Comercial_1x6](screenshots/html_visuals/html_kpi_comercial_1x6.png)
+
 #### 🔹 `HTML_KPI_CRM_Logistica_1x6`
 - **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
@@ -1097,6 +1101,10 @@ RETURN
 "</div></div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_KPI_CRM_Logistica_1x6`):**
+
+![HTML_KPI_CRM_Logistica_1x6](screenshots/html_visuals/html_kpi_crm_logistica_1x6.png)
+
 #### 🔹 `HTML_KPI_Supply_CxC_1x6`
 - **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
@@ -1162,6 +1170,10 @@ RETURN
 "</div></div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_KPI_Supply_CxC_1x6`):**
+
+![HTML_KPI_Supply_CxC_1x6](screenshots/html_visuals/html_kpi_supply_cxc_1x6.png)
+
 #### 🔹 `HTML_KPI_Finanzas_ML_1x6`
 - **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
@@ -1222,6 +1234,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_KPI_Finanzas_ML_1x6`):**
+
+![HTML_KPI_Finanzas_ML_1x6](screenshots/html_visuals/html_kpi_finanzas_ml_1x6.png)
+
 #### 🔹 `HTML_Insight_Comercial`
 - **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
@@ -1239,6 +1255,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_Insight_Comercial`):**
+
+![HTML_Insight_Comercial](screenshots/html_visuals/html_insight_comercial.png)
+
 #### 🔹 `HTML_Insight_CRM_Logistica`
 - **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
@@ -1253,6 +1273,10 @@ RETURN
   "<div style='font-size:11px;font-weight:700;color:#065F46;white-space:nowrap;margin-left:10px;'>🚛 82 Vehículos Activos</div>" &
 "</div>"
 ```
+
+**🖼️ Vista previa real en Power BI (`HTML_Insight_CRM_Logistica`):**
+
+![HTML_Insight_CRM_Logistica](screenshots/html_visuals/html_insight_crm_logistica.png)
 
 #### 🔹 `HTML_Insight_Supply_CxC`
 - **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
@@ -1269,6 +1293,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_Insight_Supply_CxC`):**
+
+![HTML_Insight_Supply_CxC](screenshots/html_visuals/html_insight_supply_cxc.png)
+
 #### 🔹 `HTML_Insight_Finanzas_ML`
 - **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
@@ -1281,6 +1309,10 @@ RETURN
   "<div style='font-size:11.5px;font-weight:800;background:#EDE9FE;color:#5B21B6;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>🤖 K-Means · Pareto 80/20 · P&amp;L</div>" &
 "</div>"
 ```
+
+**🖼️ Vista previa real en Power BI (`HTML_Insight_Finanzas_ML`):**
+
+![HTML_Insight_Finanzas_ML](screenshots/html_visuals/html_insight_finanzas_ml.png)
 
 #### 🔹 `HTML_ML_Cluster_Pareto_SVG`
 - **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
@@ -1688,6 +1720,10 @@ HTML_Sidebar_Brand =
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_Sidebar_Brand`):**
+
+![HTML_Sidebar_Brand](screenshots/html_visuals/html_sidebar_brand.png)
+
 #### 🔹 `HTML_Portada_Hero_KPIs`
 - **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
@@ -1731,6 +1767,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_Portada_Hero_KPIs`):**
+
+![HTML_Portada_Hero_KPIs](screenshots/html_visuals/html_portada_hero_kpis.png)
+
 #### 🔹 `HTML_Portada_Footer`
 - **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
@@ -1740,6 +1780,10 @@ HTML_Portada_Footer =
   "<div style='background:#1D4ED8;color:#FFFFFF;font-size:12px;font-weight:900;padding:5px 12px;border-radius:6px;white-space:nowrap;'>👆 Haz Ctrl+Clic en cualquier módulo para ingresar →</div>" &
 "</div>"
 ```
+
+**🖼️ Vista previa real en Power BI (`HTML_Portada_Footer`):**
+
+![HTML_Portada_Footer](screenshots/html_visuals/html_portada_footer.png)
 
 #### 🔹 `HTML_Tooltip_Top10_Productos`
 - **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
@@ -1950,6 +1994,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_Sidebar_Tooltip_Card`):**
+
+![HTML_Sidebar_Tooltip_Card](screenshots/html_visuals/html_sidebar_tooltip_card.png)
+
 #### 🔹 `HTML_KPI_GeoMapas_1x6`
 - **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
@@ -2008,6 +2056,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_KPI_GeoMapas_1x6`):**
+
+![HTML_KPI_GeoMapas_1x6](screenshots/html_visuals/html_kpi_geomapas_1x6.png)
+
 #### 🔹 `HTML_Insight_GeoMapas`
 - **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
@@ -2021,6 +2073,10 @@ RETURN
   "<div style='font-size:11.5px;font-weight:800;background:#E0F2FE;color:#0369A1;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>👆 Clic en Mapa/Botones filtra todo · Hover → Briefing 360°</div>" &
 "</div>"
 ```
+
+**🖼️ Vista previa real en Power BI (`HTML_Insight_GeoMapas`):**
+
+![HTML_Insight_GeoMapas](screenshots/html_visuals/html_insight_geomapas.png)
 
 #### 🔹 `HTML_KPI_Analitica_Avanzada_1x6`
 - **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
@@ -2074,6 +2130,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_KPI_Analitica_Avanzada_1x6`):**
+
+![HTML_KPI_Analitica_Avanzada_1x6](screenshots/html_visuals/html_kpi_analitica_1x6.png)
+
 #### 🔹 `HTML_Insight_Analitica_Clusters`
 - **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
@@ -2086,6 +2146,10 @@ RETURN
   "<div style='font-size:11.5px;font-weight:800;background:#EDE9FE;color:#5B21B6;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>👆 Usa botones superiores o Scatter para filtrar Heatmap &amp; Clusters</div>" &
 "</div>"
 ```
+
+**🖼️ Vista previa real en Power BI (`HTML_Insight_Analitica_Clusters`):**
+
+![HTML_Insight_Analitica_Clusters](screenshots/html_visuals/html_insight_analitica.png)
 
 #### 🔹 `HTML_Heatmap_Region_Categoria`
 - **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
@@ -2275,6 +2339,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_KPI_Cuadrante_Vendedores_1x6`):**
+
+![HTML_KPI_Cuadrante_Vendedores_1x6](screenshots/html_visuals/html_kpi_cuadrante_1x6.png)
+
 #### 🔹 `HTML_Insight_Cuadrante_Vendedores`
 - **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
@@ -2287,6 +2355,10 @@ RETURN
   "<div style='font-size:11.5px;font-weight:800;background:#DCFCE7;color:#065F46;padding:4px 10px;border-radius:6px;white-space:nowrap;margin-left:12px;'>👆 Clic en Región, Fuerza o Vendedor filtra el Cuadrante</div>" &
 "</div>"
 ```
+
+**🖼️ Vista previa real en Power BI (`HTML_Insight_Cuadrante_Vendedores`):**
+
+![HTML_Insight_Cuadrante_Vendedores](screenshots/html_visuals/html_insight_cuadrante.png)
 
 #### 🔹 `HTML_Cuadrante_Vendedores_4Partes`
 - **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
@@ -2789,6 +2861,10 @@ RETURN
 "</div>"
 ```
 
+**🖼️ Vista previa real en Power BI (`HTML_Mapa_RD_Top1_Ventas_vs_Meta`):**
+
+![HTML_Mapa_RD_Top1_Ventas_vs_Meta](screenshots/html_visuals/html_mapa_rd_ventas_meta.png)
+
 #### 🔹 `Chofer Top 1 Provincia`
 - **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
 ```dax
@@ -2978,3 +3054,7 @@ RETURN
   "</div>" &
 "</div>"
 ```
+
+**🖼️ Vista previa real en Power BI (`HTML_Mapa_RD_Choferes_Logistica`):**
+
+![HTML_Mapa_RD_Choferes_Logistica](screenshots/html_visuals/html_mapa_rd_choferes.png)
