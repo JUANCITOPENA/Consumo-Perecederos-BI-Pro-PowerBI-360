@@ -218,7 +218,16 @@ Todas las métricas están centralizadas en la tabla **`_Medidas`** y siguen est
 | **8** | **Tarjetas KPI y Badges HTML/SVG** | `08. Visuales HTML y SVG` | Asigna estas medidas al visual **HTML Content** para renderizar KPIs ejecutivos, barras de progreso y narrativas dinámicas. |
 | **9** | **Mapas RD y Cuadrantes** | `09. Geo-Mapas, Clusters, Cuadrante y Narrativa` | Úsalas en mapas coropléticos de las 32 provincias y en la matriz del cuadrante de vendedores. |
 
-> 💡 Haz clic en cualquiera de las **9 carpetas funcionales** para desplegar todas sus medidas DAX, formatos y fórmulas completas extraídas directamente de `_Medidas.tmdl`.
+> 📘 **¿Prefieres ver las 153 medidas DAX completas en una página dedicada (100% desplegadas)?** Abre el **[Manual Completo de Medidas DAX (docs/MANUAL_MEDIDAS_DAX.md)](docs/MANUAL_MEDIDAS_DAX.md)**.
+
+### 🛠️ Cómo Crear y Aplicar la Tabla `_Medidas` desde Cero en Power BI Desktop
+1. **Crear el contenedor de medidas:** En la pestaña *Inicio*, haz clic en **Especificar datos**, nombra la tabla `_Medidas` y presiona **Cargar**.
+2. **Agregar las medidas DAX:** Haz clic derecho sobre `_Medidas` → **Nueva medida**, pega la fórmula DAX del manual y asigna su **Formato** (`RD$ #,##0`, `0.0%`, `#,##0`).
+3. **Organizar en Carpetas (`Display Folders`):** Ve a la **Vista de Modelo**, selecciona una o varias medidas y en el panel *Propiedades* → **Carpeta de presentación** escribe el nombre de la carpeta (ej. `01. Ventas y Rentabilidad`).
+4. **Activar ícono oficial de tabla de medidas:** Oculta la columna inicial `Columna1` (clic derecho → *Ocultar en la vista de informe*). Power BI convertirá `_Medidas` automáticamente en una tabla dedicada de medidas en la parte superior del panel *Datos*.
+5. **Aplicar en visuales:** Arrastra las medidas a Tarjetas KPI, Gráficos de Línea/Barras, Matrices o al visual **HTML Content** (para las carpetas `08.` y `09.`).
+
+> 💡 Haz clic en cualquiera de las **9 carpetas funcionales** aquí abajo para desplegar todas sus medidas DAX directamente en este README:
 
 <details>
 <summary><strong>💰 01. Ventas y Rentabilidad</strong> (18 medidas DAX)</summary>
