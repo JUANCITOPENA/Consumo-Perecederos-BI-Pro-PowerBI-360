@@ -5,6 +5,12 @@
 
 ---
 
+## 🖼️ Vista del Modelo en Power BI Desktop
+
+![Diagrama del Modelo Semántico en Power BI](screenshots/modelo_estrella_relaciones.jpg)
+
+---
+
 ## 🗺️ Diagrama de Relaciones (Mermaid ER)
 
 ```mermaid

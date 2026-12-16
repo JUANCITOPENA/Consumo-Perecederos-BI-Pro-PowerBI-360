@@ -14,7 +14,7 @@
 
 <br />
 
-<img src="PowerBI_Enterprise_360/assets/portada_fondo_enterprise_rd.png" alt="Portada ERP/CRM Consumo RD 360°" width="100%" />
+<img src="docs/screenshots/00_portada.jpg" alt="Portada Dashboard Power BI — ERP/CRM Consumo RD 360°" width="100%" />
 
 </div>
 
@@ -42,6 +42,16 @@ flowchart LR
     C --> D
     D --> E["📊 Reporte Power BI PBIR<br/>(9 Páginas + 6 Tooltips HD)"]
 ```
+
+---
+
+## 🕸️ Modelo Semántico en Power BI (22 Tablas • 40 Relaciones)
+
+<p align="center">
+  <img src="docs/screenshots/modelo_estrella_relaciones.jpg" alt="Diagrama del Modelo Semántico en Power BI — Esquema en Estrella" width="100%" />
+</p>
+
+> 👉 Ver el diagrama Mermaid y la matriz completa de las 40 relaciones TMDL en **[docs/ARQUITECTURA_Y_RELACIONES.md](docs/ARQUITECTURA_Y_RELACIONES.md)**.
 
 ---
 
