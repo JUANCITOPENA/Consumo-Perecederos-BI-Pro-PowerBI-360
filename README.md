@@ -170,14 +170,41 @@ python scripts/generar_modelo_estrella_pro.py
 
 ---
 
-## 👤 Autor
+## 👨‍💻 Autor & Arquitectura Oficial
 
-**Ing. Juancito Peña Vizcaíno**  
-*Arquitecto Digital • Business Intelligence, Data Engineering & Enterprise Solutions*  
-República Dominicana 🇩🇴
+<table>
+  <tr>
+    <td align="center" width="160">
+      <img src="https://avatars.githubusercontent.com/u/38921558?v=4" width="120" alt="Ing. Juancito Peña Vizcaíno" /><br />
+      <strong>Ing. Juancito Peña Vizcaíno</strong><br />
+      <sub>República Dominicana 🇩🇴</sub>
+    </td>
+    <td>
+      <p>
+        <img src="https://img.shields.io/badge/Data%20Analyst-000000?style=flat-square" alt="Data Analyst" />
+        <img src="https://img.shields.io/badge/Full%20Stack%20Dev-DA291C?style=flat-square" alt="Full Stack Dev" />
+        <img src="https://img.shields.io/badge/AI%20%26%20API%20Expert-0D6EFD?style=flat-square" alt="AI & API Expert" />
+        <img src="https://img.shields.io/badge/L%C3%ADder%20I%2BD%2Bi-FFC107?style=flat-square&logoColor=black" alt="Líder I+D+i" />
+      </p>
+      <p>
+        <strong>Ingeniero en Sistemas y Computación</strong> con Postgrado en <strong>Ingeniería de Software</strong> y Maestría en <strong>Sistemas Mención Gerencial</strong> (<em>Universidad Dominicana O&amp;M</em>). Con más de <strong>15 años de trayectoria</strong>, transformo problemas de alta complejidad en soluciones escalables. Centrado en <strong>I+D+i (Investigación, Desarrollo e Innovación)</strong>, arquitecturas de <strong>IA Generativa (RAG / LLMs)</strong>, agentes autónomos con bases de datos y orquestación de APIs empresariales.
+      </p>
+      <p>
+        🔬 <strong>Mi motor es el aprendizaje a través de los retos:</strong> me apasionan los <em>casos de uso reales</em>, las <strong>pruebas técnicas rigurosas</strong> y el diseño de soluciones directas a problemas de ingeniería. 🎓 Como <strong>docente universitario</strong> y creador del canal educativo <strong>@JuancitoDevV</strong>, comparto conocimiento práctico mediante proyectos de código abierto. 🚀
+      </p>
+      <p>
+        <a href="https://www.linkedin.com/in/juancitope%C3%B1a/" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+        <a href="https://www.youtube.com/@JuancitoDevV" target="_blank"><img src="https://img.shields.io/badge/YouTube-@JuancitoDevV-DC2626?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" /></a>
+        <a href="https://github.com/JUANCITOPENA" target="_blank"><img src="https://img.shields.io/badge/GitHub-JUANCITOPENA-000000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+        <a href="https://twitter.com/JuancitoPenaV" target="_blank"><img src="https://img.shields.io/badge/X-@JuancitoPenaV-000000?style=for-the-badge&logo=x&logoColor=white" alt="X" /></a>
+        <a href="mailto:juancito.pena@gmail.com"><img src="https://img.shields.io/badge/Email-juancito.pena%40gmail.com-0D6EFD?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+      </p>
+    </td>
+  </tr>
+</table>
 
 ---
 
 <div align="center">
-  <sub>Construido con estándares de Arquitectura Kimball, TMDL Estricto y Diseño Ejecutivo WCAG AAA.</sub>
+  <sub>© 2026 <strong>Ing. Juancito Peña Vizcaíno (@JuancitoDevV)</strong> • Construido con estándares de Arquitectura Kimball, TMDL Estricto y Diseño Ejecutivo WCAG AAA.</sub>
 </div>
