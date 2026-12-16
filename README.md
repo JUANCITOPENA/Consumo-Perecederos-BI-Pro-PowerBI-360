@@ -218,8 +218,6 @@ Todas las métricas están centralizadas en la tabla **`_Medidas`** y siguen est
 | **8** | **Tarjetas KPI y Badges HTML/SVG** | `08. Visuales HTML y SVG` | Asigna estas medidas al visual **HTML Content** para renderizar KPIs ejecutivos, barras de progreso y narrativas dinámicas. |
 | **9** | **Mapas RD y Cuadrantes** | `09. Geo-Mapas, Clusters, Cuadrante y Narrativa` | Úsalas en mapas coropléticos de las 32 provincias y en la matriz del cuadrante de vendedores. |
 
-> 📘 **¿Prefieres ver las 153 medidas DAX completas en una página dedicada (100% desplegadas)?** Abre el **[Manual Completo de Medidas DAX (docs/MANUAL_MEDIDAS_DAX.md)](docs/MANUAL_MEDIDAS_DAX.md)**.
-
 ### 🛠️ Cómo Crear y Aplicar la Tabla `_Medidas` desde Cero en Power BI Desktop
 1. **Crear el contenedor de medidas:** En la pestaña *Inicio*, haz clic en **Especificar datos**, nombra la tabla `_Medidas` y presiona **Cargar**.
 2. **Agregar las medidas DAX:** Haz clic derecho sobre `_Medidas` → **Nueva medida**, pega la fórmula DAX del manual y asigna su **Formato** (`RD$ #,##0`, `0.0%`, `#,##0`).
@@ -227,114 +225,133 @@ Todas las métricas están centralizadas en la tabla **`_Medidas`** y siguen est
 4. **Activar ícono oficial de tabla de medidas:** Oculta la columna inicial `Columna1` (clic derecho → *Ocultar en la vista de informe*). Power BI convertirá `_Medidas` automáticamente en una tabla dedicada de medidas en la parte superior del panel *Datos*.
 5. **Aplicar en visuales:** Arrastra las medidas a Tarjetas KPI, Gráficos de Línea/Barras, Matrices o al visual **HTML Content** (para las carpetas `08.` y `09.`).
 
-> 💡 Haz clic en cualquiera de las **9 carpetas funcionales** aquí abajo para desplegar todas sus medidas DAX directamente en este README:
+> 📘 **Ver en página dedicada (100% desplegado):** **[docs/MANUAL_MEDIDAS_DAX.md](docs/MANUAL_MEDIDAS_DAX.md)**  
+> 💡 O haz clic en cualquiera de las **9 carpetas funcionales** aquí abajo para ver cada medida con su **explicación, formato y fórmula DAX completa**:
 
 <details>
-<summary><strong>💰 01. Ventas y Rentabilidad</strong> (18 medidas DAX)</summary>
+<summary><strong>💰 01. Ventas y Rentabilidad</strong> (18 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `Ventas Netas` — *Formato:* `#,##0`
+#### 🔹 `Ventas Netas` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Ventas Netas'.
 ```dax
 Ventas Netas =
 COALESCE(SUM(Fact_Ventas[Subtotal_Neto]), 0)
 ```
 
-#### 🔹 `Ventas Netas SPLY` — *Formato:* `#,##0`
+#### 🔹 `Ventas Netas SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Ventas Netas' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Ventas Netas SPLY =
 COALESCE(CALCULATE([Ventas Netas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Var % Ventas YoY` — *Formato:* `+0.0%;-0.0%;0.0%`
+#### 🔹 `Var % Ventas YoY` • **Formato:** `+0.0%;-0.0%;0.0%`
+- **Explicación:** Mide la variación interanual o brecha comparativa de 'Var % Ventas YoY' frente al período anterior o meta.
 ```dax
 Var % Ventas YoY =
 DIVIDE([Ventas Netas] - [Ventas Netas SPLY], [Ventas Netas SPLY], 0)
 ```
 
-#### 🔹 `Total Facturado c/ITBIS` — *Formato:* `#,##0`
+#### 🔹 `Total Facturado c/ITBIS` • **Formato:** `#,##0`
+- **Explicación:** Control del embudo comercial entre cantidades pedidas, facturadas y brechas de cumplimiento.
 ```dax
 Total Facturado c/ITBIS =
 COALESCE(SUM(Fact_Ventas[Total_Neto]), 0)
 ```
 
-#### 🔹 `ITBIS Recaudado` — *Formato:* `#,##0`
+#### 🔹 `ITBIS Recaudado` • **Formato:** `#,##0`
+- **Explicación:** Métrica fiscal alineada a la normativa DGII de República Dominicana (ITBIS / e-CF).
 ```dax
 ITBIS Recaudado =
 COALESCE(SUM(Fact_Ventas[ITBIS_Neto]), 0)
 ```
 
-#### 🔹 `Descuentos Comerciales` — *Formato:* `#,##0`
+#### 🔹 `Descuentos Comerciales` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Descuentos Comerciales'.
 ```dax
 Descuentos Comerciales =
 COALESCE(SUM(Fact_Ventas[Descuento_Monto]), 0)
 ```
 
-#### 🔹 `Costo Ventas` — *Formato:* `#,##0`
+#### 🔹 `Costo Ventas` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Costo Ventas'.
 ```dax
 Costo Ventas =
 COALESCE(SUM(Fact_Ventas[Costo_Neto]), 0)
 ```
 
-#### 🔹 `Costo Ventas SPLY` — *Formato:* `#,##0`
+#### 🔹 `Costo Ventas SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Costo Ventas' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Costo Ventas SPLY =
 COALESCE(CALCULATE([Costo Ventas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Var % Costos YoY` — *Formato:* `+0.0%;-0.0%;0.0%`
+#### 🔹 `Var % Costos YoY` • **Formato:** `+0.0%;-0.0%;0.0%`
+- **Explicación:** Mide la variación interanual o brecha comparativa de 'Var % Costos YoY' frente al período anterior o meta.
 ```dax
 Var % Costos YoY =
 DIVIDE([Costo Ventas] - [Costo Ventas SPLY], [Costo Ventas SPLY], 0)
 ```
 
-#### 🔹 `Margen Bruto` — *Formato:* `#,##0`
+#### 🔹 `Margen Bruto` • **Formato:** `#,##0`
+- **Explicación:** Utilidad bruta o contribución generada tras descontar el costo de ventas.
 ```dax
 Margen Bruto =
 COALESCE(SUM(Fact_Ventas[Margen_Neto]), 0)
 ```
 
-#### 🔹 `Margen Bruto SPLY` — *Formato:* `#,##0`
+#### 🔹 `Margen Bruto SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Margen Bruto' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Margen Bruto SPLY =
 COALESCE(CALCULATE([Margen Bruto], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Var % Margen YoY` — *Formato:* `+0.0%;-0.0%;0.0%`
+#### 🔹 `Var % Margen YoY` • **Formato:** `+0.0%;-0.0%;0.0%`
+- **Explicación:** Mide la variación interanual o brecha comparativa de 'Var % Margen YoY' frente al período anterior o meta.
 ```dax
 Var % Margen YoY =
 DIVIDE([Margen Bruto] - [Margen Bruto SPLY], [Margen Bruto SPLY], 0)
 ```
 
-#### 🔹 `% Margen` — *Formato:* `0.0%`
+#### 🔹 `% Margen` • **Formato:** `0.0%`
+- **Explicación:** Porcentaje de rentabilidad sobre las ventas netas (Margen / Ventas Netas).
 ```dax
 % Margen =
 DIVIDE([Margen Bruto], [Ventas Netas], 0)
 ```
 
-#### 🔹 `% Margen SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Margen SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Margen' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Margen SPLY =
 COALESCE(CALCULATE([% Margen], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Unidades Vendidas` — *Formato:* `#,##0`
+#### 🔹 `Unidades Vendidas` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Unidades Vendidas'.
 ```dax
 Unidades Vendidas =
 COALESCE(SUM(Fact_Ventas[Cantidad]), 0)
 ```
 
-#### 🔹 `Unidades Vendidas SPLY` — *Formato:* `#,##0`
+#### 🔹 `Unidades Vendidas SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Unidades Vendidas' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Unidades Vendidas SPLY =
 COALESCE(CALCULATE([Unidades Vendidas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Total Facturas` — *Formato:* `#,##0`
+#### 🔹 `Total Facturas` • **Formato:** `#,##0`
+- **Explicación:** Control del embudo comercial entre cantidades pedidas, facturadas y brechas de cumplimiento.
 ```dax
 Total Facturas =
 COALESCE(DISTINCTCOUNT(Fact_Ventas[ID_Venta]), 0)
 ```
 
-#### 🔹 `Ticket Promedio` — *Formato:* `#,##0`
+#### 🔹 `Ticket Promedio` • **Formato:** `#,##0`
+- **Explicación:** Valor promedio por transacción, cliente o unidad analizada.
 ```dax
 Ticket Promedio =
 DIVIDE([Ventas Netas], [Total Facturas], 0)
@@ -343,9 +360,10 @@ DIVIDE([Ventas Netas], [Total Facturas], 0)
 </details>
 
 <details>
-<summary><strong>🎯 02. Metas, Pedidos y OKRs</strong> (11 medidas DAX)</summary>
+<summary><strong>🎯 02. Metas, Pedidos y OKRs</strong> (11 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `Meta Comercial` — *Formato:* `#,##0`
+#### 🔹 `Meta Comercial` • **Formato:** `#,##0`
+- **Explicación:** Consolida el objetivo comercial o presupuestario definido en Fact_Metas_Comerciales.
 ```dax
 Meta Comercial =
 VAR _geoFiltered = ISFILTERED(Dim_Geografia_RD) || ISFILTERED(Dim_Clientes) || ISFILTERED(Dim_Productos)
@@ -369,61 +387,71 @@ RETURN
     COALESCE(IF(_geoFiltered, _metaAsignada, _metaRaw), 0)
 ```
 
-#### 🔹 `Meta Comercial SPLY` — *Formato:* `#,##0`
+#### 🔹 `Meta Comercial SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Meta Comercial' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Meta Comercial SPLY =
 COALESCE(CALCULATE([Meta Comercial], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `% Cumplimiento Meta` — *Formato:* `0.0%`
+#### 🔹 `% Cumplimiento Meta` • **Formato:** `0.0%`
+- **Explicación:** Evalúa el porcentaje de logro real frente a la meta comercial presupuestada.
 ```dax
 % Cumplimiento Meta =
 DIVIDE([Ventas Netas], [Meta Comercial], 0)
 ```
 
-#### 🔹 `% Cumplimiento Meta SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Cumplimiento Meta SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Cumplimiento Meta' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Cumplimiento Meta SPLY =
 COALESCE(CALCULATE([% Cumplimiento Meta], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Unidades Pedidas` — *Formato:* `#,##0`
+#### 🔹 `Unidades Pedidas` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Unidades Pedidas'.
 ```dax
 Unidades Pedidas =
 COALESCE(SUM(Fact_Pedidos[Cantidad_Pedida]), 0)
 ```
 
-#### 🔹 `Unidades Facturadas Pedido` — *Formato:* `#,##0`
+#### 🔹 `Unidades Facturadas Pedido` • **Formato:** `#,##0`
+- **Explicación:** Control del embudo comercial entre cantidades pedidas, facturadas y brechas de cumplimiento.
 ```dax
 Unidades Facturadas Pedido =
 COALESCE(SUM(Fact_Pedidos[Cantidad_Facturada]), 0)
 ```
 
-#### 🔹 `% Cumplimiento Pedido-Factura` — *Formato:* `0.0%`
+#### 🔹 `% Cumplimiento Pedido-Factura` • **Formato:** `0.0%`
+- **Explicación:** Control del embudo comercial entre cantidades pedidas, facturadas y brechas de cumplimiento.
 ```dax
 % Cumplimiento Pedido-Factura =
 DIVIDE([Unidades Facturadas Pedido], [Unidades Pedidas], 0)
 ```
 
-#### 🔹 `% Cumplimiento Pedido-Factura SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Cumplimiento Pedido-Factura SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Cumplimiento Pedido-Factura' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Cumplimiento Pedido-Factura SPLY =
 COALESCE(CALCULATE([% Cumplimiento Pedido-Factura], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Unidades Quiebre` — *Formato:* `#,##0`
+#### 🔹 `Unidades Quiebre` • **Formato:** `#,##0`
+- **Explicación:** Control del embudo comercial entre cantidades pedidas, facturadas y brechas de cumplimiento.
 ```dax
 Unidades Quiebre =
 COALESCE(CALCULATE(SUMX(Fact_Pedidos, MAX(0, Fact_Pedidos[Cantidad_Pedida] - Fact_Pedidos[Cantidad_Facturada]))), 0)
 ```
 
-#### 🔹 `Unidades Upselling` — *Formato:* `#,##0`
+#### 🔹 `Unidades Upselling` • **Formato:** `#,##0`
+- **Explicación:** Control del embudo comercial entre cantidades pedidas, facturadas y brechas de cumplimiento.
 ```dax
 Unidades Upselling =
 COALESCE(CALCULATE(SUMX(Fact_Pedidos, MAX(0, Fact_Pedidos[Cantidad_Facturada] - Fact_Pedidos[Cantidad_Pedida]))), 0)
 ```
 
-#### 🔹 `Fill Rate Estricto` — *Formato:* `0.0%`
+#### 🔹 `Fill Rate Estricto` • **Formato:** `0.0%`
+- **Explicación:** Ratio o porcentaje calculado de forma segura (DIVIDE) para 'Fill Rate Estricto'.
 ```dax
 Fill Rate Estricto =
 DIVIDE([Unidades Pedidas] - [Unidades Quiebre], [Unidades Pedidas], 0)
@@ -432,69 +460,80 @@ DIVIDE([Unidades Pedidas] - [Unidades Quiebre], [Unidades Pedidas], 0)
 </details>
 
 <details>
-<summary><strong>🛰️ 03. CRM Preventa y GPS</strong> (11 medidas DAX)</summary>
+<summary><strong>🛰️ 03. CRM Preventa y GPS</strong> (11 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `Total Visitas` — *Formato:* `#,##0`
+#### 🔹 `Total Visitas` • **Formato:** `#,##0`
+- **Explicación:** Métrica analítica de la carpeta '03. CRM Preventa y GPS' para soporte de decisiones ejecutivas.
 ```dax
 Total Visitas =
 COALESCE(COUNTROWS(Fact_Visitas_Preventa), 0)
 ```
 
-#### 🔹 `Total Visitas SPLY` — *Formato:* `#,##0`
+#### 🔹 `Total Visitas SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Total Visitas' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Total Visitas SPLY =
 COALESCE(CALCULATE([Total Visitas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Visitas con Pedido` — *Formato:* `#,##0`
+#### 🔹 `Visitas con Pedido` • **Formato:** `#,##0`
+- **Explicación:** Control del embudo comercial entre cantidades pedidas, facturadas y brechas de cumplimiento.
 ```dax
 Visitas con Pedido =
 COALESCE(CALCULATE(COUNTROWS(Fact_Visitas_Preventa), Fact_Visitas_Preventa[Genero_Pedido] = "Sí"), 0)
 ```
 
-#### 🔹 `% Efectividad Visitas` — *Formato:* `0.0%`
+#### 🔹 `% Efectividad Visitas` • **Formato:** `0.0%`
+- **Explicación:** Ratio o porcentaje calculado de forma segura (DIVIDE) para '% Efectividad Visitas'.
 ```dax
 % Efectividad Visitas =
 DIVIDE([Visitas con Pedido], [Total Visitas], 0)
 ```
 
-#### 🔹 `% Efectividad Visitas SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Efectividad Visitas SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Efectividad Visitas' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Efectividad Visitas SPLY =
 COALESCE(CALCULATE([% Efectividad Visitas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Visitas Presenciales GPS` — *Formato:* `#,##0`
+#### 🔹 `Visitas Presenciales GPS` • **Formato:** `#,##0`
+- **Explicación:** Indicador de verificación georreferenciada GPS para auditar visitas presenciales o entregas en sitio.
 ```dax
 Visitas Presenciales GPS =
 COALESCE(CALCULATE(COUNTROWS(Fact_Visitas_Preventa), Fact_Visitas_Preventa[Canal_Gestion] = "Visita Presencial Verificada"), 0)
 ```
 
-#### 🔹 `% Visitas Presenciales GPS` — *Formato:* `0.0%`
+#### 🔹 `% Visitas Presenciales GPS` • **Formato:** `0.0%`
+- **Explicación:** Indicador de verificación georreferenciada GPS para auditar visitas presenciales o entregas en sitio.
 ```dax
 % Visitas Presenciales GPS =
 DIVIDE([Visitas Presenciales GPS], [Total Visitas], 0)
 ```
 
-#### 🔹 `% Visitas Presenciales GPS SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Visitas Presenciales GPS SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Visitas Presenciales GPS' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Visitas Presenciales GPS SPLY =
 COALESCE(CALCULATE([% Visitas Presenciales GPS], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Visitas Remotas Alerta` — *Formato:* `#,##0`
+#### 🔹 `Visitas Remotas Alerta` • **Formato:** `#,##0`
+- **Explicación:** Indicador condicional tipo semáforo para alertas ejecutivas y seguimiento de OKRs.
 ```dax
 Visitas Remotas Alerta =
 COALESCE(CALCULATE(COUNTROWS(Fact_Visitas_Preventa), Fact_Visitas_Preventa[Canal_Gestion] = "Gestión Remota / Llamada"), 0)
 ```
 
-#### 🔹 `Distancia GPS Prom Visita (m)` — *Formato:* `#,##0.0`
+#### 🔹 `Distancia GPS Prom Visita (m)` • **Formato:** `#,##0.0`
+- **Explicación:** Indicador de verificación georreferenciada GPS para auditar visitas presenciales o entregas en sitio.
 ```dax
 Distancia GPS Prom Visita (m) =
 COALESCE(AVERAGE(Fact_Visitas_Preventa[Distancia_GPS_Metros]), 0)
 ```
 
-#### 🔹 `Ventas por Visita` — *Formato:* `#,##0`
+#### 🔹 `Ventas por Visita` • **Formato:** `#,##0`
+- **Explicación:** Ratio o porcentaje calculado de forma segura (DIVIDE) para 'Ventas por Visita'.
 ```dax
 Ventas por Visita =
 DIVIDE([Ventas Netas], [Total Visitas], 0)
@@ -503,87 +542,101 @@ DIVIDE([Ventas Netas], [Total Visitas], 0)
 </details>
 
 <details>
-<summary><strong>🚛 04. Logística y Flota GPS</strong> (14 medidas DAX)</summary>
+<summary><strong>🚛 04. Logística y Flota GPS</strong> (14 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `Total Despachos` — *Formato:* `#,##0`
+#### 🔹 `Total Despachos` • **Formato:** `#,##0`
+- **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
 ```dax
 Total Despachos =
 COALESCE(COUNTROWS(Fact_Entregas_Logistica), 0)
 ```
 
-#### 🔹 `Despachos Evaluados` — *Formato:* `#,##0`
+#### 🔹 `Despachos Evaluados` • **Formato:** `#,##0`
+- **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
 ```dax
 Despachos Evaluados =
 COALESCE(CALCULATE(COUNTROWS(Fact_Entregas_Logistica), Fact_Entregas_Logistica[OTIF] IN {"Sí", "No"}), 0)
 ```
 
-#### 🔹 `Entregas OTIF` — *Formato:* `#,##0`
+#### 🔹 `Entregas OTIF` • **Formato:** `#,##0`
+- **Explicación:** Porcentaje de entregas On-Time In-Full (entregadas a tiempo y completas según estándar logístico).
 ```dax
 Entregas OTIF =
 COALESCE(CALCULATE(COUNTROWS(Fact_Entregas_Logistica), Fact_Entregas_Logistica[OTIF] = "Sí"), 0)
 ```
 
-#### 🔹 `% OTIF Entregas` — *Formato:* `0.0%`
+#### 🔹 `% OTIF Entregas` • **Formato:** `0.0%`
+- **Explicación:** Porcentaje de entregas On-Time In-Full (entregadas a tiempo y completas según estándar logístico).
 ```dax
 % OTIF Entregas =
 DIVIDE([Entregas OTIF], [Despachos Evaluados], 0)
 ```
 
-#### 🔹 `% OTIF Entregas SPLY` — *Formato:* `0.0%`
+#### 🔹 `% OTIF Entregas SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% OTIF Entregas' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % OTIF Entregas SPLY =
 COALESCE(CALCULATE([% OTIF Entregas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Entregas GPS Verificadas` — *Formato:* `#,##0`
+#### 🔹 `Entregas GPS Verificadas` • **Formato:** `#,##0`
+- **Explicación:** Indicador de verificación georreferenciada GPS para auditar visitas presenciales o entregas en sitio.
 ```dax
 Entregas GPS Verificadas =
 COALESCE(CALCULATE(COUNTROWS(Fact_Entregas_Logistica), Fact_Entregas_Logistica[Verificacion_GPS_Entrega] = "Entrega Presencial Verificada"), 0)
 ```
 
-#### 🔹 `% Entregas GPS Verificadas` — *Formato:* `0.0%`
+#### 🔹 `% Entregas GPS Verificadas` • **Formato:** `0.0%`
+- **Explicación:** Indicador de verificación georreferenciada GPS para auditar visitas presenciales o entregas en sitio.
 ```dax
 % Entregas GPS Verificadas =
 DIVIDE([Entregas GPS Verificadas], [Total Despachos], 0)
 ```
 
-#### 🔹 `% Entregas GPS Verificadas SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Entregas GPS Verificadas SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Entregas GPS Verificadas' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Entregas GPS Verificadas SPLY =
 COALESCE(CALCULATE([% Entregas GPS Verificadas], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Desviacion GPS Entrega (m)` — *Formato:* `#,##0.0`
+#### 🔹 `Desviacion GPS Entrega (m)` • **Formato:** `#,##0.0`
+- **Explicación:** Indicador de verificación georreferenciada GPS para auditar visitas presenciales o entregas en sitio.
 ```dax
 Desviacion GPS Entrega (m) =
 COALESCE(AVERAGE(Fact_Entregas_Logistica[Desviacion_GPS_Metros]), 0)
 ```
 
-#### 🔹 `Costo Logistico Total` — *Formato:* `#,##0`
+#### 🔹 `Costo Logistico Total` • **Formato:** `#,##0`
+- **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
 ```dax
 Costo Logistico Total =
 COALESCE(SUM(Fact_Entregas_Logistica[Costo_Flete_Total_RD]), 0)
 ```
 
-#### 🔹 `Costo Logistico SPLY` — *Formato:* `#,##0`
+#### 🔹 `Costo Logistico SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Costo Logistico' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Costo Logistico SPLY =
 COALESCE(CALCULATE([Costo Logistico Total], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `% Costo Logistico s/Venta` — *Formato:* `0.0%`
+#### 🔹 `% Costo Logistico s/Venta` • **Formato:** `0.0%`
+- **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
 ```dax
 % Costo Logistico s/Venta =
 DIVIDE([Costo Logistico Total], [Ventas Netas], 0)
 ```
 
-#### 🔹 `Km Recorridos CEDIS` — *Formato:* `#,##0`
+#### 🔹 `Km Recorridos CEDIS` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Km Recorridos CEDIS'.
 ```dax
 Km Recorridos CEDIS =
 COALESCE(SUM(Fact_Entregas_Logistica[Distancia_CEDIS_Km]), 0)
 ```
 
-#### 🔹 `Peso Despachado Ton` — *Formato:* `#,##0.0`
+#### 🔹 `Peso Despachado Ton` • **Formato:** `#,##0.0`
+- **Explicación:** Ratio o porcentaje calculado de forma segura (DIVIDE) para 'Peso Despachado Ton'.
 ```dax
 Peso Despachado Ton =
 DIVIDE(COALESCE(SUM(Fact_Entregas_Logistica[Peso_Despachado_Kg]), 0), 1000, 0)
@@ -592,129 +645,150 @@ DIVIDE(COALESCE(SUM(Fact_Entregas_Logistica[Peso_Despachado_Kg]), 0), 1000, 0)
 </details>
 
 <details>
-<summary><strong>🏭 05. Producción, FEFO y CxC</strong> (21 medidas DAX)</summary>
+<summary><strong>🏭 05. Producción, FEFO y CxC</strong> (21 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `Unidades Planificadas Prod` — *Formato:* `#,##0`
+#### 🔹 `Unidades Planificadas Prod` • **Formato:** `#,##0`
+- **Explicación:** Métrica de cumplimiento y costos de órdenes de producción en planta.
 ```dax
 Unidades Planificadas Prod =
 COALESCE(SUM(Fact_Produccion[Cantidad_Planificada]), 0)
 ```
 
-#### 🔹 `Unidades Producidas` — *Formato:* `#,##0`
+#### 🔹 `Unidades Producidas` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Unidades Producidas'.
 ```dax
 Unidades Producidas =
 COALESCE(SUM(Fact_Produccion[Cantidad_Producida]), 0)
 ```
 
-#### 🔹 `% Cumplimiento Produccion` — *Formato:* `0.0%`
+#### 🔹 `% Cumplimiento Produccion` • **Formato:** `0.0%`
+- **Explicación:** Métrica de cumplimiento y costos de órdenes de producción en planta.
 ```dax
 % Cumplimiento Produccion =
 DIVIDE([Unidades Producidas], [Unidades Planificadas Prod], 0)
 ```
 
-#### 🔹 `% Cumplimiento Produccion SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Cumplimiento Produccion SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Cumplimiento Produccion' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Cumplimiento Produccion SPLY =
 COALESCE(CALCULATE([% Cumplimiento Produccion], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Horas Parada Planta` — *Formato:* `#,##0.0`
+#### 🔹 `Horas Parada Planta` • **Formato:** `#,##0.0`
+- **Explicación:** Métrica de cumplimiento y costos de órdenes de producción en planta.
 ```dax
 Horas Parada Planta =
 COALESCE(SUM(Fact_Produccion[Horas_Parada_Maquina]), 0)
 ```
 
-#### 🔹 `Stock Final Unidades` — *Formato:* `#,##0`
+#### 🔹 `Stock Final Unidades` • **Formato:** `#,##0`
+- **Explicación:** Indicador de salud de inventario, rotación anual y días de inventario disponible (DOH).
 ```dax
 Stock Final Unidades =
 COALESCE(SUM(Agg_Resumen_Inventario[Inventario_Final]), 0)
 ```
 
-#### 🔹 `Valor Inventario Costo` — *Formato:* `#,##0`
+#### 🔹 `Valor Inventario Costo` • **Formato:** `#,##0`
+- **Explicación:** Indicador de salud de inventario, rotación anual y días de inventario disponible (DOH).
 ```dax
 Valor Inventario Costo =
 COALESCE(SUM(Agg_Resumen_Inventario[Costo_Inventario_Final]), 0)
 ```
 
-#### 🔹 `Costo Merma Vencimiento` — *Formato:* `#,##0`
+#### 🔹 `Costo Merma Vencimiento` • **Formato:** `#,##0`
+- **Explicación:** Control de frescura FEFO (First Expired, First Out) y merma de inventario perecedero.
 ```dax
 Costo Merma Vencimiento =
 COALESCE(CALCULATE(SUM(Fact_Gestion_Almacen[Costo_Movimiento]), Fact_Gestion_Almacen[Tipo_Movimiento] = "Baja por Vencimiento"), 0)
 ```
 
-#### 🔹 `Costo Merma SPLY` — *Formato:* `#,##0`
+#### 🔹 `Costo Merma SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Costo Merma' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Costo Merma SPLY =
 COALESCE(CALCULATE([Costo Merma Vencimiento], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Unidades Merma` — *Formato:* `#,##0`
+#### 🔹 `Unidades Merma` • **Formato:** `#,##0`
+- **Explicación:** Control de frescura FEFO (First Expired, First Out) y merma de inventario perecedero.
 ```dax
 Unidades Merma =
 COALESCE(CALCULATE(SUM(Fact_Gestion_Almacen[Cantidad_Salida]), Fact_Gestion_Almacen[Tipo_Movimiento] = "Baja por Vencimiento"), 0)
 ```
 
-#### 🔹 `Unidades Entradas Almacen` — *Formato:* `#,##0`
+#### 🔹 `Unidades Entradas Almacen` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Unidades Entradas Almacen'.
 ```dax
 Unidades Entradas Almacen =
 COALESCE(SUM(Fact_Gestion_Almacen[Cantidad_Entrada]), 0)
 ```
 
-#### 🔹 `% Tasa Merma` — *Formato:* `0.00%`
+#### 🔹 `% Tasa Merma` • **Formato:** `0.00%`
+- **Explicación:** Control de frescura FEFO (First Expired, First Out) y merma de inventario perecedero.
 ```dax
 % Tasa Merma =
 DIVIDE([Unidades Merma], [Unidades Entradas Almacen], 0)
 ```
 
-#### 🔹 `% Tasa Merma SPLY` — *Formato:* `0.00%`
+#### 🔹 `% Tasa Merma SPLY` • **Formato:** `0.00%`
+- **Explicación:** Calcula el valor de '% Tasa Merma' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Tasa Merma SPLY =
 COALESCE(CALCULATE([% Tasa Merma], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `SKUs Criticos o Agotados` — *Formato:* `#,##0`
+#### 🔹 `SKUs Criticos o Agotados` • **Formato:** `#,##0`
+- **Explicación:** Métrica analítica de la carpeta '05. Producción, FEFO y CxC' para soporte de decisiones ejecutivas.
 ```dax
 SKUs Criticos o Agotados =
 COALESCE(CALCULATE(COUNTROWS(Agg_Resumen_Inventario), Agg_Resumen_Inventario[Status_Stock_Cierre] IN {"Agotado", "Stock Crítico / Reorden"}), 0)
 ```
 
-#### 🔹 `Cartera Pendiente CxC` — *Formato:* `#,##0`
+#### 🔹 `Cartera Pendiente CxC` • **Formato:** `#,##0`
+- **Explicación:** Métrica de gestión de Cuentas por Cobrar (CxC), recuperación de cartera o exposición en mora.
 ```dax
 Cartera Pendiente CxC =
 COALESCE(SUM(Fact_Gestion_Cobros[Saldo_Pendiente]), 0)
 ```
 
-#### 🔹 `Cartera Pendiente SPLY` — *Formato:* `#,##0`
+#### 🔹 `Cartera Pendiente SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Cartera Pendiente' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Cartera Pendiente SPLY =
 COALESCE(CALCULATE([Cartera Pendiente CxC], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Cartera en Mora` — *Formato:* `#,##0`
+#### 🔹 `Cartera en Mora` • **Formato:** `#,##0`
+- **Explicación:** Métrica de gestión de Cuentas por Cobrar (CxC), recuperación de cartera o exposición en mora.
 ```dax
 Cartera en Mora =
 COALESCE(CALCULATE(SUM(Fact_Gestion_Cobros[Saldo_Pendiente]), Fact_Gestion_Cobros[Dias_Mora] > 0), 0)
 ```
 
-#### 🔹 `Monto Cobrado CxC` — *Formato:* `#,##0`
+#### 🔹 `Monto Cobrado CxC` • **Formato:** `#,##0`
+- **Explicación:** Métrica de gestión de Cuentas por Cobrar (CxC), recuperación de cartera o exposición en mora.
 ```dax
 Monto Cobrado CxC =
 COALESCE(SUM(Fact_Gestion_Cobros[Monto_Cobrado]), 0)
 ```
 
-#### 🔹 `% Morosidad Cartera` — *Formato:* `0.0%`
+#### 🔹 `% Morosidad Cartera` • **Formato:** `0.0%`
+- **Explicación:** Métrica de gestión de Cuentas por Cobrar (CxC), recuperación de cartera o exposición en mora.
 ```dax
 % Morosidad Cartera =
 DIVIDE([Cartera en Mora], [Cartera Pendiente CxC], 0)
 ```
 
-#### 🔹 `% Recuperacion Cartera` — *Formato:* `0.0%`
+#### 🔹 `% Recuperacion Cartera` • **Formato:** `0.0%`
+- **Explicación:** Métrica de gestión de Cuentas por Cobrar (CxC), recuperación de cartera o exposición en mora.
 ```dax
 % Recuperacion Cartera =
 DIVIDE([Monto Cobrado CxC], COALESCE(SUM(Fact_Gestion_Cobros[Total_Neto_Facturado]), 0), 0)
 ```
 
-#### 🔹 `Documentos CxC Periodo` — *Formato:* `#,##0`
+#### 🔹 `Documentos CxC Periodo` • **Formato:** `#,##0`
+- **Explicación:** Métrica de gestión de Cuentas por Cobrar (CxC), recuperación de cartera o exposición en mora.
 ```dax
 Documentos CxC Periodo =
 COALESCE(COUNTROWS(Fact_Gestion_Cobros), 0)
@@ -723,111 +797,129 @@ COALESCE(COUNTROWS(Fact_Gestion_Cobros), 0)
 </details>
 
 <details>
-<summary><strong>🧠 06. Finanzas, RRHH, ROI y OKRs</strong> (18 medidas DAX)</summary>
+<summary><strong>🧠 06. Finanzas, RRHH, ROI y OKRs</strong> (18 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `Costo Nomina Empresa` — *Formato:* `#,##0`
+#### 🔹 `Costo Nomina Empresa` • **Formato:** `#,##0`
+- **Explicación:** Indicador de costos laborales, nómina y estructura de Recursos Humanos (TSS/AFP/SFS).
 ```dax
 Costo Nomina Empresa =
 COALESCE(SUM(Fact_Nomina_RRHH[Costo_Total_Empresa_RD]), 0)
 ```
 
-#### 🔹 `Costo Nomina SPLY` — *Formato:* `#,##0`
+#### 🔹 `Costo Nomina SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Costo Nomina' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Costo Nomina SPLY =
 COALESCE(CALCULATE([Costo Nomina Empresa], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Total Comisiones` — *Formato:* `#,##0`
+#### 🔹 `Total Comisiones` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Total Comisiones'.
 ```dax
 Total Comisiones =
 COALESCE(SUM(Fact_Nomina_RRHH[Comisiones_RD]), 0)
 ```
 
-#### 🔹 `Total Horas Extras` — *Formato:* `#,##0`
+#### 🔹 `Total Horas Extras` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Total Horas Extras'.
 ```dax
 Total Horas Extras =
 COALESCE(SUM(Fact_Nomina_RRHH[Monto_Horas_Extras_RD]), 0)
 ```
 
-#### 🔹 `Total Incentivos` — *Formato:* `#,##0`
+#### 🔹 `Total Incentivos` • **Formato:** `#,##0`
+- **Explicación:** Agregación acumulada (con protección COALESCE a cero) de 'Total Incentivos'.
 ```dax
 Total Incentivos =
 COALESCE(SUM(Fact_Nomina_RRHH[Incentivos_Bonos_RD]), 0)
 ```
 
-#### 🔹 `Inversion Marketing` — *Formato:* `#,##0`
+#### 🔹 `Inversion Marketing` • **Formato:** `#,##0`
+- **Explicación:** Evalúa el retorno de inversión (ROI) y desempeño de las campañas de marketing.
 ```dax
 Inversion Marketing =
 COALESCE(SUM(Fact_Marketing_Inversion[Inversion_Real_RD]), 0)
 ```
 
-#### 🔹 `Inversion Marketing SPLY` — *Formato:* `#,##0`
+#### 🔹 `Inversion Marketing SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'Inversion Marketing' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 Inversion Marketing SPLY =
 COALESCE(CALCULATE([Inversion Marketing], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `Ventas Atribuidas Marketing` — *Formato:* `#,##0`
+#### 🔹 `Ventas Atribuidas Marketing` • **Formato:** `#,##0`
+- **Explicación:** Evalúa el retorno de inversión (ROI) y desempeño de las campañas de marketing.
 ```dax
 Ventas Atribuidas Marketing =
 COALESCE(CALCULATE([Ventas Netas], Fact_Ventas[Codigo_Campana] <> "SIN-CAMPANA"), 0)
 ```
 
-#### 🔹 `ROAS Marketing` — *Formato:* `0.0x`
+#### 🔹 `ROAS Marketing` • **Formato:** `0.0x`
+- **Explicación:** Evalúa el retorno de inversión (ROI) y desempeño de las campañas de marketing.
 ```dax
 ROAS Marketing =
 DIVIDE([Ventas Atribuidas Marketing], [Inversion Marketing], 0)
 ```
 
-#### 🔹 `EBITDA Operativo` — *Formato:* `#,##0`
+#### 🔹 `EBITDA Operativo` • **Formato:** `#,##0`
+- **Explicación:** Indicador financiero de rentabilidad operativa (EBITDA) descontando costos, gastos operativos y nómina.
 ```dax
 EBITDA Operativo =
 [Margen Bruto] - [Costo Nomina Empresa] - [Costo Logistico Total] - [Inversion Marketing] - [Costo Merma Vencimiento]
 ```
 
-#### 🔹 `EBITDA Operativo SPLY` — *Formato:* `#,##0`
+#### 🔹 `EBITDA Operativo SPLY` • **Formato:** `#,##0`
+- **Explicación:** Calcula el valor de 'EBITDA Operativo' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 EBITDA Operativo SPLY =
 COALESCE(CALCULATE([EBITDA Operativo], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `% Margen EBITDA` — *Formato:* `0.0%`
+#### 🔹 `% Margen EBITDA` • **Formato:** `0.0%`
+- **Explicación:** Porcentaje de rentabilidad sobre las ventas netas (Margen / Ventas Netas).
 ```dax
 % Margen EBITDA =
 DIVIDE([EBITDA Operativo], [Ventas Netas], 0)
 ```
 
-#### 🔹 `% Margen EBITDA SPLY` — *Formato:* `0.0%`
+#### 🔹 `% Margen EBITDA SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de '% Margen EBITDA' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 % Margen EBITDA SPLY =
 COALESCE(CALCULATE([% Margen EBITDA], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `ROI Operativo %` — *Formato:* `0.0%`
+#### 🔹 `ROI Operativo %` • **Formato:** `0.0%`
+- **Explicación:** Evalúa el retorno de inversión (ROI) y desempeño de las campañas de marketing.
 ```dax
 ROI Operativo % =
 DIVIDE([EBITDA Operativo], [Valor Inventario Costo] + [Cartera Pendiente CxC] + 147600000, 0)
 ```
 
-#### 🔹 `ROI Operativo SPLY` — *Formato:* `0.0%`
+#### 🔹 `ROI Operativo SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de 'ROI Operativo' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 ROI Operativo SPLY =
 COALESCE(CALCULATE([ROI Operativo %], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `ROE %` — *Formato:* `0.0%`
+#### 🔹 `ROE %` • **Formato:** `0.0%`
+- **Explicación:** Ratio o porcentaje calculado de forma segura (DIVIDE) para 'ROE %'.
 ```dax
 ROE % =
 DIVIDE([EBITDA Operativo], 245000000, 0)
 ```
 
-#### 🔹 `ROE SPLY` — *Formato:* `0.0%`
+#### 🔹 `ROE SPLY` • **Formato:** `0.0%`
+- **Explicación:** Calcula el valor de 'ROE' en el mismo período del año anterior (SPLY) para análisis interanual.
 ```dax
 ROE SPLY =
 COALESCE(CALCULATE([ROE %], SAMEPERIODLASTYEAR(Dim_Calendario[Fecha])), 0)
 ```
 
-#### 🔹 `OKR Score Global` — *Formato:* `0.0%`
+#### 🔹 `OKR Score Global` • **Formato:** `0.0%`
+- **Explicación:** Ratio o porcentaje calculado de forma segura (DIVIDE) para 'OKR Score Global'.
 ```dax
 OKR Score Global =
 VAR _okr1 = MIN(1.15, DIVIDE([% Cumplimiento Meta], 1.00, 0))
@@ -840,9 +932,10 @@ RETURN (_okr1 * 0.35 + _okr2 * 0.25 + _okr3 * 0.20 + _okr4 * 0.20)
 </details>
 
 <details>
-<summary><strong>📊 07. ABC, Pareto, ML y Semáforos</strong> (15 medidas DAX)</summary>
+<summary><strong>📊 07. ABC, Pareto, ML y Semáforos</strong> (15 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `% Acumulado Pareto Producto` — *Formato:* `0.0%`
+#### 🔹 `% Acumulado Pareto Producto` • **Formato:** `0.0%`
+- **Explicación:** Clasificación ABC / Pareto 80-20 para priorizar productos, clientes o vendedores de mayor impacto.
 ```dax
 % Acumulado Pareto Producto =
 VAR _vActual = SUM(Fact_Ventas[Subtotal_Neto])
@@ -865,6 +958,7 @@ IF(
 ```
 
 #### 🔹 `Clase ABC Producto`
+- **Explicación:** Clasificación ABC / Pareto 80-20 para priorizar productos, clientes o vendedores de mayor impacto.
 ```dax
 Clase ABC Producto =
 VAR _v = SUM(Fact_Ventas[Subtotal_Neto])
@@ -887,7 +981,8 @@ IF(
 )
 ```
 
-#### 🔹 `% Acumulado Pareto Cliente` — *Formato:* `0.0%`
+#### 🔹 `% Acumulado Pareto Cliente` • **Formato:** `0.0%`
+- **Explicación:** Clasificación ABC / Pareto 80-20 para priorizar productos, clientes o vendedores de mayor impacto.
 ```dax
 % Acumulado Pareto Cliente =
 VAR _vActual = SUM(Fact_Ventas[Subtotal_Neto])
@@ -936,6 +1031,7 @@ IF(
 ```
 
 #### 🔹 `Clase ABC Cliente`
+- **Explicación:** Clasificación ABC / Pareto 80-20 para priorizar productos, clientes o vendedores de mayor impacto.
 ```dax
 Clase ABC Cliente =
 VAR _v = SUM(Fact_Ventas[Subtotal_Neto])
@@ -959,6 +1055,7 @@ IF(
 ```
 
 #### 🔹 `Cluster ML Cliente`
+- **Explicación:** Segmentación analítica para ubicar clientes o vendedores en clusters/cuadrantes de desempeño.
 ```dax
 Cluster ML Cliente =
 VAR _v = SUM(Fact_Ventas[Subtotal_Neto])
@@ -984,6 +1081,7 @@ IF(
 ```
 
 #### 🔹 `Clase ABC Vendedor`
+- **Explicación:** Clasificación ABC / Pareto 80-20 para priorizar productos, clientes o vendedores de mayor impacto.
 ```dax
 Clase ABC Vendedor =
 VAR _c = [% Cumplimiento Meta]
@@ -998,6 +1096,7 @@ SWITCH(
 ```
 
 #### 🔹 `Semaforo Meta`
+- **Explicación:** Consolida el objetivo comercial o presupuestario definido en Fact_Metas_Comerciales.
 ```dax
 Semaforo Meta =
 SWITCH(
@@ -1009,6 +1108,7 @@ SWITCH(
 ```
 
 #### 🔹 `Semaforo GPS`
+- **Explicación:** Indicador de verificación georreferenciada GPS para auditar visitas presenciales o entregas en sitio.
 ```dax
 Semaforo GPS =
 SWITCH(
@@ -1020,6 +1120,7 @@ SWITCH(
 ```
 
 #### 🔹 `Semaforo OTIF`
+- **Explicación:** Porcentaje de entregas On-Time In-Full (entregadas a tiempo y completas según estándar logístico).
 ```dax
 Semaforo OTIF =
 SWITCH(
@@ -1031,6 +1132,7 @@ SWITCH(
 ```
 
 #### 🔹 `Semaforo Stock`
+- **Explicación:** Indicador de salud de inventario, rotación anual y días de inventario disponible (DOH).
 ```dax
 Semaforo Stock =
 VAR _st = MINX(VALUES(Agg_Resumen_Inventario[Status_Stock_Cierre]), Agg_Resumen_Inventario[Status_Stock_Cierre])
@@ -1046,33 +1148,38 @@ SWITCH(
 ```
 
 #### 🔹 `Color Semaforo Meta`
+- **Explicación:** Consolida el objetivo comercial o presupuestario definido en Fact_Metas_Comerciales.
 ```dax
 Color Semaforo Meta =
 IF([% Cumplimiento Meta] >= 1.00, "#10B981", IF([% Cumplimiento Meta] >= 0.90, "#F59E0B", "#EF4444"))
 ```
 
-#### 🔹 `Ventas Top 10 Provincias` — *Formato:* `#,##0`
+#### 🔹 `Ventas Top 10 Provincias` • **Formato:** `#,##0`
+- **Explicación:** Identifica el elemento líder o ranking principal bajo el contexto de filtros activo.
 ```dax
 Ventas Top 10 Provincias =
 VAR _rk = RANKX(ALLSELECTED(Dim_Geografia_RD[Provincia]), [Ventas Netas], , DESC, Dense)
 RETURN IF(_rk <= 10 && [Ventas Netas] > 0, [Ventas Netas], BLANK())
 ```
 
-#### 🔹 `Ventas Top 10 Vendedores` — *Formato:* `#,##0`
+#### 🔹 `Ventas Top 10 Vendedores` • **Formato:** `#,##0`
+- **Explicación:** Identifica el elemento líder o ranking principal bajo el contexto de filtros activo.
 ```dax
 Ventas Top 10 Vendedores =
 VAR _rk = RANKX(ALLSELECTED(Dim_Vendedores[Vendedor]), [Ventas Netas], , DESC, Dense)
 RETURN IF(_rk <= 10 && [Ventas Netas] > 0, [Ventas Netas], BLANK())
 ```
 
-#### 🔹 `Meta Top 10 Vendedores` — *Formato:* `#,##0`
+#### 🔹 `Meta Top 10 Vendedores` • **Formato:** `#,##0`
+- **Explicación:** Consolida el objetivo comercial o presupuestario definido en Fact_Metas_Comerciales.
 ```dax
 Meta Top 10 Vendedores =
 VAR _rk = RANKX(ALLSELECTED(Dim_Vendedores[Vendedor]), [Ventas Netas], , DESC, Dense)
 RETURN IF(_rk <= 10 && [Ventas Netas] > 0, [Meta Comercial], BLANK())
 ```
 
-#### 🔹 `OTIF Top 10 Choferes` — *Formato:* `0.0%`
+#### 🔹 `OTIF Top 10 Choferes` • **Formato:** `0.0%`
+- **Explicación:** Porcentaje de entregas On-Time In-Full (entregadas a tiempo y completas según estándar logístico).
 ```dax
 OTIF Top 10 Choferes =
 VAR _rk = RANKX(ALLSELECTED(Dim_Choferes[Chofer]), [% OTIF Entregas], , DESC, Dense)
@@ -1082,9 +1189,10 @@ RETURN IF(_rk <= 10 && [Total Despachos] > 0, [% OTIF Entregas], BLANK())
 </details>
 
 <details>
-<summary><strong>🎨 08. Visuales HTML y SVG</strong> (19 medidas DAX)</summary>
+<summary><strong>🎨 08. Visuales HTML y SVG</strong> (19 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
 #### 🔹 `HTML_KPI_Comercial_1x6`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_KPI_Comercial_1x6 =
 VAR _v = [Ventas Netas]
@@ -1167,6 +1275,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_KPI_CRM_Logistica_1x6`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_KPI_CRM_Logistica_1x6 =
 VAR _vis = [Total Visitas]
@@ -1234,6 +1343,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_KPI_Supply_CxC_1x6`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_KPI_Supply_CxC_1x6 =
 VAR _pr = [% Cumplimiento Produccion]
@@ -1298,6 +1408,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_KPI_Finanzas_ML_1x6`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_KPI_Finanzas_ML_1x6 =
 VAR _eb = [EBITDA Operativo]
@@ -1357,6 +1468,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Insight_Comercial`
+- **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
 HTML_Insight_Comercial =
 VAR _topProv = COALESCE(MAXX(TOPN(1, VALUES(Dim_Geografia_RD[Provincia]), [Ventas Netas], DESC), Dim_Geografia_RD[Provincia]), "N/D")
@@ -1373,6 +1485,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Insight_CRM_Logistica`
+- **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
 HTML_Insight_CRM_Logistica =
 VAR _topVen = COALESCE(MAXX(TOPN(1, VALUES(Dim_Vendedores[Vendedor]), [Ventas Netas], DESC), Dim_Vendedores[Vendedor]), "N/D")
@@ -1387,6 +1500,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Insight_Supply_CxC`
+- **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
 HTML_Insight_Supply_CxC =
 VAR _mer = [% Tasa Merma]
@@ -1401,6 +1515,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Insight_Finanzas_ML`
+- **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
 HTML_Insight_Finanzas_ML =
 VAR _eb = [EBITDA Operativo]
@@ -1413,6 +1528,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_ML_Cluster_Pareto_SVG`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_ML_Cluster_Pareto_SVG =
 VAR _totV = MAX(1, [Ventas Netas])
@@ -1510,6 +1626,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_OKR_PnL_Waterfall_SVG`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_OKR_PnL_Waterfall_SVG =
 VAR _vn = MAX(1, [Ventas Netas])
@@ -1601,6 +1718,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Tooltip_Vendedor_HD`
+- **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
 ```dax
 HTML_Tooltip_Vendedor_HD =
 VAR _nom = COALESCE(MINX(VALUES(Dim_Vendedores[Vendedor]), Dim_Vendedores[Vendedor]), "Vendedor")
@@ -1631,6 +1749,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Tooltip_Chofer_HD`
+- **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
 ```dax
 HTML_Tooltip_Chofer_HD =
 VAR _nom = COALESCE(MINX(VALUES(Dim_Choferes[Chofer]), Dim_Choferes[Chofer]), "Chofer")
@@ -1685,6 +1804,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Tooltip_Producto_HD`
+- **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
 ```dax
 HTML_Tooltip_Producto_HD =
 VAR _nom = COALESCE(MINX(VALUES(Dim_Productos[Producto]), Dim_Productos[Producto]), "Producto")
@@ -1711,6 +1831,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Tooltip_Cliente_HD`
+- **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
 ```dax
 HTML_Tooltip_Cliente_HD =
 VAR _nom = COALESCE(MINX(VALUES(Dim_Clientes[Cliente]), Dim_Clientes[Cliente]), "Cliente")
@@ -1737,6 +1858,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Perfil_Autor_JPV`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_Perfil_Autor_JPV =
 "<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:12px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;display:flex;align-items:stretch;justify-content:center;background:transparent;'>" &
@@ -1800,6 +1922,7 @@ HTML_Perfil_Autor_JPV =
 ```
 
 #### 🔹 `HTML_Sidebar_Brand`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_Sidebar_Brand =
 "<div style='font-family:Segoe UI,sans-serif;background:#0F172A;color:#FFFFFF;border-radius:10px;padding:12px;text-align:center;border-bottom:4px solid #DA291C;'>" &
@@ -1811,6 +1934,7 @@ HTML_Sidebar_Brand =
 ```
 
 #### 🔹 `HTML_Portada_Hero_KPIs`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_Portada_Hero_KPIs =
 VAR _v = [Ventas Netas]
@@ -1853,6 +1977,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Portada_Footer`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_Portada_Footer =
 "<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0 18px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:rgba(15,23,42,0.84);border:1.5px solid rgba(148,163,184,0.45);border-left:5px solid #FACC15;border-radius:10px;display:flex;align-items:center;justify-content:space-between;color:#F8FAFC;font-size:13px;'>" &
@@ -1862,6 +1987,7 @@ HTML_Portada_Footer =
 ```
 
 #### 🔹 `HTML_Tooltip_Top10_Productos`
+- **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
 ```dax
 HTML_Tooltip_Top10_Productos =
 VAR _prov = IF(HASONEVALUE(Dim_Geografia_RD[Provincia]), VALUES(Dim_Geografia_RD[Provincia]), "Nacional")
@@ -1982,33 +2108,38 @@ RETURN
 </details>
 
 <details>
-<summary><strong>🗺️ 09. Geo-Mapas, Clusters, Cuadrante y Narrativa</strong> (26 medidas DAX)</summary>
+<summary><strong>🗺️ 09. Geo-Mapas, Clusters, Cuadrante y Narrativa</strong> (26 medidas DAX — clic para desplegar fórmulas y explicaciones)</summary>
 
-#### 🔹 `Provincias Activas` — *Formato:* `#,##0`
+#### 🔹 `Provincias Activas` • **Formato:** `#,##0`
+- **Explicación:** Conteo único (sin duplicados) de 'Provincias Activas' activos bajo los filtros seleccionados.
 ```dax
 Provincias Activas =
 COALESCE(CALCULATE(DISTINCTCOUNT(Dim_Geografia_RD[Codigo_Provincia]), Fact_Ventas), 0)
 ```
 
-#### 🔹 `Clientes Activos` — *Formato:* `#,##0`
+#### 🔹 `Clientes Activos` • **Formato:** `#,##0`
+- **Explicación:** Conteo único (sin duplicados) de 'Clientes Activos' activos bajo los filtros seleccionados.
 ```dax
 Clientes Activos =
 COALESCE(DISTINCTCOUNT(Fact_Ventas[Codigo_Cliente]), 0)
 ```
 
-#### 🔹 `Distancia Media CEDIS (Km)` — *Formato:* `#,##0.0`
+#### 🔹 `Distancia Media CEDIS (Km)` • **Formato:** `#,##0.0`
+- **Explicación:** Métrica analítica de la carpeta '09. Geo-Mapas, Clusters, Cuadrante y Narrativa' para soporte de decisiones ejecutivas.
 ```dax
 Distancia Media CEDIS (Km) =
 COALESCE(AVERAGE(Dim_Geografia_RD[Distancia_CEDIS_Km]), 0)
 ```
 
-#### 🔹 `Dias Mora Promedio` — *Formato:* `#,##0.0`
+#### 🔹 `Dias Mora Promedio` • **Formato:** `#,##0.0`
+- **Explicación:** Métrica de gestión de Cuentas por Cobrar (CxC), recuperación de cartera o exposición en mora.
 ```dax
 Dias Mora Promedio =
 COALESCE(AVERAGE(Fact_Gestion_Cobros[Dias_Mora]), 0)
 ```
 
 #### 🔹 `Cluster Pago-Venta Cliente`
+- **Explicación:** Segmentación analítica para ubicar clientes o vendedores en clusters/cuadrantes de desempeño.
 ```dax
 Cluster Pago-Venta Cliente =
 VAR _v = [Ventas Netas]
@@ -2026,6 +2157,7 @@ SWITCH(
 ```
 
 #### 🔹 `Cuadrante Vendedor`
+- **Explicación:** Segmentación analítica para ubicar clientes o vendedores en clusters/cuadrantes de desempeño.
 ```dax
 Cuadrante Vendedor =
 VAR _cp = [% Cumplimiento Meta]
@@ -2043,6 +2175,7 @@ SWITCH(
 ```
 
 #### 🔹 `HTML_Sidebar_Tooltip_Card`
+- **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
 ```dax
 HTML_Sidebar_Tooltip_Card =
 VAR _v = [Ventas Netas]
@@ -2066,6 +2199,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_KPI_GeoMapas_1x6`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_KPI_GeoMapas_1x6 =
 VAR _prov = [Provincias Activas]
@@ -2123,6 +2257,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Insight_GeoMapas`
+- **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
 HTML_Insight_GeoMapas =
 VAR _topProv = COALESCE(MAXX(TOPN(1, VALUES(Dim_Geografia_RD[Provincia]), [Ventas Netas], DESC), Dim_Geografia_RD[Provincia]), "N/D")
@@ -2136,6 +2271,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_KPI_Analitica_Avanzada_1x6`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_KPI_Analitica_Avanzada_1x6 =
 VAR _cli = [Clientes Activos]
@@ -2187,6 +2323,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Insight_Analitica_Clusters`
+- **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
 HTML_Insight_Analitica_Clusters =
 VAR _topNeg = COALESCE(MAXX(TOPN(1, VALUES(Dim_Clientes[Tipo_Negocio]), [Ventas Netas], DESC), Dim_Clientes[Tipo_Negocio]), "N/D")
@@ -2199,6 +2336,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Heatmap_Region_Categoria`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_Heatmap_Region_Categoria =
 VAR _cats = VALUES(Dim_Productos[Categoria])
@@ -2272,6 +2410,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Clusters_Ventas_Pagos`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_Clusters_Ventas_Pagos =
 VAR _totV = MAX(1, [Ventas Netas])
@@ -2330,6 +2469,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_KPI_Cuadrante_Vendedores_1x6`
+- **Explicación:** Renderiza dinámicamente una tarjeta/tablero KPI en HTML/SVG para el visual HTML Content con indicadores y semáforos en vivo.
 ```dax
 HTML_KPI_Cuadrante_Vendedores_1x6 =
 VAR _mgRef = COALESCE(CALCULATE([% Margen], ALLSELECTED(Dim_Vendedores)), 0.27)
@@ -2384,6 +2524,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Insight_Cuadrante_Vendedores`
+- **Explicación:** Genera un bloque de narrativa ejecutiva dinámica en HTML que resume hallazgos clave según los filtros activos.
 ```dax
 HTML_Insight_Cuadrante_Vendedores =
 VAR _mgRef = COALESCE(CALCULATE([% Margen], ALLSELECTED(Dim_Vendedores)), 0.27)
@@ -2396,6 +2537,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Cuadrante_Vendedores_4Partes`
+- **Explicación:** Medida visual en HTML/SVG diseñada para el visual HTML Content con formato ejecutivo dinámico.
 ```dax
 HTML_Cuadrante_Vendedores_4Partes =
 VAR _totV = MAX(1, [Ventas Netas])
@@ -2539,6 +2681,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Tooltip_Resumen_Ejecutivo`
+- **Explicación:** Genera un tooltip enriquecido en HTML/SVG con ficha detallada del registro seleccionado.
 ```dax
 HTML_Tooltip_Resumen_Ejecutivo =
 VAR _v = [Ventas Netas]
@@ -2677,13 +2820,15 @@ RETURN
 "</div>"
 ```
 
-#### 🔹 `% Participacion Ventas` — *Formato:* `0.0%`
+#### 🔹 `% Participacion Ventas` • **Formato:** `0.0%`
+- **Explicación:** Ratio o porcentaje calculado de forma segura (DIVIDE) para '% Participacion Ventas'.
 ```dax
 % Participacion Ventas =
 DIVIDE([Ventas Netas], CALCULATE([Ventas Netas], ALLSELECTED(Dim_Geografia_RD)), 0)
 ```
 
 #### 🔹 `Vendedor Top 1 Provincia`
+- **Explicación:** Identifica el elemento líder o ranking principal bajo el contexto de filtros activo.
 ```dax
 Vendedor Top 1 Provincia =
 COALESCE(
@@ -2696,6 +2841,7 @@ COALESCE(
 ```
 
 #### 🔹 `Foto Vendedor Top 1 Provincia`
+- **Explicación:** Identifica el elemento líder o ranking principal bajo el contexto de filtros activo.
 ```dax
 Foto Vendedor Top 1 Provincia =
 VAR _cod =
@@ -2712,6 +2858,7 @@ dataCategory: ImageUrl
 ```
 
 #### 🔹 `Etiqueta Top1 Ventas vs Meta`
+- **Explicación:** Consolida el objetivo comercial o presupuestario definido en Fact_Metas_Comerciales.
 ```dax
 Etiqueta Top1 Ventas vs Meta =
 VAR _ven = [Vendedor Top 1 Provincia]
@@ -2723,6 +2870,7 @@ RETURN
 ```
 
 #### 🔹 `Color Semaforo Meta Provincia`
+- **Explicación:** Consolida el objetivo comercial o presupuestario definido en Fact_Metas_Comerciales.
 ```dax
 Color Semaforo Meta Provincia =
 VAR _cp = [% Cumplimiento Meta]
@@ -2731,6 +2879,7 @@ RETURN
 ```
 
 #### 🔹 `HTML_Mapa_RD_Top1_Ventas_vs_Meta`
+- **Explicación:** Renderiza visualización HTML/SVG georreferenciada de República Dominicana (32 provincias) con métricas dinámicas.
 ```dax
 HTML_Mapa_RD_Top1_Ventas_vs_Meta =
 VAR _totV = MAX(1, [Ventas Netas])
@@ -2889,6 +3038,7 @@ RETURN
 ```
 
 #### 🔹 `Chofer Top 1 Provincia`
+- **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
 ```dax
 Chofer Top 1 Provincia =
 COALESCE(
@@ -2901,6 +3051,7 @@ COALESCE(
 ```
 
 #### 🔹 `Foto Chofer Top 1 Provincia`
+- **Explicación:** Indicador operativo de logística, despachos, eficiencia de flota y costos de distribución.
 ```dax
 Foto Chofer Top 1 Provincia =
 VAR _cod =
@@ -2917,6 +3068,7 @@ dataCategory: ImageUrl
 ```
 
 #### 🔹 `HTML_Mapa_RD_Choferes_Logistica`
+- **Explicación:** Renderiza visualización HTML/SVG georreferenciada de República Dominicana (32 provincias) con métricas dinámicas.
 ```dax
 HTML_Mapa_RD_Choferes_Logistica =
 VAR _totDesp = MAX(1, [Total Despachos])
@@ -3092,6 +3244,7 @@ Consumo_Perecederos_BI_Pro/
 │   └── maps/                                     # GeoJSON / TopoJSON de República Dominicana
 ├── sql_server/                                   # Scripts SQL (DDL, FK, Vistas Analíticas, QA y ER)
 ├── docs/
+│   ├── MANUAL_MEDIDAS_DAX.md                     # Manual técnico completo de las 153 medidas DAX
 │   └── screenshots/                              # Capturas reales HD del dashboard y modelo
 └── README.md                                     # Documentación integral (Arquitectura, Relaciones y DAX)
 ```
