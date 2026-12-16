@@ -105,13 +105,23 @@ El modelo centraliza todas las métricas en la tabla `_Medidas` organizadas en 9
 
 ---
 
-## 📸 Galería Visual del Proyecto
+## 📸 Galería Visual del Dashboard (Capturas Reales HD)
 
-| Portada Ejecutiva (Power BI) | Modelo Semántico (22 Tablas • 40 Rel.) |
+| 📊 01. Ejecutivo & Ventas | 🛰️ 02. CRM Preventa & GPS |
 |---|---|
-| ![Portada Ejecutiva](docs/screenshots/00_portada.jpg) | ![Modelo Semántico Power BI](docs/screenshots/modelo_estrella_relaciones.jpg) |
+| ![Ejecutivo & Ventas](docs/screenshots/01_ejecutivo_ventas.png) | ![CRM Preventa & GPS](docs/screenshots/02_crm_preventa_gps.png) |
 
-> 💡 *¿Quieres explorar las 15 vistas interactivas (9 páginas ejecutivas + 6 tooltips HD)? Abre `PowerBI_Enterprise_360/ERP_CRM_Consumo_RD_360.pbip` en Power BI Desktop. Para agregar más capturas a esta galería, consulta [docs/screenshots/README.md](docs/screenshots/README.md).*
+| 🏭 03. Supply Chain, FEFO & CxC | 🧠 04. Finanzas, ML & OKRs |
+|---|---|
+| ![Supply Chain & CxC](docs/screenshots/03_supply_chain_cxc.png) | ![Finanzas, ML & OKRs](docs/screenshots/04_finanzas_ml_okrs.png) |
+
+| 🗺️ 06. Geo-Mapas & Cruces RD (32 Prov.) | 🔬 07. Heatmap & Clusters |
+|---|---|
+| ![Geo-Mapas RD](docs/screenshots/06_geomapas_cruces.png) | ![Heatmap & Clusters](docs/screenshots/07_heatmap_clusters.png) |
+
+| 🎯 08. Cuadrante de Vendedores | 🕸️ Modelo Semántico (22 Tablas • 40 Rel.) |
+|---|---|
+| ![Cuadrante Vendedores](docs/screenshots/08_cuadrante_vendedores.png) | ![Modelo Semántico Power BI](docs/screenshots/modelo_estrella_relaciones.jpg) |
 
 ---
 
