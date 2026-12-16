@@ -51,6 +51,14 @@ flowchart LR
 - **Tablas de Hechos (10):** `Fact_Entregas_Logistica`, `Fact_Gestion_Almacen`, `Fact_Gestion_Cobros`, `Fact_Marketing_Inversion`, `Fact_Metas_Comerciales`, `Fact_Nomina_RRHH`, `Fact_Pedidos`, `Fact_Produccion`, `Fact_Ventas`, `Fact_Visitas_Preventa`.
 - **Agregadas y Soporte (2):** `Agg_Resumen_Inventario`, `_Medidas`.
 
+### 📖 Explicación del Diagrama y Flujo de Relaciones (Arquitectura Kimball)
+1. **Esquema en Estrella / Constelación de Hechos:** Las **10 tablas de dimensiones** rodean y filtran de forma unidireccional (`1 → *`, *One-to-Many*) a las **10 tablas de hechos**. No existen relaciones directas entre tablas de hechos, eliminando ambigüedades y filtros circulares.
+2. **Ejes Maestros de Filtrado Cruzado (Conformed Dimensions):**
+   - `Dim_Calendario` sincroniza en tiempo real Ventas, Metas, Pedidos, Visitas GPS, Entregas, Producción, Inventario, Cobros, Marketing y Nómina para comparativas YoY/SPLY.
+   - `Dim_Geografia_RD` unifica las **32 provincias y 4 macro-regiones** de República Dominicana en todos los módulos comerciales, logísticos y de cobranza.
+   - `Dim_Productos` y `Dim_Clientes` permiten cruzar rentabilidad comercial (`Fact_Ventas`) contra quiebres de pedidos (`Fact_Pedidos`), frescura FEFO (`Fact_Gestion_Almacen`) y morosidad (`Fact_Gestion_Cobros`).
+3. **Capa Agregada (`Agg_Resumen_Inventario`):** Pre-calcula indicadores de stock, rotación anual y días de inventario (DOH) vinculados a `Dim_Productos` para responder en milisegundos sin penalizar el rendimiento del reporte.
+
 <details>
 <summary><strong>🗺️ Ver Diagrama ER Interactivo (Mermaid) — 40 Relaciones</strong></summary>
 
@@ -191,6 +199,24 @@ erDiagram
 ---
 
 ## 📐 Manual Completo de Medidas DAX (153 Medidas)
+
+### 🧭 Guía Paso a Paso: Cómo Entender y Usar las Medidas DAX
+Todas las métricas están centralizadas en la tabla **`_Medidas`** y siguen estándares de ingeniería BI:
+- **Cero valores en blanco (`COALESCE`):** Las medidas base envuelven agregaciones para evitar tarjetas vacías al aplicar filtros estrictos.
+- **Formato Dominicano (`RD$`):** Moneda en Pesos Dominicanos (`RD$ #,##0`) y variaciones porcentuales (`+0.0%` / `pp`).
+- **Inteligencia de Tiempo (`SPLY` / `YoY`):** Comparan automáticamente el período seleccionado contra el mismo período del año anterior usando `Dim_Calendario[Fecha]`.
+
+| Paso | Qué quieres analizar | Carpeta en `_Medidas` | Cómo usarla en tus visuales |
+|---|---|---|---|
+| **1** | **Ventas, Costos y Margen** | `01. Ventas y Rentabilidad` | Coloca `Ventas Netas`, `Margen Bruto` y `% Margen` en Tarjetas KPI o gráficos de línea con `Dim_Calendario[Anio_Mes]`. |
+| **2** | **Metas y Quiebre de Pedidos** | `02. Metas, Pedidos y OKRs` | Cruza `Ventas Netas` vs `Meta Comercial` y `% Cumplimiento Pedido-Factura` por `Dim_Vendedores` o `Dim_Supervisores`. |
+| **3** | **Preventa y Validación GPS** | `03. CRM Preventa y GPS` | Usa `% Visitas Presenciales GPS` y `% Efectividad Visitas` en matrices de vendedores para auditar cobertura en calle. |
+| **4** | **Logística, OTIF y Flota** | `04. Logística y Flota GPS` | Evalúa `% OTIF Entregas`, `% Entregas GPS Verificadas` y `% Costo Logístico s/Venta` por `Dim_Choferes` y `Dim_Geografia_RD`. |
+| **5** | **Perecederos (FEFO) y CxC** | `05. Producción, FEFO y CxC` | Monitorea `% Tasa Merma`, `Cartera Pendiente CxC` y `% Morosidad Cartera` con `Dim_Productos[Clasificacion_Perecedero]`. |
+| **6** | **Finanzas, Nómina y ROI** | `06. Finanzas, RRHH, ROI y OKRs` | Combina `EBITDA`, `% Margen EBITDA` y `ROI Marketing` en el tablero financiero y OKRs gerenciales. |
+| **7** | **Pareto 80/20 y Clasificación** | `07. ABC, Pareto, ML y Semáforos` | Agrega `Clase ABC Producto`, `Clase ABC Cliente` y `Cluster ML Cliente` en tablas y gráficos de dispersión. |
+| **8** | **Tarjetas KPI y Badges HTML/SVG** | `08. Visuales HTML y SVG` | Asigna estas medidas al visual **HTML Content** para renderizar KPIs ejecutivos, barras de progreso y narrativas dinámicas. |
+| **9** | **Mapas RD y Cuadrantes** | `09. Geo-Mapas, Clusters, Cuadrante y Narrativa` | Úsalas en mapas coropléticos de las 32 provincias y en la matriz del cuadrante de vendedores. |
 
 > 💡 Haz clic en cualquiera de las **9 carpetas funcionales** para desplegar todas sus medidas DAX, formatos y fórmulas completas extraídas directamente de `_Medidas.tmdl`.
 
