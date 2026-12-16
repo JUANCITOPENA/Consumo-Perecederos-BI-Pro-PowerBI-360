@@ -4,12 +4,23 @@
 *.abf
 *.db
 *.xlsx
-data/parquet/
-data/randomuser_cache.json
+data/
 **/__pycache__/
 *.pyc
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Carpetas y scripts internos (NO subir a GitHub)
+scripts/
+sql_server/EJECUTAR_STRESS_TEST_SQLSERVER.bat
+sql_server/REPORTE_STRESS_TEST_SQLSERVER.md
+sql_server/SIMULADOR_ENTERPRISE_ERP_CRM_RD.html
+sql_server/POST_LINKEDIN_DIAGRAMA_ER_ERP_CRM_RD.txt
+sql_server/stress_test_report.json
+sql_server/stress_test_sqlserver.py
+docs/POST_LINKEDIN_ERP_CRM_BI_360.md
+Screenshot_160.png
+Screenshot_161.png
 
 # Archivos locales, entornos y artefactos de agentes/IA (NO subir a GitHub)
 CHECKPOINT_ESTATUS_ERP_CRM_BI_RD.md

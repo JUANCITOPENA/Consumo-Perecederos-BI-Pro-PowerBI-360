@@ -9,8 +9,7 @@
 [![Ver en Power BI Service](https://img.shields.io/badge/🚀%20Ver%20Dashboard%20Interactivo-En%20Vivo%20(Power%20BI)-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/view?r=eyJrIjoiZDJmNmUzZjctNWM4YS00NjA2LThmNTEtNWZjZTA5MmQ4MjM2IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9)
 [![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20PBIR%20%7C%20TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](PowerBI_Enterprise_360/ERP_CRM_Consumo_RD_360.pbip)
 [![DAX](https://img.shields.io/badge/DAX-153%20Medidas-0078D4?style=for-the-badge)](docs/MANUAL_MEDIDAS_DAX.md)
-[![SQL Server](https://img.shields.io/badge/SQL%20Server-Enterprise%20DDL%20%26%20QA-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](sql_server/)
-[![Python](https://img.shields.io/badge/Python-ETL%20%26%20PBIP%20Engine-3776AB?style=for-the-badge&logo=python&logoColor=white)](scripts/)
+[![SQL Server](https://img.shields.io/badge/SQL%20Server-Enterprise%20DDL%20%26%20Vistas-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](sql_server/)
 [![Kimball](https://img.shields.io/badge/Arquitectura-Star%20Schema%20(22%20Tablas%20%7C%2040%20Rel.)-10B981?style=for-the-badge)](docs/ARQUITECTURA_Y_RELACIONES.md)
 
 <br />
@@ -25,22 +24,18 @@
 
 **ERP / CRM Consumo & Perecederos RD 360°** es una solución analítica integral diseñada para empresas de **distribución masiva, alimentos y productos perecederos en República Dominicana** (moneda `RD$`, geografía nacional por regiones/provincias y control FEFO de frescura).
 
-El proyecto cubre el ciclo completo de datos **End-to-End**:
-1. **Generación & Simulación Realista (Python):** Motor transaccional multi-año (2023–2026) con estacionalidad comercial, rutas GPS, cadena de frío, cuentas por cobrar (CxC), nómina y campañas de marketing.
-2. **Data Warehouse en SQL Server:** Scripts completos de DDL, llaves foráneas, vistas analíticas, auditoría QA y pruebas de estrés (`sql_server/`).
-3. **Modelo Semántico Power BI (TMDL):** Esquema en Estrella (Kimball) con **22 tablas** (10 Dimensiones, 10 Hechos, 1 Agregada, 1 Tabla de Medidas) y **40 relaciones activas**.
-4. **Reporte Ejecutivo Modular (PBIR):** **9 páginas ejecutivas** + **6 tooltips HD**, visuales HTML/SVG personalizados, geo-mapas de República Dominicana, análisis ABC/Pareto, clustering de clientes y cuadrante de vendedores.
+El proyecto cubre la arquitectura completa de Business Intelligence:
+1. **Data Warehouse en SQL Server:** Scripts SQL de DDL, llaves foráneas, vistas analíticas y consultas de auditoría QA (`sql_server/`).
+2. **Modelo Semántico Power BI (TMDL):** Esquema en Estrella (Kimball) con **22 tablas** (10 Dimensiones, 10 Hechos, 1 Agregada, 1 Tabla de Medidas) y **40 relaciones activas**.
+3. **Reporte Ejecutivo Modular (PBIR):** **9 páginas ejecutivas** + **6 tooltips HD**, visuales HTML/SVG personalizados, geo-mapas de República Dominicana, análisis ABC/Pareto, clustering de clientes y cuadrante de vendedores.
 
 ---
 
-## 🏗️ Arquitectura End-to-End
+## 🏗️ Arquitectura Analítica
 
 ```mermaid
 flowchart LR
-    A["🐍 Motor ETL Python<br/>(scripts/)"] --> B["🗄️ SQL Server Enterprise<br/>(DDL, FK, Vistas, QA)"]
-    A --> C["📦 Exportador Multidestino<br/>(Parquet / Excel / SQLite)"]
-    B --> D["🧠 Modelo Semántico TMDL<br/>(22 Tablas | 40 Rel. | 153 DAX)"]
-    C --> D
+    B["🗄️ SQL Server Enterprise<br/>(DDL, FK, Vistas Analíticas)"] --> D["🧠 Modelo Semántico TMDL<br/>(22 Tablas | 40 Rel. | 153 DAX)"]
     D --> E["📊 Reporte Power BI PBIR<br/>(9 Páginas + 6 Tooltips HD)"]
 ```
 
@@ -85,7 +80,7 @@ flowchart LR
 | 📖 **[Diccionario y Auditoría Enterprise RD](docs/DICCIONARIO_Y_AUDITORIA_ENTERPRISE_RD.md)** | Definición de tablas, granularidad y reglas de negocio del dominio comercial RD. |
 | ⭐ **[Mapeo y Auditoría del Modelo Estrella](docs/MAPEO_Y_AUDITORIA_MODELO_ESTRELLA.md)** | Trazabilidad entre origen transaccional, SQL Server y Modelo Semántico. |
 | 🗺️ **[Plan Maestro ERP/CRM BI RD](docs/PLAN_MAESTRO_ERP_CRM_BI_RD.md)** | Alcance funcional, módulos cubiertos y estándares de diseño. |
-| 🗄️ **[Diagrama ER SQL Server](sql_server/DIAGRAMA_ER_ERP_CRM_CONSUMO_RD_PRO.md)** | Modelo entidad-relación físico y reporte de Stress Test en SQL Server. |
+| 🗄️ **[Diagrama ER SQL Server](sql_server/DIAGRAMA_ER_ERP_CRM_CONSUMO_RD_PRO.md)** | Modelo entidad-relación físico en SQL Server. |
 
 ---
 
@@ -136,15 +131,14 @@ Consumo_Perecederos_BI_Pro/
 │   ├── ERP_CRM_Consumo_RD_360.SemanticModel/     # Modelo Semántico TMDL (22 tablas, 153 medidas)
 │   ├── assets/                                   # Logos y recursos visuales HD
 │   └── maps/                                     # GeoJSON / TopoJSON de República Dominicana
-├── scripts/                                      # Motor Python ETL, generador de datos y PBIP Builder
-├── sql_server/                                   # DDL, FK, Vistas Analíticas, QA y Stress Test
-├── docs/                                         # Manual DAX, Relaciones, Diccionario y Capturas
+├── sql_server/                                   # Scripts SQL (DDL, FK, Vistas Analíticas y QA)
+├── docs/                                         # Manual DAX, Relaciones, Diccionario y Capturas HD
 └── README.md                                     # Documentación principal
 ```
 
 ---
 
-## ⚙️ Guía Rápida de Instalación y Ejecución
+## ⚙️ Guía Rápida de Uso
 
 ### 1. Clonar el repositorio
 ```bash
@@ -152,19 +146,11 @@ git clone https://github.com/JUANCITOPENA/Consumo-Perecederos-BI-Pro-PowerBI-360
 cd Consumo-Perecederos-BI-Pro-PowerBI-360
 ```
 
-### 2. Generar los datos (Parquet / Excel / SQLite)
-> *Nota: Los binarios pesados (`*.xlsx`, `*.db`, `data/parquet/`) están excluidos del repositorio vía `.gitignore` para mantenerlo ligero y reproducible.*
-```bash
-pip install pandas numpy pyarrow openpyxl faker
-python scripts/generar_modelo_estrella_pro.py
-```
-
-### 3. (Opcional) Desplegar en SQL Server
+### 2. (Opcional) Desplegar la estructura en SQL Server
 1. Ejecuta `sql_server/00_DDL_Completo_ERP_CRM_CONSUMO_RD_PRO.sql` en SSMS.
-2. Ejecuta `python scripts/cargar_sqlserver.py` para poblar las tablas.
-3. Ejecuta `sql_server/01_Relaciones_FK_y_Diagrama_SSMS.sql` y `02_Vistas_Analiticas_ERP_CRM_RD.sql`.
+2. Ejecuta `sql_server/01_Relaciones_FK_y_Diagrama_SSMS.sql` y `sql_server/02_Vistas_Analiticas_ERP_CRM_RD.sql`.
 
-### 4. Abrir el Dashboard (Online o Local)
+### 3. Abrir el Dashboard (Online o Local)
 - **🌐 Acceso Online Público (Power BI):** [Abrir Dashboard Interactivo en Vivo](https://app.powerbi.com/view?r=eyJrIjoiZDJmNmUzZjctNWM4YS00NjA2LThmNTEtNWZjZTA5MmQ4MjM2IiwidCI6IjMwOTE4NjllLTFiNWMtNDlhNy1iZWQwLTA1ODJiMjBlYzg0NSIsImMiOjJ9) *(sin necesidad de iniciar sesión)*.
 - **💻 Acceso Local (Power BI Desktop):**
   1. Asegúrate de tener **Power BI Desktop** actualizado (con soporte para proyectos **PBIP / PBIR / TMDL** habilitado en *Opciones > Características de versión preliminar*).
