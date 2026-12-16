@@ -30,5 +30,12 @@
         }
       }
     ]
-  }
+  },
+  "visualInteractions": [
+    {
+      "source": "sl6_reg",
+      "target": "p6_scatter_geo",
+      "type": "NoFilter"
+    }
+  ]
 }

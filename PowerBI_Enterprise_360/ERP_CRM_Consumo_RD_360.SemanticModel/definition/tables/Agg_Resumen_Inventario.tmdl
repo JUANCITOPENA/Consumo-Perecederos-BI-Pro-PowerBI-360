@@ -74,7 +74,7 @@ table Agg_Resumen_Inventario
 		sourceColumn: Total_Salidas_Venta
 
 	column Total_Devoluciones
-		dataType: double
+		dataType: int64
 		formatString: #,0.00
 		lineageTag: 21903e08-b52c-493e-b6f2-d9033e72312c
 		summarizeBy: sum

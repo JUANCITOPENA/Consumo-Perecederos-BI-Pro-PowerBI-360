@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_insight",
   "position": {
-    "x": 258,
-    "y": 156,
+    "x": 258.02955665024632,
+    "y": 131.67487684729065,
     "z": 1000,
-    "height": 48,
-    "width": 1646
+    "height": 58.522167487684726,
+    "width": 1646.6009852216748
   },
   "visual": {
     "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",

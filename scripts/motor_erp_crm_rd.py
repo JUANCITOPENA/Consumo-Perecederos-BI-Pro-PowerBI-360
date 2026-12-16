@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Módulo 2: Motor Transaccional Enterprise ERP + CRM + Supply Chain + Logística GPS +
-Producción + Nómina RRHH RD + Marketing (2024-01-01 a 2026-06-30).
+Producción + Nómina RRHH RD + Marketing (2023-01-01 a 2026-06-30).
 """
 
 import os
@@ -30,10 +30,10 @@ from maestros_rd import (
 )
 
 SEED = 2026
-FECHA_INICIO = datetime(2024, 1, 1)
+FECHA_INICIO = datetime(2023, 1, 1)
 FECHA_FIN = datetime(2026, 6, 30)
 FECHA_CORTE = datetime(2026, 6, 30)
-TARGET_LINEAS_PEDIDO = 16450  # Produce ~15,000 líneas facturadas en Fact_Ventas con cumplimiento 85%-110%
+TARGET_LINEAS_PEDIDO = 30250  # Escala 42 meses con 100% cobertura clientes y cumplimiento 85%-110%
 
 FERIADOS_RD = {
     (1, 1), (1, 6), (1, 21), (1, 26), (2, 27), (5, 1),
@@ -70,7 +70,7 @@ def clasificar_stock(unidades: int, stock_min: int, stock_max: int) -> str:
 
 
 def factor_estacional_fecha(dt: datetime) -> float:
-    f_anio = 1.00 if dt.year == 2024 else (1.15 if dt.year == 2025 else 1.28)
+    f_anio = {2023: 0.88, 2024: 1.00, 2025: 1.15, 2026: 1.28}.get(dt.year, 1.28)
     estacional_mes = {
         1: 0.96, 2: 0.87, 3: 1.05, 4: 1.08, 5: 1.03, 6: 1.00,
         7: 1.08, 8: 1.04, 9: 0.91, 10: 0.98, 11: 1.22, 12: 1.40,
@@ -171,7 +171,7 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
     print("1/6 Cargando perfiles RandomUser API y construyendo Dimensiones Maestras RD...")
     perfiles_ru = cargar_perfiles_randomuser(ru_cache, total=120)
 
-    df_dim_cal = construir_dim_calendario(datetime(2023, 12, 1), FECHA_FIN)
+    df_dim_cal = construir_dim_calendario(FECHA_INICIO, FECHA_FIN)
     df_dim_geo = construir_dim_geografia()
     df_dim_flota = construir_flota_82(rng)
     df_dim_sup, df_dim_ven_full, df_dim_cho_full, df_dim_emp = construir_personal_y_rrhh(perfiles_ru, rng)
@@ -272,7 +272,7 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
         ym = m_dt.strftime("%Y-%m")
         for p in CATALOGO_50_PRODUCTOS:
             cod, _, cat, _, p_comp, _, _, _, _, _, tipo_ab, planta = p
-            # Generamos 1 orden mensual por producto (30 meses x 50 SKUs = 1,500 órdenes)
+            # Generamos 1 orden mensual por producto (42 meses x 50 SKUs = 2,100 órdenes)
             f_ord = min(FECHA_CORTE, m_dt.to_pydatetime() + timedelta(days=rng.randint(1, 20)))
             dem_mes = int(round(demanda_diaria_prod[cod] * 30.4 * factor_estacional_fecha(f_ord) ** 0.3))
             cant_plan = max(60, int(round(dem_mes * rng.uniform(0.95, 1.12))))
@@ -324,8 +324,8 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
     for p in CATALOGO_50_PRODUCTOS:
         cod, _, _, vida_u, p_comp, _, _, _, _, _, _, _ = p
         d_antes = rng.randint(1, max(2, min(6, vida_u // 3)))
-        f_ent = FECHA_INICIO - timedelta(days=d_antes)
-        f_ven = f_ent + timedelta(days=vida_u)
+        f_ent = FECHA_INICIO
+        f_ven = f_ent + timedelta(days=max(2, vida_u - d_antes))
         st_ini = max(stock_min_map[cod], int(round(demanda_diaria_prod[cod] * cobertura_dias[cod] * rng.uniform(0.85, 1.05))))
         l_id = f"LOT-{lote_counter:06d}"
         lote_counter += 1
@@ -336,14 +336,14 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
             "ID_Movimiento": f"MOV-{mov_counter:06d}",
             "Fecha_Movimiento": f_ent,
             "Tipo_Movimiento": "Entrada Inicial",
-            "Referencia_Doc": "INV-INICIAL-2024",
+            "Referencia_Doc": "INV-INICIAL-2023",
             "Codigo_Producto": cod,
             "Lote": l_id,
             "Fecha_Entrada": f_ent,
             "Fecha_Salida": pd.NaT,
             "Fecha_Vencimiento": f_ven,
             "Dias_En_Almacen": 0,
-            "Dias_Para_Vencer": vida_u,
+            "Dias_Para_Vencer": (f_ven - f_ent).days,
             "Estatus_Producto": "Buen Estado",
             "Cantidad_Entrada": st_ini,
             "Cantidad_Salida": 0,
@@ -452,9 +452,9 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
         mov_counter += 1
 
     # --------------------------------------------------------------------------
-    # GENERACIÓN DE PEDIDOS (PLANIFICACIÓN DE ~6,850 PEDIDOS -> ~16,450 LÍNEAS -> ~15,000 FACTURADAS)
+    # GENERACIÓN DE PEDIDOS (~12,500 PEDIDOS -> COBERTURA 100% DE LOS 5,000 CLIENTES)
     # --------------------------------------------------------------------------
-    n_pedidos_cab = 6650
+    n_pedidos_cab = 12500
     fechas_ped_idx = np.random.choice(n_dias, size=n_pedidos_cab, p=pesos_dias)
     fechas_pedidos = sorted([todos_dias[i] for i in fechas_ped_idx])
 
@@ -464,7 +464,12 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
         for c in cli_records
     ], dtype=float)
     prob_cli = pesos_cli / pesos_cli.sum()
-    cli_idx_pedidos = np.random.choice(len(cli_records), size=n_pedidos_cab, p=prob_cli)
+    # Garantizamos al menos 1 pedido por cada uno de los 5,000 clientes (0 clientes sin ventas/visitas)
+    base_todos_cli = np.arange(len(cli_records))
+    extra_pareto_cli = np.random.choice(len(cli_records), size=n_pedidos_cab - len(cli_records), p=prob_cli)
+    cli_idx_pedidos = np.concatenate([base_todos_cli, extra_pareto_cli])
+    np.random.shuffle(cli_idx_pedidos)
+    cliente_ya_facturado = set()
 
     # Campañas activas por fecha
     camp_list = df_dim_camp.to_dict("records")
@@ -482,7 +487,10 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
         num = encf_seq[tipo]
         encf_seq[tipo] += 1
         code = f"{tipo}{num:010d}"
-        vigencia = datetime(2025, 12, 31) if fecha_fac.year <= 2025 else datetime(2026, 12, 31)
+        vigencia = (
+            datetime(2024, 12, 31) if fecha_fac.year == 2023
+            else (datetime(2025, 12, 31) if fecha_fac.year <= 2025 else datetime(2026, 12, 31))
+        )
         return code, vigencia
 
     # Banda mensual / vendedor para cumplimiento Pedido -> Facturación (85% a 110% dinámico real)
@@ -595,7 +603,8 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
 
         # Preparar líneas facturables de este pedido
         lineas_facturables = []
-        bloqueo_credito_pedido = (cli["Limite_Credito_RD"] > 0 and riesgo_mora >= 1.2 and rng.random() < 0.025)
+        primer_pedido_cli = cod_cli not in cliente_ya_facturado
+        bloqueo_credito_pedido = (not primer_pedido_cli) and (cli["Limite_Credito_RD"] > 0 and riesgo_mora >= 1.2 and rng.random() < 0.025)
 
         for p_i in prods_idx:
             p_info = CATALOGO_50_PRODUCTOS[p_i]
@@ -632,7 +641,7 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
                 estado_ped = "No Facturado - Crédito"
                 motivo_var = "Límite de Crédito Excedido / Cliente en Mora"
             elif def_prod < 0.90 and r_eval < (0.34 if sesgo_mes < 0.98 else 0.16):
-                if rng.random() < 0.22:
+                if rng.random() < 0.22 and not primer_pedido_cli:
                     cant_fact = 0
                     estado_ped = "No Facturado - Quiebre"
                     motivo_var = "Producción Incompleta / Cuello de Botella en Planta"
@@ -640,7 +649,7 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
                     cant_fact = max(1, int(round(cant_pedida * rng.uniform(0.72, 0.92))))
                     estado_ped = "Facturado Parcial"
                     motivo_var = "Producción Incompleta / Cuello de Botella en Planta"
-            elif r_eval < (0.085 if sesgo_mes < 0.95 else 0.030):
+            elif (not primer_pedido_cli) and r_eval < (0.085 if sesgo_mes < 0.95 else 0.030):
                 cant_fact = 0
                 estado_ped = "No Facturado - Quiebre"
                 motivo_var = rng.choice([
@@ -711,6 +720,7 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
         # --- SI HUBO LÍNEAS FACTURABLES, EMITIR FACTURA e-CF DGII + ALMACÉN + ENTREGA GPS + COBROS ---
         if not lineas_facturables:
             continue
+        cliente_ya_facturado.add(cod_cli)
 
         id_venta = f"FAC-{fac_counter:06d}"
         fac_counter += 1
@@ -719,14 +729,14 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
 
         dias_desde_fac = (FECHA_CORTE - fecha_fac).days
         if dias_desde_fac > 90:
-            estatus_entrega = np.random.choice(["Entregada", "Devuelta", "Cancelada"], p=[0.94, 0.032, 0.028])
+            estatus_entrega = "Entregada" if primer_pedido_cli else np.random.choice(["Entregada", "Devuelta", "Cancelada"], p=[0.94, 0.032, 0.028])
         elif dias_desde_fac > 10:
-            estatus_entrega = np.random.choice(
+            estatus_entrega = "Entregada" if primer_pedido_cli else np.random.choice(
                 ["Entregada", "Devuelta", "Cancelada", "En Tránsito", "Reprogramada"],
                 p=[0.88, 0.03, 0.025, 0.04, 0.025],
             )
         else:
-            estatus_entrega = np.random.choice(
+            estatus_entrega = "Entregada" if primer_pedido_cli else np.random.choice(
                 ["Entregada", "En Tránsito", "Pendiente de Envío", "Reprogramada", "Cancelada"],
                 p=[0.55, 0.24, 0.13, 0.05, 0.03],
             )
@@ -735,12 +745,15 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
             "Aceptado Condicional" if rng.random() < 0.03 else "Aceptado"
         )
 
+        # Evaluamos el Aging CxC al cierre fiscal de cada ejercicio (31-dic de cada año o FECHA_CORTE en 2026)
+        fecha_corte_ej = min(FECHA_CORTE, datetime(fecha_fac.year, 12, 31))
+        dias_desde_cierre = (fecha_corte_ej - fecha_fac).days
         plazo_cred = (
             15 if tipo_pago == "Crédito 15 Días"
             else (30 if tipo_pago == "Crédito 30 Días" else (60 if tipo_pago == "Crédito 60 Días" else 0))
         )
         fecha_venc_pago = fecha_fac + timedelta(days=plazo_cred)
-        dias_mora = max(0, (FECHA_CORTE - fecha_venc_pago).days)
+        dias_mora = max(0, (fecha_corte_ej - fecha_venc_pago).days)
 
         if estatus_entrega == "Cancelada":
             status_pagos = "Anulado"
@@ -748,18 +761,18 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
             status_pagos = np.random.choice(["Nota de Crédito", "Reembolsado"], p=[0.65, 0.35])
         elif plazo_cred == 0:
             status_pagos = (
-                "Aun Vigente" if (dias_desde_fac <= 4 and tipo_pago == "Transferencia" and rng.random() < 0.28) else "Pagado"
+                "Aun Vigente" if (dias_desde_cierre <= 4 and tipo_pago == "Transferencia" and rng.random() < 0.28) else "Pagado"
             )
         else:
-            p_m = min(0.50, max(0.04, riesgo_mora))
-            if dias_desde_fac <= plazo_cred:
+            p_m = min(0.50, max(0.08, riesgo_mora))
+            if dias_desde_cierre <= plazo_cred:
                 status_pagos = np.random.choice(["Aun Vigente", "Pagado"], p=[0.78, 0.22])
             elif dias_mora <= 30:
-                status_pagos = "Vencido (1-30 días)" if rng.random() < min(0.50, 0.30 * p_m) else "Pagado"
+                status_pagos = "Vencido (1-30 días)" if rng.random() < max(0.18, min(0.52, 0.34 * p_m)) else "Pagado"
             elif dias_mora <= 60:
-                status_pagos = "Vencido (31-60 días)" if rng.random() < min(0.38, 0.20 * p_m) else "Pagado"
+                status_pagos = "Vencido (31-60 días)" if rng.random() < max(0.14, min(0.42, 0.26 * p_m)) else "Pagado"
             elif dias_mora <= 90:
-                status_pagos = "Vencido (61-90 días)" if rng.random() < min(0.26, 0.14 * p_m) else "Pagado"
+                status_pagos = "Vencido (61-90 días)" if rng.random() < max(0.11, min(0.32, 0.19 * p_m)) else "Pagado"
             else:
                 r_l = rng.random()
                 if r_l < min(0.03, 0.015 * p_m):
@@ -1092,8 +1105,8 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
         })
         cob_counter += 1
 
-    # 3B. Generamos ~15,350 Visitas SIN Pedido adicionales (para efectividad real de preventa ~30%-45%!)
-    n_visitas_sin = 11850
+    # 3B. Generamos ~19,500 Visitas SIN Pedido adicionales (para efectividad real de preventa ~30%-45%!)
+    n_visitas_sin = 19500
     f_vis_sin_idx = np.random.choice(n_dias, size=n_visitas_sin, p=pesos_dias)
     c_vis_sin_idx = np.random.choice(len(cli_records), size=n_visitas_sin)
 
@@ -1150,7 +1163,7 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
     df_fact_cobros = pd.DataFrame(registros_cobros)
 
     # --------------------------------------------------------------------------
-    # 4/6 FACT_METAS_COMERCIALES (GRANO MES x VENDEDOR = 1,500 FILAS)
+    # 4/6 FACT_METAS_COMERCIALES (GRANO MES x VENDEDOR = 2,100 FILAS)
     # --------------------------------------------------------------------------
     print("4/6 Generando Fact_Metas_Comerciales, Fact_Nomina_RRHH y Fact_Marketing_Inversion...")
     fv_mes = df_fact_ventas[["Fecha", "Codigo_Vendedor", "Subtotal_Neto", "Margen_Neto", "Cantidad"]].copy()
@@ -1191,7 +1204,7 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
     df_fact_metas = pd.DataFrame(metas_rows)
 
     # --------------------------------------------------------------------------
-    # 5/6 FACT_NOMINA_RRHH (30 MESES x 115 EMPLEADOS = 3,450 FILAS — TSS/ISR RD REAL)
+    # 5/6 FACT_NOMINA_RRHH (42 MESES x 115 EMPLEADOS = 4,830 FILAS — TSS/ISR RD REAL)
     # --------------------------------------------------------------------------
     # Pre-agregados mensuales para vincular comisiones e incentivos a resultados reales
     sup_ventas_mes = (
@@ -1214,8 +1227,10 @@ def generar_modelo_enterprise_completo(base_dir: str) -> dict:
         m_py = m_dt.to_pydatetime()
         for _, emp in df_dim_emp.iterrows():
             sal_base = float(emp["Salario_Base_RD"])
-            # Ajuste salarial anual ligero +3.5% en 2025 y +3.5% en 2026
-            if m_py.year == 2025:
+            # Ajuste salarial anual progresivo: -3.5% en 2023, base 2024, +3.5% en 2025, +7.1% en 2026
+            if m_py.year == 2023:
+                sal_base = round(sal_base * 0.965, 2)
+            elif m_py.year == 2025:
                 sal_base = round(sal_base * 1.035, 2)
             elif m_py.year == 2026:
                 sal_base = round(sal_base * 1.071, 2)

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 Sincronizador Multi-Instancia SQL Server:
-Carga las 21 tablas (95,139 filas), las 49 Foreign Keys, las 6 Vistas Ejecutivas
+Carga las 21 tablas (rango 2023–2026), las 49 Foreign Keys, las 6 Vistas Ejecutivas
 y otorga acceso db_owner al login 'JUANCITO' en TODAS las instancias activas:
   1. MSSQLSERVER (localhost / 10.0.0.15:1433 / cualquier IP activa de esta PC en red)
   2. (localdb)\MSSQLLocalDB (desarrollo local)

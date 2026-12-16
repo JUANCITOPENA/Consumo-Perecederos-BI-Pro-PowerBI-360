@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_col_produccion",
   "position": {
-    "x": 258,
-    "y": 200,
+    "x": 258.02955665024632,
+    "y": 266.00985221674875,
     "z": 2000,
-    "height": 438,
-    "width": 610
+    "height": 397.6847290640394,
+    "width": 610.49261083743841
   },
   "visual": {
     "visualType": "clusteredColumnChart",

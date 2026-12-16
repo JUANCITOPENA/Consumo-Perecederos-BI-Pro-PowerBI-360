@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_bar_vendedores",
   "position": {
-    "x": 816,
-    "y": 220,
+    "x": 811.33004926108367,
+    "y": 262.01970443349751,
     "z": 3000,
     "height": 396,
     "width": 540
@@ -65,6 +65,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Ventas Top 10 Vendedores"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {

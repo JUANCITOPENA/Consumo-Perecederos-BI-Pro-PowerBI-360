@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_line_ped_fac",
   "position": {
-    "x": 258,
-    "y": 220,
+    "x": 258.02955665024632,
+    "y": 262.01970443349751,
     "z": 2000,
     "height": 396,
     "width": 540

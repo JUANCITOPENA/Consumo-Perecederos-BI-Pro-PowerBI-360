@@ -494,7 +494,7 @@ def generar_report_pbir(pbip_root: str, proj_name: str):
         make_chart("p1_line_ventas_meta", "lineChart", 258, 220, 620, 396, 2000,
                    "Dim_Calendario", "Anio_Mes", ["Ventas Netas", "Meta Comercial"],
                    "📈 Evolución Mensual: Ventas Netas vs Meta",
-                   subtitle="Estacionalidad RD 2024–2026 (RD$)", show_labels=False),
+                   subtitle="Estacionalidad RD 2023–2026 (RD$)", show_labels=False),
         make_chart("p1_bar_provincias", "clusteredBarChart", 896, 220, 540, 396, 2001,
                    "Dim_Geografia_RD", "Provincia", ["Ventas Top 10 Provincias"],
                    "🗺️ Top 10 Provincias por Ventas Netas",

@@ -1401,7 +1401,7 @@ table _Medidas
 			      "</div>" &
 			      "<div style='flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;'>" &
 			        "<h2 style='margin:0;font-size:23px;font-weight:900;color:#000000;'>🚀 Arquitectura de Esta Solución Enterprise ERP + CRM + BI (RD)</h2>" &
-			        "<p style='margin:0;font-size:17.5px;line-height:1.62;color:#1E293B;font-weight:500;'>Solución modular <b>PBIP / PBIR + TMDL</b> conectada directamente a <b>SQL Server (ERP_CRM_CONSUMO_RD_PRO)</b> bajo modelado dimensional <b>Kimball Star Schema puro</b> (21 tablas · 40 relaciones activas sin ambigüedad · 95,140 registros). Integra de extremo a extremo la operación comercial, logística, financiera y fiscal de consumo masivo en República Dominicana.</p>" &
+			        "<p style='margin:0;font-size:17.5px;line-height:1.62;color:#1E293B;font-weight:500;'>Solución modular <b>PBIP / PBIR + TMDL</b> conectada directamente a <b>SQL Server (ERP_CRM_CONSUMO_RD_PRO)</b> bajo modelado dimensional <b>Kimball Star Schema puro</b> (21 tablas · 40 relaciones activas sin ambigüedad · 166,756 registros). Integra de extremo a extremo la operación comercial, logística, financiera y fiscal de consumo masivo en República Dominicana.</p>" &
 			        "<p style='margin:0;font-size:17px;line-height:1.62;color:#334155;font-weight:500;'>Cubre las <b>32 provincias oficiales RD</b> con mapas coropléticos vectoriales, <b>50 vendedores</b> con ruteros exclusivos sin solapamiento, <b>32 choferes de flota</b>, <b>5,000 clientes</b> con RNC/Cédula DGII válidos, <b>Facturación Electrónica e-CF (Ley 32-23)</b>, auditoría GPS Haversine, inventario FEFO, Nómina RD (TSS/ISR), Marketing ROAS, Clustering ML, Pareto 80/20, OKRs y Cuadrantes de Coaching.</p>" &
 			      "</div>" &
 			      "<div style='display:grid;grid-template-columns:repeat(4,1fr);gap:14px;'>" &
@@ -1410,7 +1410,7 @@ table _Medidas
 			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Tablas Kimball</div>" &
 			        "</div>" &
 			        "<div style='background:#ECFDF5;border:2.5px solid #000;box-shadow:4px 4px 0 #000;border-radius:10px;padding:12px 14px;text-align:center;'>" &
-			          "<div style='font-size:28px;font-weight:900;color:#047857;line-height:1.1;'>95,140</div>" &
+			          "<div style='font-size:28px;font-weight:900;color:#047857;line-height:1.1;'>166,756</div>" &
 			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Registros SQL</div>" &
 			        "</div>" &
 			        "<div style='background:#FEF3C7;border:2.5px solid #000;box-shadow:4px 4px 0 #000;border-radius:10px;padding:12px 14px;text-align:center;'>" &
@@ -1418,7 +1418,7 @@ table _Medidas
 			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Cobertura RD</div>" &
 			        "</div>" &
 			        "<div style='background:#F5F3FF;border:2.5px solid #000;box-shadow:4px 4px 0 #000;border-radius:10px;padding:12px 14px;text-align:center;'>" &
-			          "<div style='font-size:28px;font-weight:900;color:#6D28D9;line-height:1.1;'>149</div>" &
+			          "<div style='font-size:28px;font-weight:900;color:#6D28D9;line-height:1.1;'>153</div>" &
 			          "<div style='font-size:13px;font-weight:800;color:#334155;margin-top:3px;'>Medidas DAX</div>" &
 			        "</div>" &
 			      "</div>" &
@@ -2576,13 +2576,14 @@ table _Medidas
 
 	measure HTML_Portada_Footer =
 			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0 18px;box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif;background:rgba(15,23,42,0.84);border:1.5px solid rgba(148,163,184,0.45);border-left:5px solid #FACC15;border-radius:10px;display:flex;align-items:center;justify-content:space-between;color:#F8FAFC;font-size:13px;'>" &
-			  "<div><b>🏛️ Ing. Juancito Peña Vizcaíno</b> · DataIADev · SQL Server <span style='color:#38BDF8;font-weight:800;'>(ERP_CRM_CONSUMO_RD_PRO)</span> · 21 Tablas Kimball · 95,140 Registros</div>" &
+			  "<div><b>🏛️ Ing. Juancito Peña Vizcaíno</b> · DataIADev · SQL Server <span style='color:#38BDF8;font-weight:800;'>(ERP_CRM_CONSUMO_RD_PRO)</span> · 21 Tablas Kimball · 166,756 Registros</div>" &
 			  "<div style='background:#1D4ED8;color:#FFFFFF;font-size:12px;font-weight:900;padding:5px 12px;border-radius:6px;white-space:nowrap;'>👆 Haz Ctrl+Clic en cualquier módulo para ingresar →</div>" &
 			"</div>"
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: faa292fe-a4cf-42e3-b595-391e4dbe1bd3
 
 	measure HTML_Tooltip_Top10_Productos =
+			
 			VAR _prov = IF(HASONEVALUE(Dim_Geografia_RD[Provincia]), VALUES(Dim_Geografia_RD[Provincia]), "Nacional")
 			VAR _reg = IF(HASONEVALUE(Dim_Geografia_RD[Macro_Region]), VALUES(Dim_Geografia_RD[Macro_Region]), "República Dominicana")
 			VAR _vTot = [Ventas Netas]
@@ -2612,8 +2613,8 @@ table _Medidas
 			VAR _sG = DIVIDE(_sV - _sPy, _sPy, 0)
 			VAR _share = DIVIDE(_sV, _vTot, 0)
 			VAR _cpCol = IF(_cpProv >= 1, "#059669", IF(_cpProv >= 0.94, "#1D4ED8", IF(_cpProv >= 0.85, "#D97706", "#DC2626")))
-			VAR _th = "padding:9px 8px;font-size:11.5px;font-weight:900;letter-spacing:0.3px;text-transform:uppercase;border-bottom:3px solid #0EA5E9;"
-			VAR _td = "padding:7px 8px;font-size:13px;border-bottom:1px solid #E2E8F0;white-space:nowrap;"
+			VAR _th = "padding:6px 7px;font-size:10.5px;font-weight:900;letter-spacing:0.3px;text-transform:uppercase;border-bottom:2.5px solid #0EA5E9;"
+			VAR _td = "padding:4.5px 7px;font-size:12px;line-height:1.2;border-bottom:1px solid #E2E8F0;white-space:nowrap;"
 			VAR _rows =
 			    CONCATENATEX(
 			        _t,
@@ -2631,38 +2632,38 @@ table _Medidas
 			        VAR _mtC = IF(_pmt >= 1, "#059669", IF(_pmt >= 0.94, "#1D4ED8", IF(_pmt >= 0.85, "#D97706", "#DC2626")))
 			        VAR _bar = INT(ROUND(MIN(100, MAX(0, _pmt * 100)), 0))
 			        VAR _gTxt = IF(_py = 0, "<span style='color:#64748B;font-weight:800;'>● Nuevo</span>", IF(_g >= 0, "<span style='color:#059669;font-weight:900;'>▲ " & FORMAT(_g, "0.0%") & "</span>", "<span style='color:#DC2626;font-weight:900;'>▼ " & FORMAT(ABS(_g), "0.0%") & "</span>"))
-			        VAR _medal = SWITCH([@rk], 1, "🥇", 2, "🥈", 3, "🥉", "<span style='display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;background:#E2E8F0;color:#0F172A;font-size:11px;font-weight:900;text-align:center;'>" & FORMAT([@rk], "0") & "</span>")
+			        VAR _medal = SWITCH([@rk], 1, "🥇", 2, "🥈", 3, "🥉", "<span style='display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:#E2E8F0;color:#0F172A;font-size:10.5px;font-weight:900;text-align:center;'>" & FORMAT([@rk], "0") & "</span>")
 			        RETURN
 			        "<tr style='background:" & IF(MOD([@rk], 2) = 0, "#F8FAFC", "#FFFFFF") & ";'>" &
-			          "<td style='" & _td & "text-align:center;font-size:16px;'>" & _medal & "</td>" &
-			          "<td style='" & _td & "max-width:230px;overflow:hidden;text-overflow:ellipsis;'><div style='font-weight:900;color:#0F172A;overflow:hidden;text-overflow:ellipsis;'>" & Dim_Productos[Producto] & "</div><div style='font-size:10.5px;color:#64748B;font-weight:700;'>🏷️ " & [@cat] & "</div></td>" &
+			          "<td style='" & _td & "text-align:center;font-size:14px;'>" & _medal & "</td>" &
+			          "<td style='" & _td & "max-width:230px;overflow:hidden;text-overflow:ellipsis;'><div style='font-weight:900;color:#0F172A;overflow:hidden;text-overflow:ellipsis;'>" & Dim_Productos[Producto] & "</div><div style='font-size:10px;color:#64748B;font-weight:700;line-height:1.1;'>🏷️ " & [@cat] & "</div></td>" &
 			          "<td style='" & _td & "text-align:right;font-weight:700;color:#334155;'>" & FORMAT(_q, "#,##0") & "</td>" &
 			          "<td style='" & _td & "text-align:right;font-weight:900;color:#1E3A8A;'>" & IF(_v >= 1000000, FORMAT(_v / 1000000, "#,##0.00") & "M", FORMAT(_v / 1000, "#,##0.0") & "K") & "</td>" &
 			          "<td style='" & _td & "text-align:right;color:#475569;font-weight:700;'>" & IF(_c >= 1000000, FORMAT(_c / 1000000, "#,##0.00") & "M", FORMAT(_c / 1000, "#,##0.0") & "K") & "</td>" &
 			          "<td style='" & _td & "text-align:right;font-weight:800;color:#0F172A;'>" & IF(_m >= 1000000, FORMAT(_m / 1000000, "#,##0.00") & "M", FORMAT(_m / 1000, "#,##0.0") & "K") & "</td>" &
-			          "<td style='" & _td & "text-align:center;'><span style='background:" & _pmB & ";color:" & _pmC & ";font-weight:900;font-size:12px;padding:3px 8px;border-radius:6px;'>" & FORMAT(_pm, "0.0%") & "</span></td>" &
+			          "<td style='" & _td & "text-align:center;'><span style='background:" & _pmB & ";color:" & _pmC & ";font-weight:900;font-size:11.5px;padding:2px 7px;border-radius:6px;'>" & FORMAT(_pm, "0.0%") & "</span></td>" &
 			          "<td style='" & _td & "text-align:right;color:#475569;font-weight:700;'>" & IF(_mt >= 1000000, FORMAT(_mt / 1000000, "#,##0.00") & "M", FORMAT(_mt / 1000, "#,##0.0") & "K") & "</td>" &
-			          "<td style='" & _td & "'><div style='display:flex;align-items:center;gap:6px;'><div style='flex:1;background:#E2E8F0;height:8px;border-radius:4px;overflow:hidden;'><div style='width:" & _bar & "%;height:100%;background:" & _mtC & ";'></div></div><span style='font-weight:900;color:" & _mtC & ";font-size:12.5px;min-width:46px;text-align:right;'>" & FORMAT(_pmt, "0.0%") & "</span></div></td>" &
-			          "<td style='" & _td & "text-align:right;font-size:12.5px;'>" & _gTxt & "</td>" &
+			          "<td style='" & _td & "'><div style='display:flex;align-items:center;gap:5px;'><div style='flex:1;background:#E2E8F0;height:7px;border-radius:4px;overflow:hidden;'><div style='width:" & _bar & "%;height:100%;background:" & _mtC & ";'></div></div><span style='font-weight:900;color:" & _mtC & ";font-size:12px;min-width:44px;text-align:right;'>" & FORMAT(_pmt, "0.0%") & "</span></div></td>" &
+			          "<td style='" & _td & "text-align:right;font-size:12px;'>" & _gTxt & "</td>" &
 			        "</tr>",
 			        "",
 			        [@v], DESC
 			    )
 			RETURN
-			"<div style='position:fixed;inset:0;width:100%;height:100%;margin:0;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:3px solid #0F172A;border-top:8px solid #1E3A8A;border-radius:12px;padding:14px 16px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;gap:10px;'>" &
-			  "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #E2E8F0;padding-bottom:10px;flex-shrink:0;'>" &
+			"<div style='width:100%;min-height:600px;margin:0;font-family:Segoe UI,system-ui,sans-serif;background:#FFFFFF;border:3px solid #0F172A;border-top:7px solid #1E3A8A;border-radius:12px;padding:11px 14px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;'>" &
+			  "<div style='display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #E2E8F0;padding-bottom:8px;flex-shrink:0;'>" &
 			    "<div>" &
-			      "<div style='font-size:20px;font-weight:900;color:#0F172A;line-height:1.15;'>📦 TOP 10 PRODUCTOS · <span style='color:#1E3A8A;'>📍 " & _prov & "</span></div>" &
-			      "<div style='font-size:12.5px;color:#475569;font-weight:700;margin-top:3px;'>🗺️ " & _reg & " · " & FORMAT(_nProd, "#,##0") & " SKUs con venta · El Top 10 concentra <b style='color:#1E3A8A;'>" & FORMAT(_share, "0.0%") & "</b> de los ingresos</div>" &
+			      "<div style='font-size:18px;font-weight:900;color:#0F172A;line-height:1.15;'>📦 TOP 10 PRODUCTOS · <span style='color:#1E3A8A;'>📍 " & _prov & "</span></div>" &
+			      "<div style='font-size:12px;color:#475569;font-weight:700;margin-top:2px;'>🗺️ " & _reg & " · " & FORMAT(_nProd, "#,##0") & " SKUs con venta · El Top 10 concentra <b style='color:#1E3A8A;'>" & FORMAT(_share, "0.0%") & "</b> de los ingresos</div>" &
 			    "</div>" &
 			    "<div style='display:flex;gap:8px;flex-shrink:0;'>" &
-			      "<div style='background:#EFF6FF;border:2px solid #1E3A8A;border-radius:10px;padding:6px 12px;text-align:center;'><div style='font-size:10px;font-weight:900;color:#475569;'>VENTAS PROVINCIA</div><div style='font-size:18px;font-weight:900;color:#1E3A8A;'>RD$ " & FORMAT(_vTot / 1000000, "#,##0.00") & "M</div></div>" &
-			      "<div style='background:#F8FAFC;border:2px solid " & _cpCol & ";border-radius:10px;padding:6px 12px;text-align:center;'><div style='font-size:10px;font-weight:900;color:#475569;'>CUMPL. META</div><div style='font-size:18px;font-weight:900;color:" & _cpCol & ";'>" & FORMAT(_cpProv, "0.0%") & "</div></div>" &
+			      "<div style='background:#EFF6FF;border:2px solid #1E3A8A;border-radius:10px;padding:5px 11px;text-align:center;'><div style='font-size:9.5px;font-weight:900;color:#475569;'>VENTAS PROVINCIA</div><div style='font-size:16px;font-weight:900;color:#1E3A8A;'>RD$ " & FORMAT(_vTot / 1000000, "#,##0.00") & "M</div></div>" &
+			      "<div style='background:#F8FAFC;border:2px solid " & _cpCol & ";border-radius:10px;padding:5px 11px;text-align:center;'><div style='font-size:9.5px;font-weight:900;color:#475569;'>CUMPL. META</div><div style='font-size:16px;font-weight:900;color:" & _cpCol & ";'>" & FORMAT(_cpProv, "0.0%") & "</div></div>" &
 			    "</div>" &
 			  "</div>" &
-			  "<div style='flex:1;min-height:0;overflow:hidden;border:1.5px solid #CBD5E1;border-radius:10px;'>" &
+			  "<div style='flex:1;border:1.5px solid #CBD5E1;border-radius:10px;overflow:visible;'>" &
 			    "<table style='width:100%;border-collapse:collapse;table-layout:fixed;'>" &
-			      "<colgroup><col style='width:44px'/><col style='width:24%'/><col style='width:8%'/><col style='width:10%'/><col style='width:10%'/><col style='width:10%'/><col style='width:9%'/><col style='width:10%'/><col style='width:13%'/><col style='width:10%'/></colgroup>" &
+			      "<colgroup><col style='width:42px'/><col style='width:24%'/><col style='width:8%'/><col style='width:10%'/><col style='width:10%'/><col style='width:10%'/><col style='width:9%'/><col style='width:10%'/><col style='width:13%'/><col style='width:10%'/></colgroup>" &
 			      "<thead><tr style='background:#0F172A;color:#FFFFFF;'>" &
 			        "<th style='" & _th & "text-align:center;'>#</th>" &
 			        "<th style='" & _th & "text-align:left;'>Producto</th>" &
@@ -2677,27 +2678,32 @@ table _Medidas
 			      "</tr></thead>" &
 			      "<tbody>" & _rows &
 			        "<tr style='background:#EFF6FF;border-top:2.5px solid #1E3A8A;'>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:center;font-weight:900;'>Σ</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;font-weight:900;color:#0F172A;'>TOTAL TOP 10</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:right;font-weight:900;'>" & FORMAT(_sQ, "#,##0") & "</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:right;font-weight:900;color:#1E3A8A;'>" & FORMAT(_sV / 1000000, "#,##0.00") & "M</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:right;font-weight:900;'>" & FORMAT(_sC / 1000000, "#,##0.00") & "M</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:right;font-weight:900;'>" & FORMAT(_sM / 1000000, "#,##0.00") & "M</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:center;font-weight:900;color:#1E3A8A;'>" & FORMAT(_sPm, "0.0%") & "</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:right;font-weight:900;'>" & FORMAT(_sMt / 1000000, "#,##0.00") & "M</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:center;font-weight:900;color:" & IF(_sPmt >= 1, "#059669", IF(_sPmt >= 0.94, "#1D4ED8", IF(_sPmt >= 0.85, "#D97706", "#DC2626"))) & ";'>" & FORMAT(_sPmt, "0.0%") & "</td>" &
-			          "<td style='padding:9px 8px;font-size:13px;text-align:right;font-weight:900;color:" & IF(_sG >= 0, "#059669", "#DC2626") & ";'>" & IF(_sG >= 0, "▲ ", "▼ ") & FORMAT(ABS(_sG), "0.0%") & "</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:center;font-weight:900;'>Σ</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;font-weight:900;color:#0F172A;'>TOTAL TOP 10</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:right;font-weight:900;'>" & FORMAT(_sQ, "#,##0") & "</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:right;font-weight:900;color:#1E3A8A;'>" & FORMAT(_sV / 1000000, "#,##0.00") & "M</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:right;font-weight:900;'>" & FORMAT(_sC / 1000000, "#,##0.00") & "M</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:right;font-weight:900;'>" & FORMAT(_sM / 1000000, "#,##0.00") & "M</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:center;font-weight:900;color:#1E3A8A;'>" & FORMAT(_sPm, "0.0%") & "</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:right;font-weight:900;'>" & FORMAT(_sMt / 1000000, "#,##0.00") & "M</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:center;font-weight:900;color:" & IF(_sPmt >= 1, "#059669", IF(_sPmt >= 0.94, "#1D4ED8", IF(_sPmt >= 0.85, "#D97706", "#DC2626"))) & ";'>" & FORMAT(_sPmt, "0.0%") & "</td>" &
+			          "<td style='padding:7px 7px;font-size:12.5px;text-align:right;font-weight:900;color:" & IF(_sG >= 0, "#059669", "#DC2626") & ";'>" & IF(_sG >= 0, "▲ ", "▼ ") & FORMAT(ABS(_sG), "0.0%") & "</td>" &
 			        "</tr>" &
 			      "</tbody>" &
 			    "</table>" &
 			  "</div>" &
-			  "<div style='background:#0F172A;color:#E2E8F0;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;flex-shrink:0;'>" &
+			  "<div style='background:#0F172A;color:#E2E8F0;border-radius:8px;padding:6px 11px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;flex-shrink:0;'>" &
 			    "<span>💰 Montos en RD$ (K = miles · M = millones) · % Marg.: 🟢 &ge;26% 🟡 22–26% 🔴 &lt;22%</span>" &
 			    "<span style='color:#38BDF8;'>🎯 % Meta: 🟢 &ge;100% 🔵 94–99% 🟡 85–93% 🔴 &lt;85% · Crec. vs año anterior</span>" &
 			  "</div>" &
 			"</div>"
 		displayFolder: 08. Visuales HTML y SVG
 		lineageTag: 751e157f-e94c-49cc-b2ce-7a641b30ca34
+
+	measure 'Documentos CxC Periodo' = COALESCE(COUNTROWS(Fact_Gestion_Cobros), 0)
+		formatString: #,##0
+		displayFolder: 05. Producción, FEFO y CxC
+		lineageTag: 8166e46b-b50e-44ab-9783-1ccfcfcd787f
 
 	column _Dummy
 		dataType: string

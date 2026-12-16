@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_bar_provincias",
   "position": {
-    "x": 866,
-    "y": 220,
+    "x": 865.86206896551721,
+    "y": 264.679802955665,
     "z": 3000,
     "height": 396,
     "width": 570

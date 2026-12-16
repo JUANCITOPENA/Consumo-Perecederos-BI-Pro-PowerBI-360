@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2_bar_choferes",
   "position": {
-    "x": 1374,
-    "y": 220,
+    "x": 1373.9408866995072,
+    "y": 262.01970443349751,
     "z": 4000,
     "height": 396,
     "width": 530
@@ -50,6 +50,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "OTIF Top 10 Choferes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {

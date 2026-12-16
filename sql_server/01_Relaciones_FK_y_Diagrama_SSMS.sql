@@ -19,7 +19,7 @@ BEGIN
     INSERT INTO dbo.Dim_Campanas_Marketing
         (Codigo_Campana, Nombre_Campana, Canal_Marketing, Fecha_Inicio, Fecha_Fin, Presupuesto_RD, Objetivo_Comercial)
     VALUES
-        (N'SIN-CAMPANA', N'Venta Orgánica (Sin Campaña)', N'Orgánico / Preventa Regular', '2023-12-01', '2026-12-31', 0.00, N'Operación regular sin campaña promocional');
+        (N'SIN-CAMPANA', N'Venta Orgánica (Sin Campaña)', N'Orgánico / Preventa Regular', '2023-01-01', '2026-12-31', 0.00, N'Operación regular sin campaña promocional');
 END;
 GO
 

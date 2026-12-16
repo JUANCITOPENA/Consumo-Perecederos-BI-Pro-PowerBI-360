@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Generador Maestro de Modelo Estrella Realista — Consumo Masivo y Perecederos (RD 2024-2026)
+Generador Maestro de Modelo Estrella Realista — Consumo Masivo y Perecederos (RD 2023-2026)
 Arquitectura: Kimball Star Schema (4 Dimensiones + 4 Tablas de Hechos + 1 Snapshot Inventario)
 Destino: Power BI (PBIP / PBIX) / SQL Server / Analítica Empresarial
 
@@ -36,7 +36,7 @@ if hasattr(sys.stdout, "reconfigure"):
 # 1. PARÁMETROS CONFIGURABLES
 # ==============================================================================
 SEED = 2026
-FECHA_INICIO = datetime(2024, 1, 1)
+FECHA_INICIO = datetime(2023, 1, 1)
 FECHA_FIN = datetime(2026, 6, 30)
 FECHA_CORTE = datetime(2026, 6, 30)
 
@@ -54,7 +54,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
 os.makedirs(DATA_DIR, exist_ok=True)
 ARCHIVO_SALIDA_XLSX = os.path.join(
-    DATA_DIR, "Modelo_Estrella_Consumo_Perecederos_PowerBI_2024_2026.xlsx"
+    DATA_DIR, "Modelo_Estrella_Consumo_Perecederos_PowerBI_2023_2026.xlsx"
 )
 
 random.seed(SEED)
@@ -183,7 +183,9 @@ def clasificar_stock(unidades: int, stock_min: int, stock_max: int) -> str:
 def factor_estacional_fecha(dt: datetime) -> float:
     """Genera curva realista RD: crecimiento interanual + estacionalidad + quincena + día semana."""
     # Crecimiento orgánico interanual
-    if dt.year == 2024:
+    if dt.year == 2023:
+        f_anio = 0.88
+    elif dt.year == 2024:
         f_anio = 1.00
     elif dt.year == 2025:
         f_anio = 1.14
@@ -372,8 +374,8 @@ def generar_modelo_estrella() -> dict:
     # --------------------------------------------------------------------------
     # C. DIMENSIONES MAESTRAS
     # --------------------------------------------------------------------------
-    # Dim_Calendario inicia 2023-12-01 para cubrir cargas iniciales sin blanks en Power BI
-    df_dim_calendario = construir_dim_calendario(datetime(2023, 12, 1), FECHA_FIN)
+    # Dim_Calendario inicia en FECHA_INICIO para cubrir cargas iniciales sin blanks en Power BI
+    df_dim_calendario = construir_dim_calendario(FECHA_INICIO, FECHA_FIN)
 
     df_dim_productos = pd.DataFrame([
         {
@@ -434,8 +436,8 @@ def generar_modelo_estrella() -> dict:
     for p in CATALOGO_PRODUCTOS:
         cod, prod, cat, vida_util, p_comp, _, _, _, _ = p
         dias_antes = random.randint(1, max(2, min(6, vida_util // 3)))
-        f_ent_ini = FECHA_INICIO - timedelta(days=dias_antes)
-        f_ven_ini = f_ent_ini + timedelta(days=vida_util)
+        f_ent_ini = FECHA_INICIO
+        f_ven_ini = f_ent_ini + timedelta(days=max(2, vida_util - dias_antes))
         stock_ini = int(round(demanda_diaria_prod[cod] * cobertura_compra_dias[cod] * random.uniform(0.85, 1.05)))
         stock_ini = max(stock_min_map[cod], stock_ini)
 
@@ -448,7 +450,7 @@ def generar_modelo_estrella() -> dict:
             "ID_Movimiento": f"MOV-{mov_counter:06d}",
             "Fecha_Movimiento": f_ent_ini,
             "Tipo_Movimiento": "Entrada Inicial",
-            "Referencia_Doc": "INV-INICIAL-2024",
+            "Referencia_Doc": "INV-INICIAL-2023",
             "Codigo_Producto": cod,
             "Lote": lote_id,
             "Fecha_Entrada": f_ent_ini,

@@ -10,7 +10,7 @@
 ## 1. Inicio Rápido en Power BI Desktop
 
 1. Ejecuta **`ABRIR_DASHBOARD_POWERBI.bat`** (o haz doble clic en **`ERP_CRM_Consumo_RD_360.pbip`**).
-2. En el primer arranque, haz clic en **Actualizar (Refresh)** en la cinta superior para importar los `95,139` registros desde SQL Server `ERP_CRM_CONSUMO_RD_PRO` (si pide credenciales, selecciona **Windows** o usuario SQL **`JUANCITO`**).
+2. En el primer arranque, haz clic en **Actualizar (Refresh)** en la cinta superior para importar los `166,756` registros desde SQL Server `ERP_CRM_CONSUMO_RD_PRO` (si pide credenciales, selecciona **Windows** o usuario SQL **`JUANCITO`**).
 3. Si Power BI pide autorización para cargar el objeto visual certificado **HTML Content** de AppSource, haz clic en **Habilitar / Permitir** (ya está registrado en `definition/report.json` bajo `publicCustomVisuals`).
 4. **Cambio de servidor en 1 línea (si llevas el proyecto a otra PC):** Edita `ERP_CRM_Consumo_RD_360.SemanticModel\definition\expressions.tmdl` y cambia `"localhost"` por `"10.0.0.15"` o `"192.168.2.22"`.
 

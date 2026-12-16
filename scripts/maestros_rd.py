@@ -794,7 +794,7 @@ def construir_clientes_5000(df_vendedores: pd.DataFrame, rng: random.Random) -> 
                 ecf_tipo = "E32"
 
             lim_cred = int(round(rng.uniform(lim_min, lim_max) / 5000.0) * 5000) if lim_max > 0 else 0
-            f_alta = datetime(rng.randint(2021, 2024), rng.randint(1, 12), rng.randint(1, 28))
+            f_alta = datetime(rng.randint(2020, 2023), rng.randint(1, 12), rng.randint(1, 28))
 
             clientes.append({
                 "Codigo_Cliente": f"CLI-{cli_id:05d}",
@@ -844,6 +844,12 @@ def construir_campanas_marketing() -> pd.DataFrame:
         ("CMP-016", "Reactivación SKUs Rotación Lenta", "Liquidación Inteligente", "2024-09-01", "2025-02-28", 320000, "Acelerar inventario clase C"),
         ("CMP-017", "Expansión Cadenas Nacionales 2025", "Key Account Trade", "2025-02-01", "2025-11-30", 720000, "Acuerdos comerciales grandes superficies"),
         ("CMP-018", "Impulso Facturación Electrónica B2B", "CRM & Loyalty", "2026-01-15", "2026-06-30", 380000, "Formalización clientes RNC e-CF"),
+        ("CMP-019", "Arranque Despensa & Colmados 2023", "Trade Marketing Colmados", "2023-01-05", "2023-02-28", 370000, "Incrementar cobertura en colmados"),
+        ("CMP-020", "Semana Santa Tradicional 2023", "Activación Supermercados", "2023-03-01", "2023-04-15", 510000, "Impulsar bebidas, pescados/enlatados y perecederos"),
+        ("CMP-021", "Mes de las Madres RD 2023", "Digital Meta / Google Ads", "2023-05-01", "2023-06-15", 410000, "Tráfico B2C y combos familiares"),
+        ("CMP-022", "Verano Fresco & Bebidas 2023", "Material POP + Trade", "2023-07-01", "2023-08-31", 450000, "Rotación bebidas y snacks"),
+        ("CMP-023", "Regreso a Clases Mayorista 2023", "Combo Mayoristas & B2B", "2023-08-15", "2023-10-15", 430000, "Lácteos, panadería y embutidos"),
+        ("CMP-024", "Black Friday & Navidad 2023", "Omnicanal Nacional", "2023-11-01", "2023-12-31", 860000, "Pico máximo anual cadenas y mayoristas"),
     ]
     df = pd.DataFrame(
         campanas,

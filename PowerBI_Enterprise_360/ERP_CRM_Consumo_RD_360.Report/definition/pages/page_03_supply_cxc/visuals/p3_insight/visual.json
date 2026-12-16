@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3_insight",
   "position": {
-    "x": 258,
-    "y": 142,
+    "x": 258.02955665024632,
+    "y": 142.3152709359606,
     "z": 1000,
     "height": 48,
     "width": 1646

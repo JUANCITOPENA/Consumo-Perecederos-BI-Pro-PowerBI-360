@@ -5,6 +5,21 @@
 *.db
 *.xlsx
 data/parquet/
+data/randomuser_cache.json
 **/__pycache__/
+*.pyc
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Archivos locales, entornos y artefactos de agentes/IA (NO subir a GitHub)
+CHECKPOINT_ESTATUS_ERP_CRM_BI_RD.md
+.env
+.env.*
+.vscode/
+.idea/
+.gemini/
+.agents/
+*.tmp
+*.log
+Thumbs.db
+.DS_Store

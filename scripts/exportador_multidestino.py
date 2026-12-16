@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 Módulo 3: Orquestador Maestro, Auditoría QA Gate Enterprise y Exportación Cuádruple:
-1. Excel Multi-Hoja (XlsxWriter) -> data/Modelo_Enterprise_ERP_CRM_RD_2024_2026.xlsx
+1. Excel Multi-Hoja (XlsxWriter) -> data/Modelo_Enterprise_ERP_CRM_RD_2023_2026.xlsx
 2. Parquet ZSTD (PyArrow)        -> data/parquet/*.parquet
 3. SQLite 3 Relacional           -> data/erp_crm_rd.db
 4. SQL Server LocalDB            -> (localdb)\MSSQLLocalDB / ERP_CRM_CONSUMO_RD_PRO
@@ -351,7 +351,7 @@ if __name__ == "__main__":
         print(f"  {nom:28s} -> {len(df):7,d} filas x {len(df.columns):2d} columnas")
     print(f"  {'TOTAL GENERAL':28s} -> {tot_filas:7,d} filas\n")
 
-    ruta_xlsx = os.path.join(DATA_DIR, "Modelo_Enterprise_ERP_CRM_RD_2024_2026.xlsx")
+    ruta_xlsx = os.path.join(DATA_DIR, "Modelo_Enterprise_ERP_CRM_RD_2023_2026.xlsx")
     exportar_excel(tablas, ruta_xlsx)
     exportar_parquet_y_sqlite(tablas, DATA_DIR)
     from cargar_sqlserver import cargar_todo_a_sqlserver

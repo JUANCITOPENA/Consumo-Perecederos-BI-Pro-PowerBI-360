@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1_line_ventas_meta",
   "position": {
-    "x": 258,
-    "y": 220,
+    "x": 258.02955665024632,
+    "y": 264.679802955665,
     "z": 2000,
     "height": 396,
     "width": 590
@@ -360,7 +360,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estacionalidad RD 2024–2026 (RD$)'"
+                  "Value": "'Estacionalidad RD 2023–2026 (RD$)'"
                 }
               }
             },

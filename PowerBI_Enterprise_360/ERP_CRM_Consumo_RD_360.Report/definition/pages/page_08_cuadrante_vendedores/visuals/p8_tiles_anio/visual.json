@@ -22,11 +22,11 @@
                       "Entity": "Dim_Calendario"
                     }
                   },
-                  "Property": "Anio"
+                  "Property": "Trimestre"
                 }
               },
-              "queryRef": "Dim_Calendario.Anio",
-              "nativeQueryRef": "Anio",
+              "queryRef": "Dim_Calendario.Trimestre",
+              "nativeQueryRef": "Trimestre",
               "active": true
             }
           ]

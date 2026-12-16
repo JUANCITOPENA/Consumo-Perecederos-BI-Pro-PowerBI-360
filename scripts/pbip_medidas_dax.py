@@ -140,6 +140,7 @@ def construir_medidas_tmdl() -> tuple:
     add("Monto Cobrado CxC", "COALESCE(SUM(Fact_Gestion_Cobros[Monto_Cobrado]), 0)", f5, "#,##0")
     add("% Morosidad Cartera", "DIVIDE([Cartera en Mora], [Cartera Pendiente CxC], 0)", f5, "0.0%")
     add("% Recuperacion Cartera", "DIVIDE([Monto Cobrado CxC], COALESCE(SUM(Fact_Gestion_Cobros[Total_Neto_Facturado]), 0), 0)", f5, "0.0%")
+    add("Documentos CxC Periodo", "COALESCE(COUNTROWS(Fact_Gestion_Cobros), 0)", f5, "#,##0")
 
     # ==========================================================================
     # 06. FINANZAS, RRHH, MARKETING, EBITDA, ROI, ROE & OKR SCORE
@@ -897,7 +898,7 @@ RETURN
   "<div style='display:grid;grid-template-columns:1.2fr 0.8fr;gap:20px;'>" &
     "<div>" &
       "<h3 style='margin:0 0 8px 0;font-size:15px;font-weight:800;color:#000;'>🏛️ Arquitectura de Esta Solución Enterprise ERP + CRM + BI (RD)</h3>" &
-      "<p style='font-size:13px;line-height:1.6;color:#334155;'>Proyecto modular PBIP/PBIR + TMDL conectado directamente a <b>SQL Server (ERP_CRM_CONSUMO_RD_PRO)</b> bajo esquema en estrella Kimball puro (<b>21 tablas · 40 relaciones activas sin ambigüedad · 95,139 registros</b>): cubre las 32 demarcaciones de República Dominicana, 50 vendedores con ruteros exclusivos sin solapamiento, 5,000 clientes con RNC/Cédula DGII válidos, Facturación Electrónica e-CF (Ley 32-23), auditoría GPS Haversine para preventa y choferes, cumplimiento Pedidos→Facturación (85%–110%), inventario FEFO, nómina RD (TSS/ISR/HE/Comisiones), Marketing ROAS, Clustering ML, Pareto 80/20 y OKRs ejecutivos.</p>" &
+      "<p style='font-size:13px;line-height:1.6;color:#334155;'>Proyecto modular PBIP/PBIR + TMDL conectado directamente a <b>SQL Server (ERP_CRM_CONSUMO_RD_PRO)</b> bajo esquema en estrella Kimball puro (<b>21 tablas · 40 relaciones activas sin ambigüedad · 166,756 registros</b>): cubre las 32 demarcaciones de República Dominicana, 50 vendedores con ruteros exclusivos sin solapamiento, 5,000 clientes con RNC/Cédula DGII válidos, Facturación Electrónica e-CF (Ley 32-23), auditoría GPS Haversine para preventa y choferes, cumplimiento Pedidos→Facturación (85%–110%), inventario FEFO, nómina RD (TSS/ISR/HE/Comisiones), Marketing ROAS, Clustering ML, Pareto 80/20 y OKRs ejecutivos.</p>" &
     "</div>" &
     "<div style='background:#F8FAFC;border:2px solid #000;padding:16px;border-radius:8px;'>" &
       "<h3 style='margin:0 0 10px 0;font-size:14px;font-weight:800;'>🌐 Canales Oficiales &amp; Stack</h3>" &
