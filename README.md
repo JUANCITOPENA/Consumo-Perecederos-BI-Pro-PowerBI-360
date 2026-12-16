@@ -6,6 +6,7 @@
 
 **Plataforma End-to-End de Inteligencia de Negocios, Ingeniería de Datos, SQL Server Enterprise y Power BI Modular (PBIP / PBIR / TMDL)**
 
+[![Ver en Power BI Service](https://img.shields.io/badge/🚀%20Ver%20Dashboard%20Online-Power%20BI%20Service-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://app.powerbi.com/groups/167169bb-d19c-4844-bbcb-4629c76e31d7/reports/040db232-5836-4172-8ee7-e335c6929864?pbi_source=Substrate&login_hint=JUANCITOPENA%40JUANCITOPENAV.onmicrosoft.com)
 [![Power BI](https://img.shields.io/badge/Power%20BI-PBIP%20%7C%20PBIR%20%7C%20TMDL-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](PowerBI_Enterprise_360/ERP_CRM_Consumo_RD_360.pbip)
 [![DAX](https://img.shields.io/badge/DAX-153%20Medidas-0078D4?style=for-the-badge)](docs/MANUAL_MEDIDAS_DAX.md)
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-Enterprise%20DDL%20%26%20QA-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](sql_server/)
@@ -163,10 +164,12 @@ python scripts/generar_modelo_estrella_pro.py
 2. Ejecuta `python scripts/cargar_sqlserver.py` para poblar las tablas.
 3. Ejecuta `sql_server/01_Relaciones_FK_y_Diagrama_SSMS.sql` y `02_Vistas_Analiticas_ERP_CRM_RD.sql`.
 
-### 4. Abrir el Dashboard en Power BI Desktop
-1. Asegúrate de tener **Power BI Desktop** actualizado (con soporte para proyectos **PBIP / PBIR / TMDL** habilitado en *Opciones > Características de versión preliminar*).
-2. Abre `PowerBI_Enterprise_360/ERP_CRM_Consumo_RD_360.pbip`.
-3. Actualiza la ruta de origen en Power Query si es necesario y presiona **Actualizar**.
+### 4. Abrir el Dashboard (Online o Local)
+- **🌐 Acceso Online (Power BI Service):** [Abrir Dashboard Interactivo en Power BI Service](https://app.powerbi.com/groups/167169bb-d19c-4844-bbcb-4629c76e31d7/reports/040db232-5836-4172-8ee7-e335c6929864?pbi_source=Substrate&login_hint=JUANCITOPENA%40JUANCITOPENAV.onmicrosoft.com) *(requiere cuenta autorizada en el workspace)*.
+- **💻 Acceso Local (Power BI Desktop):**
+  1. Asegúrate de tener **Power BI Desktop** actualizado (con soporte para proyectos **PBIP / PBIR / TMDL** habilitado en *Opciones > Características de versión preliminar*).
+  2. Abre `PowerBI_Enterprise_360/ERP_CRM_Consumo_RD_360.pbip`.
+  3. Actualiza la ruta de origen en Power Query si es necesario y presiona **Actualizar**.
 
 ---
 
